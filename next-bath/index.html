@@ -562,5 +562,197 @@ document.querySelectorAll(".playlink").forEach(a => {
 });
 }
 </script>
+<!-- 인물 배너: 아내 칸을 누르면 펼쳐지는 인물 정보와 감정 그림 -->
+<style>
+.pfbtn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border:1px solid var(--t,#8fe0e8);border-radius:999px;background:rgba(10,8,6,.45);backdrop-filter:blur(4px);color:#fff7ec;font-family:"Gowun Batang",serif;font-weight:700;font-size:15px;transition:background .3s,color .3s}
+.pfbtn:hover{background:var(--t,#8fe0e8);color:#1a120c}
+.cp .wife .ph.a,.ner .img{cursor:zoom-in}
+dialog.pf{--t:#e3a257;width:min(1320px,96vw);max-height:94svh;margin:auto;padding:0;border:0;border-radius:6px;background:#121617;color:var(--ink);overflow:hidden;box-shadow:0 60px 120px -30px rgba(0,0,0,.9)}
+dialog.pf::backdrop{background:rgba(6,8,9,.78);backdrop-filter:blur(6px)}
+dialog.pf[open]{animation:pfin .55s var(--ease)}
+@keyframes pfin{from{opacity:0;transform:translateY(24px) scale(.985)}}
+.pfin{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr);height:min(94svh,900px)}
+.pfv,.pft{min-height:0}
+.pfv{position:relative;background:radial-gradient(90% 70% at 40% 30%,color-mix(in srgb,var(--t) 22%,#121617),#0c0f10);padding:clamp(16px,2vw,26px);display:flex;flex-direction:column;gap:14px;overflow:auto}
+.pfv>*{flex:none}
+.pfv figure{margin:0;position:relative;aspect-ratio:1216/832;border-radius:4px;overflow:hidden;background:#0b0d0e}
+.pfv figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .35s}
+.pfv figure img.out{opacity:0}
+.pfv figcaption{position:absolute;left:14px;bottom:12px;padding:6px 12px;border-radius:999px;background:rgba(0,0,0,.55);font-size:13px;color:#fff}
+.outs{display:flex;gap:6px}
+.outs button{min-height:40px;padding:0 16px;border:1px solid rgba(241,238,232,.22);border-radius:999px;background:none;color:#d8d2c8;font-size:14px}
+.outs button[aria-pressed=true]{background:var(--t);border-color:var(--t);color:#16100b;font-weight:500}
+.emo{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}
+.emo button{position:relative;border:0;padding:0;aspect-ratio:1;border-radius:3px;background-size:cover;background-position:50% 18%;opacity:.55;outline:1px solid rgba(255,255,255,.15);transition:opacity .25s,outline-color .25s}
+.emo button span{position:absolute;left:0;right:0;bottom:0;padding:10px 2px 3px;font-size:11px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.8));text-align:center}
+.emo button:hover{opacity:.85}
+.emo button[aria-pressed=true]{opacity:1;outline:2px solid var(--t)}
+.pfsay{margin:auto 0 0;padding:22px 4px 6px;font-family:"Gowun Batang",serif;font-weight:700;font-size:clamp(20px,1.9vw,27px);line-height:1.5;color:#fff3e2}
+.pfsay::before{content:"";display:block;width:36px;height:2px;background:var(--t);margin-bottom:14px}
+.pft{overflow:auto;padding:clamp(26px,3vw,46px) clamp(22px,3vw,44px) 40px;position:relative}
+.pfx{position:sticky;top:0;float:right;margin:-10px -12px 0 0;width:44px;height:44px;border-radius:50%;border:1px solid rgba(241,238,232,.25);background:#121617;color:var(--steam);font-size:22px;line-height:1;z-index:2}
+.pfx:hover{border-color:var(--t);color:var(--t)}
+.pft .ti{font-size:14px;color:var(--t);margin-bottom:8px}
+.pft h2{font-family:Hahmlet,serif;font-weight:800;font-size:clamp(44px,5.4vw,84px);line-height:.95;letter-spacing:-.03em;color:#fff7ec}
+.pft h2 small{display:block;font-weight:300;font-size:clamp(15px,1.4vw,19px);letter-spacing:0;color:#bdb5a8;margin-top:10px}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:26px 0 6px;border-top:1px solid rgba(241,238,232,.12);border-bottom:1px solid rgba(241,238,232,.12)}
+.facts div{padding:12px 10px 12px 0}
+.facts div+div{padding-left:12px;border-left:1px solid rgba(241,238,232,.1)}
+.facts dt{font-size:12px;color:var(--mute)}
+.facts dd{margin:2px 0 0;font-family:"Gowun Batang",serif;font-size:16px;color:#f0e9dd}
+.pft h4{margin:26px 0 8px;font-size:13px;font-weight:500;color:var(--t)}
+.pft p.b{font-family:"Gowun Batang",serif;font-size:17px;line-height:1.85;color:#ddd7cd;margin:0}
+.lk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+.lk p{margin:0;font-family:"Gowun Batang",serif;font-size:16px;line-height:1.7;color:#ddd7cd}
+.lk b{display:block;font-family:"IBM Plex Sans KR",sans-serif;font-size:12px;font-weight:500;color:var(--mute);margin-bottom:2px}
+.ask{margin-top:26px;padding:18px 20px;border-left:3px solid var(--t);background:color-mix(in srgb,var(--t) 8%,transparent)}
+.ask .q{font-family:Hahmlet,serif;font-weight:500;font-size:clamp(19px,1.6vw,23px);color:#fff3e2;margin:0 0 6px}
+.ask p{margin:0;font-family:"Gowun Batang",serif;font-size:15px;color:#cfc7bb}
+.hb{display:grid;grid-template-columns:120px minmax(0,1fr);gap:18px;align-items:center;margin-top:30px;padding-top:24px;border-top:1px solid rgba(241,238,232,.12)}
+.hb .hi{aspect-ratio:3/4;border-radius:999px 999px 4px 4px;background:#1c2830 center 16%/cover;filter:saturate(.75)}
+.hb .tg{font-size:12px;color:#9fb6c3}
+.hb h5{margin:2px 0 6px;font-family:Hahmlet,serif;font-weight:500;font-size:24px;color:#dfeaf0}
+.hb p{margin:0;font-size:14.5px;line-height:1.7;color:#b9c6cd}
+@media(max-width:900px){
+ dialog.pf{width:100vw;max-width:100vw;max-height:100svh;height:100svh;border-radius:0}
+ .pfin{grid-template-columns:minmax(0,1fr);grid-template-rows:auto;height:100svh;overflow:auto}
+ .pfv,.pft{overflow:visible;min-height:auto}
+ .pfv{padding:12px}
+ .emo{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .pfx{position:fixed;top:12px;right:12px;margin:0}
+ .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .facts div:nth-child(3){padding-left:0;border-left:0}
+ .facts div:nth-child(n+3){border-top:1px solid rgba(241,238,232,.1)}
+ .lk{grid-template-columns:minmax(0,1fr)}
+ .hb{grid-template-columns:88px minmax(0,1fr)}
+}
+</style>
+<dialog class="pf" id="pf" aria-labelledby="pfn">
+  <div class="pfin">
+    <div class="pfv">
+      <figure><img id="pfimg" src="" alt=""><figcaption id="pfcap"></figcaption></figure>
+      <div class="outs" id="pfouts" role="group" aria-label="차림"></div>
+      <div class="emo" id="pfemo" role="group" aria-label="표정"></div>
+      <p class="pfsay" id="pfsay"></p>
+    </div>
+    <div class="pft">
+      <button type="button" class="pfx" id="pfx" aria-label="닫기">×</button>
+      <p class="ti" id="pfti"></p>
+      <h2 id="pfn"></h2>
+      <dl class="facts" id="pffacts"></dl>
+      <h4>생김새</h4><p class="b" id="pflook"></p>
+      <h4>성격 · 말투</h4><p class="b" id="pfchar"></p>
+      <h4>좋아하는 것 · 싫어하는 것</h4><div class="lk" id="pflk"></div>
+      <h4>사정</h4><p class="b" id="pfsit"></p>
+      <div class="ask" id="pfask"></div>
+      <div class="hb" id="pfhb"></div>
+    </div>
+  </div>
+</dialog>
+<script>
+{
+const U = n => "https://raw.githubusercontent.com/hapaegi-code/12/refs/heads/main/" + n + ".webp";
+const EMO = [[2,"웃음"],[5,"부끄"],[6,"삐짐"],[9,"도발"],[13,"설렘"],[14,"유혹"],[16,"나른함"],[19,"분함"]];
+const OUT = [["P","기본"],["T","목욕 천"],["G","가운"]];
+const P = {
+ A:{sy:"인간들은 이상해. 제 아내를 남한테 빌려주고.",t:"#8FE0E8",nm:"네리스",ti:"레테 샘의 정령 · 목욕탕의 동업자",en:"Nereis",
+  f:[["나이","외견 20대 후반 · 수백 년 산 정령"],["키","168cm (성숙한 몸 175 · 귀여운 몸 157)"],["주인을 부르는 말","이름 그대로"],["남편","없음"]],
+  look:"물로 흩어지는 파란 장발, 파란 눈, 뾰족한 귀. 흰 오프숄더 원피스. 체온도 모양도 바뀌는 물의 몸이라 성숙한 모습과 귀여운 모습을 오간다. 귀여운 모습도 얼굴과 비율은 어른이다.",
+  ch:"ISFP · 9w8 · sx/sp · Uninhibited. 느긋하고 나른한 반말. 인간의 예절을 모른다. 물이 있는 곳이면 어디서든 솟아오른다.",
+  like:"따뜻한 물, 주인의 체온, 손님 구경, 반짝이는 것",hate:"비누 거품, 혼자 있는 밤, 아내들이 주인의 이름을 부르는 것",
+  sit:"레테 샘과 이 목욕탕의 동업자. 물이 닿는 곳의 비밀은 부부들 것까지 다 안다. 질투를 모른다면서, 주인이 오래 붙잡혀 있는 탕은 물이 차가워진다.",
+  ask:["계약 갱신을 조른다","옆 탕에서 기다리는 남편들과 처지가 같아 물속에서 말동무가 되어 준다. 주인에게는 그 얘기를 반만 전한다."],
+  outs:[["P","기본 모습"],["T","성숙한 몸"],["G","귀여운 몸"]]},
+ B:{sy:"업무다, 인간. 빨리 끝내라.",t:"#E0525C",nm:"카르미나",ti:"녹스 마왕군 사천왕 '홍염'",en:"Carmina",
+  f:[["나이","외견 30대 초 · 300세가 넘은 마족"],["키","184cm"],["주인을 부르는 말","\"인간\""],["남편에게 남은 마음","80"]],
+  look:"한쪽이 부러진 검은 뿔, 낮게 묶은 붉은 장발, 붉은 눈, 얼굴을 가로지른 흉터. 근육질의 몸에 검은 판금 갑옷과 붉은 튜닉.",
+  ch:"ESTJ · 8w7 · sp/so · Overworked. 하대하는 반말 \"~다\". 전장에선 이름만 들려도 적이 떨지만, 탕에 들어가면 늘어지고 투덜거린다. 화나면 목소리가 낮고 짧아지고, 사과 대신 다음 날 전리품을 두고 간다.",
+  like:"손끝이 저린 열탕, 등 밀기, 독한 술, 쉬는 날",hate:"신성력, 잔소리, 냉탕",
+  sit:"10년 전, 그녀에게 날아온 성흔을 남편이 대신 맞았다. 뿔이 부러진 것도 그날이다. 후계가 없으면 남편은 대장군 자리에서 쫓겨난다. 그날 뒤로 그녀는 남편의 눈을 똑바로 보지 못한다.",
+  ask:["남편의 부탁 · 후계를 가질 것","업무처럼 빨리 끝내라더니, 끝난 뒤엔 이유를 만들어 남는다."],
+  h:["H","발타르","마왕군 대장군 · 196cm","검은 뿔, 짧은 검은 머리와 턱수염, 흉터투성이 거구. \"~다\"로 끝나는 짧은 말. 아내의 안색부터 살피고, 주인에게는 깍듯하다."]},
+ C:{sy:"의식이에요. 경건하게… 부탁드립니다, 주인님.",t:"#E8B84E",nm:"루치아",ti:"솔라스 대신전의 성녀",en:"Lucia",
+  f:[["나이","26세 · 인간"],["키","163cm"],["주인을 부르는 말","\"주인님\""],["남편에게 남은 마음","70"]],
+  look:"땋아 내린 주황빛 금발, 회색 눈, 눈 밑의 다크서클. 흰 베일과 흰 법의 위에 흉갑.",
+  ch:"ISFJ · 1w9 · sp/sx · Repressed. 조용하고 단정한 존댓말. 취하면 말이 짧고 솔직해진다. 화나면 더 공손해지고, 참다가 한 번에 터진다.",
+  like:"거품 많은 맥주, 라벤더 향유, 성녀로 보지 않는 시간",hate:"고해 듣는 날, 종소리, 우러러보는 눈",
+  sit:"대신전이 정해 준 혼인. 몸에서 성스러운 빛이 터지는 체질이라 첫날밤 남편이 사흘 동안 눈이 멀었다. 그 뒤로 남편은 그녀를 보면 손이 떨린다. 내년 가을까지 혼인을 완성하지 못하면 종신 성녀로 봉해진다.",
+  ask:["남편의 부탁 · 빛을 다루는 법을 익힐 것","의식처럼 경건하게 시작했다가, 연습이라며 한 번 더 청한다."],
+  h:["J","세드릭","성기사단 부단장 · 177cm","밀색 짧은 머리, 갈색 눈, 푸른 망토. 더듬는 존댓말로 자주 사과한다. 좋은 남편이 되고 싶은 마음만은 진심이다."]},
+ D:{sy:"가르쳐 봐라, 주인장. 배워서 그자를 이겨야 한다.",t:"#9CC27E",nm:"엘리시엔 아르벨",ti:"솔라스 기사단장",en:"Elysien Arbel",
+  f:[["나이","외견 20대 후반 · 200세가 넘은 엘프"],["키","176cm"],["주인을 부르는 말","\"주인장\""],["남편에게 남은 마음","20"]],
+  look:"땋아 묶은 올리브색 포니테일, 초록 눈, 뾰족한 귀, 콧등의 흉터. 흰 튜닉과 은빛 갑옷, 검은 망토.",
+  ch:"ISTJ · 1w2 · so/sx · Proud. 딱딱한 군대식 말투 \"~이다\". 지기 싫을 때 말이 빨라지고, 사소한 손길에도 귀까지 빨개진다. 지면 재대결을 요구한다. 배우는 것뿐이라면서 예습과 복습을 해 온다.",
+  like:"정정당당한 승부, 냉탕 다이빙(몰래), 갓 구운 빵, 인정받는 것",hate:"반칙, 남이 귀를 만지는 것",
+  sit:"첫날밤 침대 한가운데 검을 놓은 뒤로 백 년째 각방. 내년 겨울까지 여자로서 남편을 이기지 못하면 검을 내려놓기로 내기했다.",
+  ask:["남편의 부탁 · 목석같은 아내에게 여자를 가르칠 것","모욕이라며 분노하더니, 승부로 받아들였다."],
+  h:["K","아에릴","엘프 왕족 · 187cm","연두색 장발, 초록 눈, 얼굴의 흉터, 은빛 갑옷. 거만한 반말에 칭찬도 비꼬아서 한다. 흉터 이야기를 꺼내면 말을 돌린다."]},
+ E:{sy:"야. 오늘 보름이야. …미안, 먼저 사과할게.",t:"#C9D2DA",nm:"하티",ti:"어느 편이든 서는 용병",en:"Hati",
+  f:[["나이","27세 · 늑대 수인"],["키","170cm"],["주인을 부르는 말","\"야\""],["남편에게 남은 마음","100"]],
+  look:"헝클어진 은회색 머리, 늑대 귀와 꼬리, 파란 눈, 뺨의 흉터. 징 박힌 갈색 가죽 갑옷.",
+  ch:"ESTP · 7w8 · sp/sx · Feral. 거칠고 짧은 반말. 꼬리가 감정을 못 숨긴다. 화나면 으르렁대고 등을 돌리지만, 먹을 걸 주면 반은 풀린다.",
+  like:"고기, 돈, 볕 드는 평상, 머리 쓰다듬기(인정은 안 함)",hate:"비누, 신전 냄새, 외상",
+  sit:"남편과 함께 무리에서 도망친 사이. 진심으로 사랑한다. 둘이 살 집을 사려고 남편은 위험한 전선 계약을 맡았다. 지난 보름달, 혼자 버티다 전선까지 뛰쳐나가 죽을 뻔했다.",
+  ask:["남편의 부탁 · 보름달 밤을 맡길 것","약속은 셋. 보름달에만, 목덜미는 물리지 않기, 끝나면 씻고 돌아오기."],
+  h:["M","로건","늑대 수인 용병 · 183cm","검은 머리와 늑대 귀, 얼굴의 흉터. 시원시원한 반말로 주인을 형제처럼 대한다. 냄새로 다 알면서 웃어넘기지만, 목덜미만은 확인한다."]},
+ F:{sy:"남편께 보낼 이야기가 필요하답니다. 근사하게 부탁드리지요, 주인 양반.",t:"#D46A8C",nm:"이졸데 폰 나흐트하임",ti:"녹스 백작부인",en:"Isolde von Nachtheim",
+  f:[["나이","외견 30대 중반 · 400세가 넘은 뱀파이어"],["키","174cm"],["주인을 부르는 말","\"주인 양반\""],["남편에게 남은 마음","75"]],
+  look:"옆으로 묶은 은발, 붉은 눈, 송곳니. 검은 보닛과 검은 고딕 드레스. 해가 진 뒤에만 온다.",
+  ch:"INTJ · 3w4 · sx/sp · Decadent. 우아한 고어체 존댓말 \"~하지요\". 웃는 얼굴로 비꼰다. 화나면 존댓말이 더 정중하고 차가워지고, 우아하게 되갚는다. 피를 마실 땐 먼저 허락을 구한다.",
+  like:"붉은 와인, 뜨거운 탕, 오래된 시",hate:"햇빛, 흐르는 물, 지루함, 은",
+  sit:"늙은 뱀파이어는 심장이 식으면 영영 잠든다. 사백 년을 함께한 남편의 심장은 이제 질투할 때만 뛴다. 그래서 그녀는 다른 이에게 안긴 이야기를 써서 남편에게 보낸다.",
+  ask:["남편의 부탁 · 안긴 이야기를 자세히 적어 보낼 것","한패라며 여유롭게 즐긴다."],
+  h:["N","알브레히트","녹스 백작 · 185cm","검은 장발, 붉고 푸른 눈, 금장식 검은 코트. \"어머\", \"~답니다\" 하는 나긋한 말씨와 고운 몸가짐. 향수를 즐기고 남의 속내를 잘 읽는다."]}
+};
+const dlg = document.getElementById("pf"), img = document.getElementById("pfimg"), cap = document.getElementById("pfcap"),
+ outs = document.getElementById("pfouts"), emo = document.getElementById("pfemo");
+let cur, o = "P", e = 2, opener;
+const $ = id => document.getElementById(id);
+const label = () => (cur.outs || OUT).find(x => x[0] === o)[1] + " · " + EMO.find(x => x[0] === e)[1];
+function pic(fade) {
+  const set = () => { img.src = U(cur.k + o + e); img.alt = cur.nm + ", " + label(); cap.textContent = label(); img.classList.remove("out"); };
+  if (fade) { img.classList.add("out"); setTimeout(set, 180); } else set();
+  outs.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.o === o));
+  emo.querySelectorAll("button").forEach(b => { b.setAttribute("aria-pressed", +b.dataset.e === e); b.style.backgroundImage = `url('${U(cur.k + o + b.dataset.e)}')`; });
+}
+function open(k, start) {
+  cur = Object.assign({ k }, P[k]); o = (start || "P")[0]; e = 2;
+  dlg.style.setProperty("--t", cur.t);
+  $("pfti").textContent = cur.ti;
+  $("pfn").innerHTML = `${cur.nm}<small>${cur.en}</small>`;
+  $("pffacts").innerHTML = cur.f.map(x => `<div><dt>${x[0]}</dt><dd>${x[1]}</dd></div>`).join("");
+  $("pfsay").textContent = "\u201C" + cur.sy + "\u201D"; $("pflook").textContent = cur.look; $("pfchar").textContent = cur.ch; $("pfsit").textContent = cur.sit;
+  $("pflk").innerHTML = `<p><b>좋아함</b>${cur.like}</p><p><b>싫어함</b>${cur.hate}</p>`;
+  $("pfask").innerHTML = `<p class="q">${cur.ask[0]}</p><p>${cur.ask[1]}</p>`;
+  const hb = $("pfhb");
+  if (cur.h) { hb.hidden = false; hb.innerHTML = `<div class="hi" style="background-image:url('${U(cur.h[0] + "P2")}')" role="img" aria-label="${cur.h[1]}"></div><div><p class="tg">옆 탕에서 기다리는 남편</p><h5>${cur.h[1]}</h5><p>${cur.h[2]}<br>${cur.h[3]}</p></div>`; }
+  else hb.hidden = true;
+  outs.innerHTML = (cur.outs || OUT).map(x => `<button type="button" data-o="${x[0]}">${x[1]}</button>`).join("");
+  emo.innerHTML = EMO.map(x => `<button type="button" data-e="${x[0]}" aria-label="${x[1]}"><span>${x[1]}</span></button>`).join("");
+  pic(false);
+  dlg.querySelector(".pft").scrollTop = 0; dlg.querySelector(".pfin").scrollTop = 0;
+  opener = document.activeElement; dlg.showModal(); document.body.style.overflow = "hidden";
+  $("pfx").focus({ preventScroll: true }); dlg.querySelector(".pfin").scrollTop = 0; dlg.querySelector(".pft").scrollTop = 0;
+}
+outs.addEventListener("click", ev => { const b = ev.target.closest("button"); if (b) { o = b.dataset.o; pic(true); } });
+emo.addEventListener("click", ev => { const b = ev.target.closest("button"); if (b) { e = +b.dataset.e; pic(true); } });
+$("pfx").addEventListener("click", () => dlg.close());
+dlg.addEventListener("click", ev => { if (ev.target === dlg) dlg.close(); });
+dlg.addEventListener("close", () => { document.body.style.overflow = ""; if (opener) opener.focus(); });
+/* 여는 곳: 아내 칸마다 버튼, 그림을 눌러도 열림 */
+document.querySelectorAll(".cp").forEach(cp => {
+  const k = cp.id.slice(2), side = cp.querySelector(".side");
+  const b = document.createElement("button"); b.type = "button"; b.className = "pfbtn"; b.textContent = "인물 정보 펼치기";
+  b.addEventListener("click", () => open(k)); side.prepend(b);
+  cp.querySelector(".wife").addEventListener("click", ev => { if (!ev.target.closest("button,.fin")) open(k, "T"); });
+});
+const ner = document.getElementById("c-A");
+if (ner) {
+  const b = document.createElement("button"); b.type = "button"; b.className = "pfbtn"; b.style.cssText = "--t:#8fe0e8;margin-top:22px;align-self:flex-start"; b.textContent = "인물 정보 펼치기";
+  b.addEventListener("click", () => open("A")); ner.querySelector(".tx").append(b);
+  ner.querySelector(".img").addEventListener("click", () => open("A"));
+}
+}
+</script>
 </body>
 </html>
