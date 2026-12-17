@@ -97,6 +97,77 @@ body.in .hero h2{opacity:1;transform:none}
   <div class="foot"><p class="a">벽 하나 너머에 남편을 두고,<small>옆 탕에서 기다리는 사람</small></p><p class="b">아내는 내 탕에 들어왔다.<small>내 탕에 들어온 사람</small></p></div>
 </section>
 
+<!-- 세계: 강 하나를 사이에 둔 두 나라, 그리고 레테의 사흘 -->
+<style>
+.world{overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) minmax(0,1fr);min-height:min(100svh,980px)}
+.world .side{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(22px,3vw,44px);isolation:isolate}
+.world .side::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--bgi) center/cover;transform:scale(1.04)}
+.world .sol::before{--bgi:linear-gradient(180deg,rgba(20,30,40,.1),rgba(16,26,34,.88)),url("https://raw.githubusercontent.com/hapaegi-code/12/refs/heads/main/L12.webp")}
+.world .nox::before{--bgi:linear-gradient(180deg,rgba(30,8,10,.1),rgba(26,8,10,.9)),url("https://raw.githubusercontent.com/hapaegi-code/12/refs/heads/main/L14.webp")}
+.world .nm{font-family:Hahmlet,serif;font-weight:800;font-size:clamp(28px,3.2vw,48px);line-height:1.05;margin:0 0 8px}
+.world .sol .nm{color:#dfeaf2}.world .nox .nm{color:#f2b9b0}
+.world .side p.d{font-family:"Gowun Batang",serif;font-size:16px;margin:0;color:#d6d2ca}
+.world .nox{text-align:right}
+.river{position:relative;overflow:hidden;padding:clamp(70px,9vw,120px) clamp(22px,3.4vw,52px);display:flex;flex-direction:column;align-items:center;text-align:center;
+ background:linear-gradient(90deg,rgba(0,0,0,.55),transparent 14%,transparent 86%,rgba(0,0,0,.55)),linear-gradient(180deg,#13262b,#173136 45%,#10201f)}
+.river .flow{position:absolute;inset:-60px 0 0;z-index:0;opacity:.55;background:repeating-linear-gradient(180deg,transparent 0 46px,rgba(143,224,232,.16) 46px 48px,transparent 48px 92px);mask:linear-gradient(90deg,transparent,#000 20%,#000 80%,transparent);animation:flow 7s linear infinite}
+.river .flow.b{opacity:.35;background-size:100% 70px;background-image:repeating-linear-gradient(180deg,transparent 0 30px,rgba(241,238,232,.12) 30px 31px,transparent 31px 70px);animation-duration:11s}
+@keyframes flow{to{transform:translateY(92px)}}
+.river>*:not(.flow){position:relative;z-index:1}
+.river h2{font-family:Hahmlet,serif;font-weight:500;font-size:clamp(30px,3.6vw,52px);color:var(--steam);margin-bottom:28px}
+.river figure{margin:0 0 26px;width:min(78%,360px)}
+.river figure img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:999px 999px 4px 4px;box-shadow:0 30px 60px -20px rgba(0,0,0,.8),0 0 0 1px rgba(143,224,232,.25)}
+.river figcaption{font-size:13px;color:#9fc9cc;margin-top:12px}
+.river p{font-family:"Gowun Batang",serif;font-size:clamp(16px,1.35vw,18px);line-height:1.9;color:#e4e6e0;max-width:30em}
+.river p b{color:#bfeef2;font-weight:700}
+@media(max-width:860px){.world{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.world .side{min-height:46svh;grid-row:1}.world .nox{grid-column:2}.river{grid-column:1/-1;grid-row:2}.world .nm{font-size:clamp(22px,6vw,32px)}.world .side p.d{font-size:14px}.world .nox{text-align:left}.river p{text-align:left}}
+
+.three{position:relative;isolation:isolate;overflow:hidden;padding:clamp(100px,13vw,190px) clamp(18px,5vw,80px) clamp(90px,11vw,160px)}
+.three::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,var(--stone) 0%,rgba(20,26,28,.72) 22%,rgba(20,26,28,.8) 70%,var(--stone)),url("https://raw.githubusercontent.com/hapaegi-code/12/refs/heads/main/L10.webp") center/cover;filter:saturate(.6)}
+.three .in{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(30px,6vw,110px);align-items:start}
+.three h2{writing-mode:vertical-rl;font-family:Hahmlet,serif;font-weight:800;font-size:clamp(56px,8vw,120px);letter-spacing:.06em;color:var(--steam);line-height:1;text-shadow:0 10px 40px rgba(0,0,0,.6)}
+.days{list-style:none;margin:0;padding:0;position:relative}
+.days::before{content:"";position:absolute;left:7px;top:12px;bottom:12px;width:1px;background:linear-gradient(180deg,rgba(241,238,232,.5),rgba(227,162,87,.7))}
+.days li{position:relative;padding:0 0 clamp(40px,5vw,64px) clamp(36px,4vw,56px)}
+.days li::before{content:"";position:absolute;left:0;top:.55em;width:15px;height:15px;border-radius:50%;background:var(--stone);box-shadow:inset 0 0 0 2px #d9dcd6}
+.days li:last-child::before{background:var(--wax);box-shadow:0 0 0 4px rgba(155,35,53,.3)}
+.days time{display:block;font-family:Hahmlet,serif;font-weight:500;font-size:clamp(24px,2.6vw,36px);color:#e7e2d8;margin-bottom:10px}
+.days li:last-child time{color:#ffd9a8}
+.days p{font-family:"Gowun Batang",serif;font-size:clamp(17px,1.5vw,20px);line-height:1.9;color:#ddd8cf;margin:0;max-width:34em}
+.rumor{max-width:1180px;margin:clamp(40px,7vw,90px) auto 0;text-align:center}
+.rumor q{display:block;quotes:none;font-family:Hahmlet,serif;font-weight:500;font-size:clamp(28px,4.4vw,64px);line-height:1.3;color:var(--steam);text-wrap:balance}
+.rumor q span{display:block;color:#cfe0ea}.rumor q span+span{color:#ffd9a8}
+.rumor small{display:block;margin-top:22px;font-size:14px;color:var(--mute)}
+.rumor .then{margin:clamp(60px,8vw,110px) auto 0;font-family:"Gowun Batang",serif;font-size:clamp(18px,1.7vw,22px);line-height:1.9;color:#e8e2d6;max-width:30em}
+@media(max-width:700px){.three .in{grid-template-columns:minmax(0,1fr)}.three h2{writing-mode:horizontal-tb;font-size:clamp(44px,13vw,64px)}}
+</style>
+<section class="world" aria-labelledby="wh">
+  <div class="side sol"><p class="nm">솔라스<br>성왕국</p><p class="d">인간의 나라</p></div>
+  <div class="river">
+    <div class="flow" aria-hidden="true"></div><div class="flow b" aria-hidden="true"></div>
+    <h2 id="wh">강 하나를 사이에 두고,<br>백 년째 전쟁 중</h2>
+    <figure><img src="https://raw.githubusercontent.com/hapaegi-code/12/refs/heads/main/L1.webp" alt="목욕탕 돌기둥 너머로 내려다보이는 강가 마을" loading="lazy"><figcaption>레테 목욕탕에서 내려다본 국경의 중립 마을, 노맨즈 크로스</figcaption></figure>
+    <p>강가 마을에 낡은 석조 목욕탕이 하나 있다. 문턱을 넘으면 칼도 마법도 잠든다. 적의 힘에 입은 상처, 성흔에 덴 자국과 저주와 마독은 <b>이 샘의 물에서만</b> 씻긴다. 그래서 두 나라 모두 이곳만은 건드리지 않는다.</p>
+  </div>
+  <div class="side nox"><p class="nm">녹스<br>마왕령</p><p class="d">마족의 나라</p></div>
+</section>
+
+<section class="three" aria-labelledby="th">
+  <div class="in">
+    <h2 id="th">레테의 사흘</h2>
+    <ol class="days">
+      <li><time>11월 초</time><p>강가에서 큰 전투가 있었다. 끝나고 나니 두 나라 부상자 수백이 목욕탕 문 앞까지 밀려와 있었다.</p></li>
+      <li><time>사흘 밤낮</time><p>주인은 적과 아군을 가리지 않고 씻겼다. 한 명도 잃지 않았다. 누가 다녀갔는지는 그 뒤로 한 번도 입에 올리지 않았다.</p></li>
+      <li><time>12월 2일</time><p>빚을 진 두 나라가 목욕탕으로 가는 전령을 서로 막지 않기로 한 첫날. 그날 저녁, 편지 다섯 통이 한꺼번에 도착했다.</p></li>
+    </ol>
+  </div>
+  <div class="rumor">
+    <q><span>몸의 일은 레테의 주인에게 맡겨라.</span><span>본 것은 말하지 않는다.</span></q>
+    <small>요즘 강 양쪽에서 똑같이 도는 말</small>
+    <p class="then">그래서 남편들은 아내를 보냈다.<br>다섯 남편은 서로의 사정을 모른다. 같은 날, 같은 목욕탕에, 같은 부탁을 했다는 것도.</p>
+  </div>
+</section>
+
 <!-- 레테 목욕탕 이용 안내 -->
 <style>
 .guide{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center;max-width:1240px;margin:0 auto;padding:clamp(80px,11vw,160px) clamp(18px,4vw,48px)}
@@ -115,7 +186,7 @@ body.in .hero h2{opacity:1;transform:none}
     <h2 id="gh">레테 목욕탕 이용 안내</h2>
     <ul class="rules">
       <li><b>결계</b>문턱 안에서는 칼도 마법도 잠듭니다. 여기서는 아무도 싸우지 못합니다.</li>
-      <li><b>규칙</b>탕 안의 일은 탕 밖으로 가져가지 않습니다. 남편분들이 이곳을 고른 이유입니다.</li>
+      <li><b>규칙</b>탕 안의 일은 탕 밖으로 가져가지 않습니다. 남편분들이 이곳을 믿는 이유입니다.</li>
       <li><b>옆 탕</b>탕과 탕 사이는 돌벽 하나입니다. 물소리는 막아도 목소리는 다 막지 못합니다.</li>
       <li><b>객실</b>2층에 자고 가실 방이 몇 칸 있습니다. 벽이 얇습니다. 씻고 가시는 것과 자고 가시는 것은 다릅니다.</li>
     </ul>
@@ -252,7 +323,7 @@ footer{padding:26px 18px;text-align:center;font-size:12.5px;color:#7b766d;backgr
 
 <script>
 {
-const CRACK_URL = ""; // 크랙 작품 주소
+const CRACK_URL = "https://crack.wrtn.ai/detail/6b22bb1762f8f57d3814ba42"; // 크랙 작품 주소
 const BASE = "https://raw.githubusercontent.com/hapaegi-code/12/refs/heads/main/";
 const U = n => BASE + n + ".webp";
 /* 남편 그림이 아직 없을 때 보일 김 너머 실루엣 */
