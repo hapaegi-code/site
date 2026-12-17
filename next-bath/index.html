@@ -27,6 +27,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 img{display:block;max-width:100%}
 :focus-visible{outline:2px solid var(--lamp);outline-offset:3px}
 .wallbg{background:linear-gradient(90deg,rgba(0,0,0,.45),transparent 22%,transparent 78%,rgba(0,0,0,.45)),radial-gradient(2px 3px at 30% 18%,rgba(220,235,235,.55),transparent),radial-gradient(2px 4px at 64% 42%,rgba(220,235,235,.5),transparent),radial-gradient(1.5px 3px at 40% 71%,rgba(220,235,235,.45),transparent),radial-gradient(2px 3px at 72% 88%,rgba(220,235,235,.5),transparent),repeating-linear-gradient(180deg,#3b4240 0 52px,#262b29 52px 55px),#343a38}
+img,.ph,.pfv figure,.thumbs button,.emo button,.picks span,.hi,svg image{-webkit-user-drag:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -753,6 +754,11 @@ if (ner) {
   ner.querySelector(".img").addEventListener("click", () => open("A"));
 }
 }
+</script>
+<script>
+/* 그림 저장 막기: 오른쪽 클릭·끌어 놓기·길게 누르기 */
+document.addEventListener("contextmenu", e => { if (e.target.closest("img,figure,.pane,.ner .img,.map,.pfv,.thumbs,.emo,.picks,.guide,.world,.hb")) e.preventDefault(); });
+document.addEventListener("dragstart", e => { if (e.target.closest("img,figure,.pane,.map,image")) e.preventDefault(); });
 </script>
 </body>
 </html>
