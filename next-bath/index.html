@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>남편은 옆 탕에 있다 · 레테 목욕탕</title>
+<meta name="description" content="벽 하나 너머에 남편을 두고, 아내는 내 탕에 들어왔다. 크랙 스토리 「남편은 옆 탕에 있다」 세계관 소개.">
+<meta property="og:title" content="남편은 옆 탕에 있다">
+<meta property="og:description" content="벽 하나 너머에 남편을 두고, 아내는 내 탕에 들어왔다.">
+<meta property="og:image" content="https://raw.githubusercontent.com/hapaegi-code/12/refs/heads/main/BT22.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@300;500;800&family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;500;700&family=Black+Han+Sans&family=Nanum+Pen+Script&family=Nanum+Myeongjo:wght@800&family=Gaegu:wght@700&family=Diphylleia&display=swap" rel="stylesheet">
+<style>
+/* CONCEPT 「벽 하나」 — 부부마다 한 화면, 가운데 젖은 돌벽. 한쪽은 옆 탕에서 기다리는 남편(새벽빛), 한쪽은 내 탕에 들어온 아내(등불빛)
+   과감함은 한 곳: 아내의 그림을 화면 가득, 이름을 아주 크게. 벽에 귀를 대면 두 사람의 얼굴이 바뀌고 벽 너머 말이 새어 듦
+   COLOUR 밤 돌 #141A1C / 젖은 돌 #2E3431 / 김 #F1EEE8 / 남편 쪽 새벽 #7C9DB0 / 아내 쪽 등불 #E3A257 / 봉랍 #9B2335 / 인물마다 고유색 --t
+   TYPE 제목·이름 Hahmlet / 아내의 말·본문 Gowun Batang / 안내 IBM Plex Sans KR / 남편의 편지는 남편마다 다른 글씨 */
+:root{--stone:#141A1C;--wet:#2E3431;--steam:#F1EEE8;--dawn:#7C9DB0;--lamp:#E3A257;--wax:#9B2335;--ink:#EDE8E0;--mute:#A8A39A;--ease:cubic-bezier(.22,.8,.24,1);
+--IMG:"https://raw.githubusercontent.com/hapaegi-code/12/refs/heads/main/"}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--stone);color:var(--ink);font:16px/1.75 "IBM Plex Sans KR",sans-serif;word-break:keep-all;overflow-wrap:break-word;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{margin:0;font-weight:400;line-height:1.05;text-wrap:balance}
+p{margin:0 0 1em}
+button{font:inherit;color:inherit;cursor:pointer}
+img{display:block;max-width:100%}
+:focus-visible{outline:2px solid var(--lamp);outline-offset:3px}
+.wallbg{background:linear-gradient(90deg,rgba(0,0,0,.45),transparent 22%,transparent 78%,rgba(0,0,0,.45)),radial-gradient(2px 3px at 30% 18%,rgba(220,235,235,.55),transparent),radial-gradient(2px 4px at 64% 42%,rgba(220,235,235,.5),transparent),radial-gradient(1.5px 3px at 40% 71%,rgba(220,235,235,.45),transparent),radial-gradient(2px 3px at 72% 88%,rgba(220,235,235,.5),transparent),repeating-linear-gradient(180deg,#3b4240 0 52px,#262b29 52px 55px),#343a38}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<!-- 입장: 해 질 무렵 접수대에 도착한 편지 다섯 통 -->
+<style>
+#gate{position:fixed;inset:0;z-index:50;display:grid;place-items:center;overflow:auto;padding:28px 16px;
+ background:radial-gradient(48% 40% at 50% 40%,rgba(227,162,87,.28),transparent 70%),radial-gradient(120% 90% at 50% 40%,transparent 40%,rgba(0,0,0,.8)),repeating-linear-gradient(91deg,#22170f 0 4px,#2a1d13 4px 11px,#1f150d 11px 14px,#2c1f15 14px 24px);transition:opacity .9s var(--ease),visibility 0s .9s}
+#gate.gone{opacity:0;visibility:hidden}
+.gin{width:min(1100px,100%);text-align:center}
+.gk{font-size:14px;color:#c7a77a;letter-spacing:.08em;margin-bottom:10px}
+.gt{font-family:Hahmlet,serif;font-weight:800;font-size:clamp(40px,7vw,92px);color:var(--steam);margin-bottom:12px}
+.gs{font-family:"Gowun Batang",serif;font-size:clamp(16px,1.6vw,19px);color:#d9cbb4;margin-bottom:clamp(36px,6vw,64px)}
+.envs{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(14px,2.4vw,30px);perspective:900px}
+.env{position:relative;width:clamp(132px,17vw,190px);aspect-ratio:3/2;border:0;padding:0;background:var(--pp);border-radius:3px;box-shadow:0 18px 30px -14px rgba(0,0,0,.8),inset 0 0 0 1px rgba(0,0,0,.15);transform:rotate(var(--r));transition:transform .4s var(--ease)}
+.env:nth-child(1){--r:-4deg}.env:nth-child(2){--r:3deg}.env:nth-child(3){--r:-2deg}.env:nth-child(4){--r:5deg}.env:nth-child(5){--r:-3deg}
+.env:hover,.env:focus-visible{transform:rotate(0) translateY(-8px)}
+.env::before{content:"";position:absolute;inset:0;background:linear-gradient(to bottom right,transparent 49.5%,rgba(0,0,0,.14) 50%,transparent 51%),linear-gradient(to bottom left,transparent 49.5%,rgba(0,0,0,.14) 50%,transparent 51%);border-radius:3px}
+.flap{position:absolute;left:0;right:0;top:0;height:58%;background:var(--pp);clip-path:polygon(0 0,100% 0,50% 100%);filter:brightness(.92);transform-origin:top;transition:transform .6s var(--ease);z-index:2}
+.seal{position:absolute;z-index:3;left:50%;top:58%;width:30%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.35),transparent 40%),var(--sl);box-shadow:0 2px 4px rgba(0,0,0,.4);display:grid;place-items:center;transition:opacity .3s}
+.seal svg{width:58%;height:58%}
+.env .who{position:absolute;left:0;right:0;top:calc(100% + 12px);font-size:14px;color:#d9cbb4;white-space:nowrap}
+.env .peek{opacity:0;position:absolute;z-index:1;left:8%;right:8%;top:8%;bottom:8%;background:#f4efe4;color:#2a241c;font-size:12px;line-height:1.5;padding:10px;text-align:left;transition:transform .7s var(--ease) .25s;font-family:"Gowun Batang",serif;overflow:hidden}
+.env.open .flap{transform:rotateX(180deg)}
+.env.open .seal{opacity:0}
+.env.open .peek{opacity:1;transform:translateY(-62%);z-index:4;transition:transform .7s var(--ease) .25s,opacity .3s .2s}
+.gh{margin-top:clamp(54px,7vw,80px);font-family:"Gowun Batang",serif;color:#e8d6b8;font-size:17px}
+.gh button{background:none;border:0;border-bottom:1px solid #c7a77a;padding:0 0 2px;color:#c7a77a;font-size:15px;margin-top:10px}
+.gn{margin-top:28px;font-size:12px;color:#8d7b66}
+</style>
+<div id="gate" role="dialog" aria-modal="true" aria-labelledby="gt">
+  <div class="gin">
+    <p class="gk">레테 목욕탕 · 해 질 무렵</p>
+    <h1 class="gt" id="gt">남편은 옆 탕에 있다</h1>
+    <p class="gs">봉인도 필체도 전부 다른 편지 다섯 통이 한꺼번에 도착했다. 부탁은 똑같았다. 아내를 맡아 달라.</p>
+    <div class="envs" id="envs"></div>
+    <p class="gh">오늘 밤 먼저 뜯을 편지를 고른다<br><button type="button" id="all">다섯 통을 한꺼번에 받아 든다</button></p>
+    <p class="gn">19세 이상 · 이 페이지는 창작 스토리의 세계관 소개용 가상 페이지입니다.</p>
+  </div>
+</div>
+
+<!-- 첫 화면: 벽을 사이에 둔 제목 -->
+<style>
+.hero{position:relative;min-height:100svh;display:grid;grid-template-columns:minmax(0,1fr) clamp(44px,5vw,72px) minmax(0,1fr);grid-template-rows:1fr auto;overflow:hidden;isolation:isolate}
+.hero .bg{position:absolute;inset:0;z-index:-2;background:linear-gradient(180deg,rgba(20,26,28,.55),rgba(20,26,28,.35) 40%,var(--stone)),url("https://raw.githubusercontent.com/hapaegi-code/12/refs/heads/main/L3.webp") center/cover;transform:scale(1.06);transition:transform 2.4s var(--ease)}
+body.in .hero .bg{transform:none}
+.hero .l{background:linear-gradient(90deg,rgba(40,70,90,.55),rgba(40,70,90,.2));display:flex;align-items:center;justify-content:flex-end;padding:0 clamp(18px,4vw,60px)}
+.hero .r{background:linear-gradient(270deg,rgba(150,80,30,.45),rgba(150,80,30,.12));display:flex;align-items:center;padding:0 clamp(18px,4vw,60px)}
+.hero .w{grid-row:1/3;grid-column:2;box-shadow:0 0 40px rgba(0,0,0,.6)}
+.hero h2{font-family:Hahmlet,serif;font-weight:800;font-size:clamp(46px,8.6vw,150px);line-height:.98;letter-spacing:-.03em;transition:opacity 1.2s var(--ease),transform 1.2s var(--ease);opacity:0}
+.hero .l h2{color:#cfe0ea;text-align:right;transform:translateX(-30px)}
+.hero .r h2{color:#ffd9a8;transform:translateX(30px);transition-delay:.3s}
+body.in .hero h2{opacity:1;transform:none}
+.hero .foot{grid-column:1/-1;grid-row:2;display:grid;grid-template-columns:minmax(0,1fr) clamp(44px,5vw,72px) minmax(0,1fr);padding-bottom:clamp(40px,7vh,80px)}
+.hero .foot p{margin:0;font-family:"Gowun Batang",serif;font-size:clamp(16px,1.6vw,20px);line-height:1.7}
+.hero .foot .a{text-align:right;padding-right:clamp(18px,4vw,60px);color:#cfe0ea}
+.hero .foot .b{grid-column:3;padding-left:clamp(18px,4vw,60px);color:#f6dfbf}
+.hero .foot small{display:block;font-family:"IBM Plex Sans KR",sans-serif;font-size:13px;color:var(--mute);margin-top:8px}
+@media(max-width:700px){.hero h2{font-size:clamp(34px,11vw,52px)}.hero .foot{grid-template-columns:minmax(0,1fr)}.hero .foot .a,.hero .foot .b{grid-column:1;text-align:center;padding:0 16px}.hero .foot .a{margin-bottom:10px}.hero .w{grid-row:1}.hero{grid-template-rows:1fr auto}}
+</style>
+<main>
+<section class="hero" aria-label="작품 제목">
+  <div class="bg" aria-hidden="true"></div>
+  <div class="l"><h2>남편은</h2></div>
+  <div class="w wallbg" aria-hidden="true"></div>
+  <div class="r"><h2>옆 탕에<br>있다</h2></div>
+  <div class="foot"><p class="a">벽 하나 너머에 남편을 두고,<small>옆 탕에서 기다리는 사람</small></p><p class="b">아내는 내 탕에 들어왔다.<small>내 탕에 들어온 사람</small></p></div>
+</section>
+
+<!-- 레테 목욕탕 이용 안내 -->
+<style>
+.guide{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center;max-width:1240px;margin:0 auto;padding:clamp(80px,11vw,160px) clamp(18px,4vw,48px)}
+.guide figure{margin:0;position:relative}
+.guide figure img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:2px;filter:saturate(.9)}
+.guide figcaption{font-size:13px;color:var(--mute);margin-top:10px}
+.guide h2{font-family:Hahmlet,serif;font-weight:500;font-size:clamp(32px,4vw,56px);margin-bottom:24px;color:var(--steam)}
+.rules{list-style:none;padding:0;margin:0;font-family:"Gowun Batang",serif;font-size:18px}
+.rules li{padding:16px 0;border-top:1px solid rgba(241,238,232,.14)}
+.rules b{display:block;font-family:"IBM Plex Sans KR",sans-serif;font-size:13px;font-weight:500;color:var(--lamp);margin-bottom:2px}
+@media(max-width:820px){.guide{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="guide" aria-labelledby="gh">
+  <figure><img src="https://raw.githubusercontent.com/hapaegi-code/12/refs/heads/main/L7.webp" alt="등불이 켜진 목욕탕 휴게실" loading="lazy"><figcaption>노맨즈 크로스, 레테 목욕탕 휴게실</figcaption></figure>
+  <div>
+    <h2 id="gh">레테 목욕탕 이용 안내</h2>
+    <ul class="rules">
+      <li><b>결계</b>문턱 안에서는 칼도 마법도 잠듭니다. 여기서는 아무도 싸우지 못합니다.</li>
+      <li><b>규칙</b>탕 안의 일은 탕 밖으로 가져가지 않습니다. 남편분들이 이곳을 고른 이유입니다.</li>
+      <li><b>옆 탕</b>탕과 탕 사이는 돌벽 하나입니다. 물소리는 막아도 목소리는 다 막지 못합니다.</li>
+      <li><b>객실</b>2층에 자고 가실 방이 몇 칸 있습니다. 벽이 얇습니다. 씻고 가시는 것과 자고 가시는 것은 다릅니다.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 다섯 쌍: 벽 하나를 사이에 둔 한 화면씩 -->
+<style>
+.cp{--x:34fr;position:relative;display:grid;grid-template-columns:minmax(0,34fr) clamp(56px,5vw,76px) minmax(0,66fr);grid-template-areas:"h w f";height:min(100svh,940px);min-height:640px;border-top:1px solid #000;overflow:hidden}
+.cp.flip{grid-template-columns:minmax(0,66fr) clamp(56px,5vw,76px) minmax(0,34fr);grid-template-areas:"f w h"}
+.pane{position:relative;overflow:hidden;isolation:isolate}
+.hus{grid-area:h;background:#1c2830}
+.wife{grid-area:f;background:#2a1d14}
+.wl{grid-area:w;position:relative;z-index:3;display:grid;place-items:center;box-shadow:0 0 50px rgba(0,0,0,.7)}
+.ph{position:absolute;inset:0;z-index:-2;background-size:cover;background-repeat:no-repeat;transition:opacity .7s var(--ease),transform 6s var(--ease)}
+.ph.b{opacity:0}
+.cp.on .ph.b{opacity:1}
+.cp.on .ph.a{opacity:0}
+.hus .ph{filter:saturate(.55) brightness(.78) contrast(1.05)}
+.hus::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(28,48,62,.55),rgba(20,30,40,.25) 45%,rgba(14,20,24,.9)),radial-gradient(70% 40% at 50% 30%,rgba(230,240,245,.12),transparent)}
+.wife::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(18,12,8,.92),rgba(18,12,8,.35) 42%,transparent 70%),linear-gradient(var(--side,90deg),rgba(18,12,8,.65),transparent 46%)}
+.cp.flip .wife::after{--side:270deg}
+.steam{position:absolute;inset:-20% -10% auto;height:70%;z-index:-1;background:radial-gradient(closest-side,rgba(255,255,255,.22),transparent) 20% 60%/60% 40% no-repeat,radial-gradient(closest-side,rgba(255,255,255,.16),transparent) 75% 30%/70% 50% no-repeat;filter:blur(18px);animation:steam 11s ease-in-out infinite;pointer-events:none}
+@keyframes steam{0%,100%{transform:translateY(8%);opacity:.6}50%{transform:translateY(-6%);opacity:1}}
+/* 남편 쪽 */
+.hin{position:absolute;inset:auto 0 0 0;padding:clamp(18px,2.6vw,36px)}
+.tag{font-size:13px;color:#b9cdd8;margin-bottom:10px}
+.hn{font-family:Hahmlet,serif;font-weight:500;font-size:clamp(26px,2.6vw,38px);color:#dfeaf0}
+.hd{font-size:14px;color:#a9bcc6;margin:6px 0 16px;line-height:1.6}
+.letter{position:relative;background:var(--pp);color:var(--pk);padding:16px 18px 18px;transform:rotate(-1.4deg);box-shadow:0 14px 26px -12px rgba(0,0,0,.8);font-family:var(--pf);font-size:var(--ps,17px);line-height:1.55}
+.letter::before{content:"";position:absolute;right:14px;top:-10px;width:28px;height:28px;border-radius:50%;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.3),transparent 45%),var(--sl);box-shadow:0 2px 3px rgba(0,0,0,.4)}
+.letter s{opacity:.55}
+/* 벽 */
+.ear{position:sticky;top:50%;display:flex;flex-direction:column;align-items:center;gap:6px;width:clamp(48px,4.4vw,64px);padding:12px 0;border:1px solid rgba(241,238,232,.35);border-radius:999px;background:rgba(20,26,28,.72);backdrop-filter:blur(4px);font-size:13px;line-height:1.25;writing-mode:vertical-rl;letter-spacing:.12em;color:var(--steam);transition:background .3s,color .3s,box-shadow .3s}
+.ear svg{writing-mode:horizontal-tb;width:22px;height:22px}
+.ear:hover{background:rgba(227,162,87,.25)}
+.cp.on .ear{background:var(--lamp);color:#2a1a0c;box-shadow:0 0 30px rgba(227,162,87,.6)}
+.cp.on .wl::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 30%,rgba(255,214,160,.28) 50%,transparent 70%);animation:seep 2.4s ease-in-out infinite;pointer-events:none}
+@keyframes seep{50%{opacity:.4}}
+/* 아내 쪽 */
+.fin{position:absolute;inset:auto 0 0 0;padding:clamp(22px,3.6vw,56px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 30px;align-items:end}
+.cp.flip .fin{text-align:left}
+.bath{font-size:13px;color:#f0c890;margin-bottom:6px}
+.nm{font-family:Hahmlet,serif;font-weight:800;font-size:clamp(58px,8.4vw,136px);line-height:.92;letter-spacing:-.03em;color:#fff7ec;text-shadow:0 4px 30px rgba(0,0,0,.45)}
+.nm small{display:block;font-family:"IBM Plex Sans KR",sans-serif;font-weight:500;font-size:clamp(14px,1.2vw,16px);letter-spacing:0;color:var(--t);margin-top:12px;text-shadow:none}
+.say{font-family:"Gowun Batang",serif;font-weight:700;font-size:clamp(20px,2vw,28px);line-height:1.45;color:#fff;margin:20px 0 12px;max-width:22em}
+.say::before{content:"";display:block;width:36px;height:2px;background:var(--t);margin-bottom:14px}
+.ds{font-family:"Gowun Batang",serif;font-size:16px;color:#e3d8c8;max-width:30em;margin:0}
+.side{display:flex;flex-direction:column;gap:14px;align-items:flex-end;min-width:200px}
+.thumbs{display:flex;gap:8px}
+.thumbs button{width:62px;aspect-ratio:3/4;border:0;padding:0;border-radius:2px;background-size:cover;background-position:50% 12%;opacity:.55;outline:1px solid rgba(255,255,255,.3);transition:opacity .3s,outline-color .3s,transform .3s}
+.thumbs button[aria-pressed=true]{opacity:1;outline:2px solid var(--t);transform:translateY(-3px)}
+.thumbs button:hover{opacity:.9}
+.tcap{font-size:12px;color:#cdbfae;text-align:right;min-height:1.4em}
+.ring{width:200px;font-size:13px;color:#e3d8c8}
+.ring .bar{display:block;height:4px;background:rgba(255,255,255,.18);border-radius:4px;margin:6px 0 10px;overflow:hidden}
+.ring .bar i{display:block;height:100%;width:var(--v);background:linear-gradient(90deg,var(--dawn),#d6e6ee)}
+.ring b{font-weight:500;color:#fff}
+/* 벽 너머로 새는 말 */
+.leak{position:absolute;z-index:2;left:clamp(18px,2.6vw,36px);right:clamp(18px,2.6vw,36px);top:clamp(70px,10vh,110px);font-size:clamp(20px,2.2vw,30px);line-height:1.35;opacity:0;transform:translateY(8px);transition:opacity .6s var(--ease) .15s,transform .6s var(--ease) .15s;pointer-events:none}
+.cp.on .leak{opacity:1;transform:none}
+.hus .leak{font-family:var(--pf);color:#e9f2f6;text-shadow:0 2px 14px rgba(0,0,0,.7)}
+.wife .leak{font-family:"Gowun Batang",serif;font-weight:700;color:#fff1de;text-shadow:0 2px 14px rgba(0,0,0,.7);max-width:16em}
+.cp.flip .wife .leak{left:auto;text-align:right}
+.leak small{display:block;font-family:"IBM Plex Sans KR",sans-serif;font-weight:400;font-size:12px;letter-spacing:.04em;color:rgba(255,255,255,.7);margin-bottom:6px}
+@media(max-width:1100px){.fin{grid-template-columns:minmax(0,1fr)}.side{align-items:flex-start}.tcap{text-align:left}}
+@media(max-width:860px){
+ .cp,.cp.flip{grid-template-columns:minmax(0,1fr);grid-template-areas:"f" "w" "h";height:auto;min-height:0}
+ .wife{aspect-ratio:auto;min-height:0}
+ .wife .ph{height:min(118vw,620px);position:relative;inset:auto}
+ .wife .ph.b{position:absolute;top:0;left:0;right:0}
+ .wife::after{height:min(118vw,620px);bottom:auto;background:linear-gradient(0deg,#120c08,rgba(18,12,8,.2) 40%,transparent 70%)}
+ .fin{position:relative;margin-top:-140px;padding:0 20px 34px}
+ .nm{font-size:clamp(52px,16vw,80px)}
+ .wl{height:64px}
+ .ear{position:static;writing-mode:horizontal-tb;flex-direction:row;width:auto;padding:10px 18px}
+ .hus{min-height:520px}
+ .leak{top:24px}
+ .wife .leak{top:24px;max-width:80%}
+ .cp.flip .wife .leak{left:clamp(18px,2.6vw,36px);right:auto;text-align:left}
+}
+</style>
+<div id="couples"></div>
+
+<!-- 네리스: 아무도 보내지 않은 단 한 사람 -->
+<style>
+.ner{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:min(100svh,900px);overflow:hidden;isolation:isolate;background:radial-gradient(80% 70% at 70% 40%,#1e6c77,#0b2e35 70%)}
+.ner .img{position:relative;min-height:520px}
+.ner .img .ph{filter:saturate(1.05)}
+.ner .img::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 60%,#0f3a42),linear-gradient(0deg,rgba(11,46,53,.7),transparent 40%)}
+.ner .tx{display:flex;flex-direction:column;justify-content:center;padding:clamp(40px,6vw,90px) clamp(20px,5vw,80px)}
+.ner .bath{color:#9fe3ea}
+.ner .nm small{color:#8fe0e8}
+.ner .say::before{background:#8fe0e8}
+.ner .thumbs button[aria-pressed=true]{outline-color:#8fe0e8}
+@media(max-width:860px){.ner{grid-template-columns:minmax(0,1fr)}.ner .img{min-height:0;height:min(118vw,600px)}.ner .img::after{background:linear-gradient(0deg,#0f3a42,transparent 45%)}}
+</style>
+<section class="ner" id="c-A" aria-labelledby="nA">
+  <div class="img pane"><span class="ph a" id="nerph" style="background-image:url('https://raw.githubusercontent.com/hapaegi-code/12/refs/heads/main/AP2.webp');background-position:50% 18%"></span></div>
+  <div class="tx">
+    <p class="bath">어느 탕에서든 솟아오름</p>
+    <h2 class="nm" id="nA">네리스<small>레테 샘의 정령 · 목욕탕의 동업자</small></h2>
+    <p class="say">"인간들은 이상해. 제 아내를 남한테 빌려주고."</p>
+    <p class="ds">남편을 보낸 적도, 보내진 적도 없는 단 한 사람. 물이 닿는 곳의 비밀은 다 알면서 제 이야기는 하지 않는다. 요즘 처음 보는 감정 하나를 배우는 중이다.</p>
+    <div class="thumbs" id="nthumbs" style="margin-top:22px"></div>
+  </div>
+</section>
+
+<!-- 끝: 오늘 밤은 누구야 -->
+<style>
+.end{padding:clamp(90px,12vw,170px) clamp(18px,4vw,48px) clamp(60px,8vw,110px);text-align:center;background:linear-gradient(var(--stone),#0d1113)}
+.end h2{font-family:Hahmlet,serif;font-weight:800;font-size:clamp(36px,5.6vw,84px);color:var(--steam);margin-bottom:14px}
+.end .q{font-family:"Gowun Batang",serif;color:#bdb5a8;margin-bottom:clamp(36px,5vw,60px)}
+.picks{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(12px,2vw,26px)}
+.picks button{width:clamp(96px,13vw,150px);border:0;background:none;padding:0;text-align:center;color:#d8d0c4;font-family:Hahmlet,serif;font-size:17px}
+.picks span{display:block;aspect-ratio:3/4;border-radius:999px 999px 6px 6px;background-size:cover;background-position:50% 14%;margin-bottom:10px;filter:saturate(.5) brightness(.75);outline:1px solid rgba(255,255,255,.2);transition:filter .4s,outline-color .4s,transform .4s var(--ease)}
+.picks button:hover span{filter:none}
+.picks button[aria-pressed=true] span{filter:none;outline:3px solid var(--t);transform:translateY(-6px)}
+.tonight{min-height:3.4em;margin:clamp(28px,4vw,44px) auto 0;max-width:34em;font-family:"Gowun Batang",serif;font-size:clamp(17px,1.6vw,20px);color:#efe3d0}
+.go{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:64px;padding:14px 48px;margin-top:18px;border-radius:999px;background:var(--lamp);color:#24160a;font-family:Hahmlet,serif;font-weight:800;font-size:clamp(20px,2vw,24px);text-decoration:none;transition:transform .2s,background .3s}
+.go small{font-family:"IBM Plex Sans KR",sans-serif;font-weight:500;font-size:13px}
+.go:hover{background:#f0b878}.go:active{transform:scale(.97)}
+footer{padding:26px 18px;text-align:center;font-size:12.5px;color:#7b766d;background:#0d1113}
+</style>
+<section class="end" aria-labelledby="eh">
+  <h2 id="eh">그래서, 오늘 밤은 누구야?</h2>
+  <p class="q">네리스가 찻잔 속에서 턱을 괴고 묻는다. 옆 탕에서는 벌써 물소리가 난다.</p>
+  <div class="picks" id="picks"></div>
+  <p class="tonight" id="tonight" aria-live="polite"></p>
+  <a class="go playlink" href="#">문을 연다<small>크랙에서 플레이</small></a>
+</section>
+</main>
+<footer>19세 이상 · 이 페이지는 크랙 스토리 「남편은 옆 탕에 있다」의 세계관 소개용 가상 페이지이며, 등장인물은 모두 성인이고 인물·국가·기관은 모두 허구입니다.</footer>
+
+<script>
+{
+const CRACK_URL = ""; // 크랙 작품 주소
+const BASE = "https://raw.githubusercontent.com/hapaegi-code/12/refs/heads/main/";
+const U = n => BASE + n + ".webp";
+/* 남편 그림이 아직 없을 때 보일 김 너머 실루엣 */
+const SIL = c => "data:image/svg+xml," + encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 600'><defs><radialGradient id='g' cx='.5' cy='.35' r='.7'><stop offset='0' stop-color='${c}' stop-opacity='.55'/><stop offset='1' stop-color='#0e161b'/></radialGradient></defs><rect width='400' height='600' fill='url(#g)'/><filter id='b'><feGaussianBlur stdDeviation='9'/></filter><g filter='url(#b)' fill='#0a1115' fill-opacity='.9'><ellipse cx='200' cy='215' rx='46' ry='56'/><path d='M60 600c10-170 70-280 140-280s130 110 140 280z'/></g><g fill='#fff' fill-opacity='.09' filter='url(#b)'><ellipse cx='120' cy='420' rx='120' ry='40'/><ellipse cx='300' cy='330' rx='140' ry='36'/></g></svg>`);
+
+/* 부부 다섯 쌍. 아내 그림은 저장소 12의 기존 그림, 남편 그림은 올라오면 자동으로 보임 */
+const C = [
+ {k:"B",t:"#E0525C",bath:"1번 열탕",nm:"카르미나",ti:"마왕군 사천왕 '홍염'",main:"BT22",listen:"BT5",fx:"50% 16%",
+  thumbs:[["BT22","내 탕에서"],["BG14","휴게실에서"],["BP1","남편이 아는 얼굴"]],
+  say:"\"업무다, 인간. 빨리 끝내라.\"",ds:"전장에선 이름만 들려도 적이 떠는 장군. 탕에 들어가면 말끝이 늘어지고 투덜거린다. 남편의 눈은 아직 똑바로 보지 못한다.",
+  ring:80,ask:"후계를 가질 것",leak:"들린다. 저 사람, 아직 안 갔다.",
+  h:{k:"H",nm:"발타르",ti:"마왕군 대장군",ds:"과묵한 거구. 전장을 함께 걸어온 전우 같은 남편. 감정은 눈과 턱에만 조금 드러난다.",main:"HT3",listen:"HT4",
+   pf:"'Black Han Sans',sans-serif",ps:"18px",pp:"#d9d2c4",pk:"#1b1714",sl:"#1d1a1a",
+   letter:"후계가 필요하다. 협조 바람.<br>추신, 등이 자주 결리는 사람이다.",leak:"……오래 걸리는군."}},
+ {k:"C",t:"#E8B84E",bath:"2번 온탕",nm:"루치아",ti:"대신전의 성녀",main:"CT22",listen:"CT5",fx:"50% 14%",
+  thumbs:[["CT22","내 탕에서"],["CG13","휴게실에서"],["CP1","남편이 아는 얼굴"]],
+  say:"\"의식이에요. 경건하게… 부탁드립니다, 주인님.\"",ds:"웃지 않는 규율의 성녀. 혼인했지만 아직 첫날밤을 치르지 못했다. 취하면 말이 짧고 솔직해진다.",
+  ring:70,ask:"빛을 다루는 법을 익힐 것",leak:"벽 틈으로 빛이 새면 어쩌지.",
+  h:{k:"J",nm:"세드릭",ti:"성기사단 부단장",ds:"다정하고 겁 많은 새신랑. 아내의 손도 제대로 잡아 보지 못했다. 손이 자주 떨린다.",main:"JT3",listen:"JT6",
+   pf:"'Nanum Pen Script',cursive",ps:"23px",pp:"#f3efe6",pk:"#2c3a55",sl:"#c8a23c",
+   letter:"눈이 나은 지 얼마 안 되어 글씨가 엉망입니다. 아내가, 그, 빛이… 죄송합니다. 겪어 보시면 압니다.",leak:"벽이… 환해졌어."}},
+ {k:"D",t:"#9CC27E",bath:"3번 열탕",nm:"엘리시엔",ti:"솔라스 기사단장",main:"DT14",listen:"DT5",fx:"50% 14%",
+  thumbs:[["DT14","내 탕에서"],["DG13","휴게실에서"],["DP1","남편이 아는 얼굴"]],
+  say:"\"가르쳐 봐라, 주인장. 배워서 그자를 이겨야 한다.\"",ds:"인간 측 최강의 기사단장. 백 년째 남편과 각방을 쓴다. 지기 싫을 때 말이 빨라지고, 사소한 손길에 귀까지 붉어진다.",
+  ring:20,ask:"여자가 무엇인지 배울 것",leak:"듣고 있겠지. 그럼 더더욱 질 수 없다.",
+  h:{k:"K",nm:"아에릴",ti:"엘프 왕족",ds:"오만한 남편. 첫날밤 침대 한가운데 검이 놓인 뒤로 백 년. 무너질 땐 고개부터 돌린다.",main:"KT1",listen:"KT4",
+   pf:"'Nanum Myeongjo',serif",ps:"18px",pp:"#e6ecdf",pk:"#1f2a1c",sl:"#9aa7a3",
+   letter:"목석 같은 여자다. 여자가 무엇인지 가르쳐 봐라.<br><s>정 안 되겠거든 돌려보내라.</s>",leak:"흥. 목석이 소리는 내는군."}},
+ {k:"E",t:"#C9D2DA",bath:"노천탕",nm:"하티",ti:"늑대 수인 용병",main:"ET14",listen:"ET5",fx:"50% 14%",
+  thumbs:[["ET14","내 탕에서"],["EG13","휴게실에서"],["EP1","남편이 아는 얼굴"]],
+  say:"\"야. 오늘 보름이야. …미안, 먼저 사과할게.\"",ds:"값만 맞으면 어느 편이든 서는 용병. 남편을 진심으로 사랑한다. 꼬리가 감정을 숨기지 못한다.",
+  ring:100,ask:"보름달 밤을 맡길 것, 약속 셋",leak:"냄새… 맡으면 안 되는데.",
+  h:{k:"M",nm:"로건",ti:"늑대 수인 용병",ds:"호탕한 남편. 둘이 살 집을 사려고 전선에 나간다. 귀와 꼬리가 먼저 티를 낸다.",main:"MT3",listen:"MT4",
+   pf:"'Gaegu',cursive",ps:"20px",pp:"#e8dcc6",pk:"#3a2a1a",sl:"#7a6a58",
+   letter:"오늘이 보름이다. 난 새벽에 전선으로 간다. 잘 부탁한다.<br>목덜미는 물지 마라. 거긴 내 자리다.",leak:"목덜미만은… 알지?"}},
+ {k:"F",t:"#D46A8C",bath:"밤의 개인탕",nm:"이졸데",ti:"녹스 백작부인",main:"FT22",listen:"FT5",fx:"50% 14%",
+  thumbs:[["FT22","내 탕에서"],["FG14","휴게실에서"],["FP1","남편이 아는 얼굴"]],
+  say:"\"남편께 보낼 이야기가 필요하답니다. 근사하게 부탁드리지요, 주인 양반.\"",ds:"모든 게 지루한 사백 년의 백작부인. 해가 진 뒤에만 온다. 웃는 얼굴로 비꼰다.",
+  ring:75,ask:"안긴 이야기를 자세히 적어 보낼 것",leak:"이건… 편지에 쓰지 않을래요.",
+  h:{k:"N",nm:"알브레히트",ti:"녹스 백작",ds:"나른한 남편. 사백 년을 함께한 사이좋은 부부. 질투할 때만 살아난다.",main:"NT1",listen:"NT4",
+   pf:'Diphylleia,serif',ps:"18px",pp:"#17121a",pk:"#e9d9e2",sl:"#7a1830",
+   letter:"그대 품에서 어떤 얼굴을 하는지, 한 줄도 빠짐없이 적어 보내라 일러 두었습니다. 부디 최선을 다해 주시지요.",leak:"더 크게. 한 줄도 놓치지 않을 테니."}}
+];
+const ear = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 9a4 4 0 1 1 8 0c0 3-3 4-3 7a2.5 2.5 0 0 1-5 0M11 9a1 1 0 0 1 2 0c0 1-1 1.5-1 2.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>';
+const vars = h => `--pf:${h.pf};--ps:${h.ps};--pp:${h.pp};--pk:${h.pk};--sl:${h.sl}`;
+document.getElementById("couples").innerHTML = C.map((c, i) => `
+<section class="cp${i % 2 ? " flip" : ""}" id="c-${c.k}" style="--t:${c.t};${vars(c.h)}" aria-labelledby="n${c.k}">
+  <div class="pane hus">
+    <span class="ph a" data-h="${c.h.main}" style="background-position:50% 18%"></span><span class="ph b" data-h="${c.h.listen}" style="background-position:50% 18%"></span><span class="steam" aria-hidden="true"></span>
+    <p class="leak"><small>${c.h.nm}, 벽에 기대어</small>${c.h.leak}</p>
+    <div class="hin"><p class="tag">옆 탕 · 기다리는 남편</p><h3 class="hn">${c.h.nm}</h3><p class="hd">${c.h.ti}. ${c.h.ds}</p><p class="letter">${c.h.letter}</p></div>
+  </div>
+  <div class="wl wallbg"><button type="button" class="ear" aria-pressed="false">${ear}<span>귀를 댄다</span></button></div>
+  <div class="pane wife">
+    <span class="ph a" style="background-image:url('${U(c.main)}');background-position:${c.fx}"></span><span class="ph b" style="background-image:url('${U(c.listen)}');background-position:${c.fx}"></span><span class="steam" aria-hidden="true"></span>
+    <p class="leak"><small>${c.nm}, 숨을 죽이고</small>${c.leak}</p>
+    <div class="fin">
+      <div><p class="bath">${c.bath} · 남편이 보낸 손님</p><h2 class="nm" id="n${c.k}">${c.nm}<small>${c.ti}</small></h2><p class="say">${c.say}</p><p class="ds">${c.ds}</p></div>
+      <div class="side">
+        <div class="thumbs" role="group" aria-label="${c.nm}의 다른 얼굴">${c.thumbs.map((t, j) => `<button type="button" aria-pressed="${j ? "false" : "true"}" data-src="${t[0]}" data-cap="${t[1]}" aria-label="${t[1]}" style="background-image:url('${U(t[0])}')"></button>`).join("")}</div>
+        <p class="tcap">${c.thumbs[0][1]}</p>
+        <div class="ring">남편에게 남은 마음 <b>${c.ring}</b><span class="bar"><i style="--v:${c.ring}%"></i></span>남편의 부탁 · <b>${c.ask}</b></div>
+      </div>
+    </div>
+  </div>
+</section>`).join("");
+
+/* 남편 그림: 저장소에 있으면 쓰고, 없으면 실루엣 */
+document.querySelectorAll(".hus .ph").forEach(el => {
+  const c = getComputedStyle(el.closest(".cp")).getPropertyValue("--t").trim() || "#7C9DB0";
+  el.style.backgroundImage = `url("${SIL(c)}")`;
+  const im = new Image();
+  im.onload = () => { el.style.backgroundImage = `url("${im.src}")`; };
+  im.src = U(el.dataset.h);
+});
+
+/* 벽에 귀를 댄다 */
+document.querySelectorAll(".cp").forEach(cp => {
+  const b = cp.querySelector(".ear"), lab = b.querySelector("span");
+  b.addEventListener("click", () => {
+    const on = cp.classList.toggle("on");
+    b.setAttribute("aria-pressed", on);
+    lab.textContent = on ? "귀를 뗀다" : "귀를 댄다";
+  });
+});
+
+/* 다른 얼굴 고르기 */
+const bindThumbs = (wrap, ph, cap) => wrap.addEventListener("click", e => {
+  const t = e.target.closest("button"); if (!t) return;
+  wrap.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === t));
+  ph.style.backgroundImage = `url('${U(t.dataset.src)}')`;
+  if (cap) cap.textContent = t.dataset.cap;
+});
+document.querySelectorAll(".cp").forEach(cp => bindThumbs(cp.querySelector(".thumbs"), cp.querySelector(".wife .ph.a"), cp.querySelector(".tcap")));
+const nt = document.getElementById("nthumbs");
+nt.innerHTML = [["AP2","기본 모습"],["AT14","성숙한 몸"],["AG13","귀여운 몸"]].map((t, j) => `<button type="button" aria-pressed="${j ? "false" : "true"}" data-src="${t[0]}" aria-label="${t[1]}" style="background-image:url('${U(t[0])}')"></button>`).join("");
+bindThumbs(nt, document.getElementById("nerph"));
+
+/* 봉투 다섯 통 */
+const seals = {
+ H:'<svg viewBox="0 0 20 20"><path d="M5 16c-2-5-1-10 4-13-1 4 0 7 3 9M15 16c2-5 1-10-4-13" fill="none" stroke="#c9b7a0" stroke-width="1.8" stroke-linecap="round"/></svg>',
+ J:'<svg viewBox="0 0 20 20"><path d="M10 3v14M5 8h10" stroke="#fff6da" stroke-width="2.2" stroke-linecap="round"/></svg>',
+ K:'<svg viewBox="0 0 20 20"><path d="M10 3c5 3 5 11 0 14-5-3-5-11 0-14zM10 4v12" fill="none" stroke="#f2f5ee" stroke-width="1.6"/></svg>',
+ M:'<svg viewBox="0 0 20 20"><path d="M4 7l3-4 3 5 3-5 3 4-2 8H6z" fill="none" stroke="#efe2c8" stroke-width="1.6" stroke-linejoin="round"/></svg>',
+ N:'<svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="3" fill="#f5c8d4"/><path d="M10 3c2 2 2 4 0 4s-2-2 0-4zM17 10c-2 2-4 2-4 0s2-2 4 0zM10 17c-2-2-2-4 0-4s2 2 0 4zM3 10c2-2 4-2 4 0s-2 2-4 0z" fill="#f5c8d4"/></svg>'
+};
+const envPaper = {H:"#2b2624",J:"#f1ede2",K:"#d9e2d0",M:"#cdb895",N:"#1b141d"};
+document.getElementById("envs").innerHTML = C.map(c => `<button type="button" class="env" data-k="${c.k}" style="--pp:${envPaper[c.h.k]};--sl:${c.h.sl}" aria-label="${c.h.nm}의 편지 뜯기"><span class="peek">${c.h.letter}</span><span class="flap"></span><span class="seal">${seals[c.h.k]}</span><span class="who">${c.h.nm}</span></button>`).join("");
+const gate = document.getElementById("gate");
+document.body.style.overflow = "hidden";
+const enter = id => {
+  gate.classList.add("gone"); document.body.style.overflow = ""; document.body.classList.add("in");
+  if (id) setTimeout(() => document.getElementById(id).scrollIntoView({ behavior: "smooth" }), 450);
+};
+document.getElementById("envs").addEventListener("click", e => {
+  const b = e.target.closest(".env"); if (!b || b.classList.contains("open")) return;
+  b.classList.add("open");
+  setTimeout(() => enter("c-" + b.dataset.k), 1300);
+});
+document.getElementById("all").addEventListener("click", () => enter());
+
+/* 오늘 밤은 누구야 */
+const picks = document.getElementById("picks"), tonight = document.getElementById("tonight");
+picks.innerHTML = C.map(c => `<button type="button" aria-pressed="false" data-k="${c.k}" style="--t:${c.t}"><span style="background-image:url('${U(c.main)}')"></span>${c.nm}</button>`).join("");
+picks.addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  picks.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
+  const c = C.find(x => x.k === b.dataset.k);
+  const ga = w => ((w.charCodeAt(w.length - 1) - 0xAC00) % 28 ? "이" : "가");
+  tonight.textContent = `오늘 밤은 ${c.nm}. 옆 탕에는 ${c.h.nm}${ga(c.h.nm)} 먼저 들어가 있다.`;
+});
+document.querySelectorAll(".playlink").forEach(a => {
+  if (CRACK_URL) { a.href = CRACK_URL; a.target = "_blank"; a.rel = "noopener"; }
+  else a.addEventListener("click", e => { e.preventDefault(); a.querySelector("small").textContent = "크랙 링크 준비 중"; });
+});
+}
+</script>
+</body>
+</html>
