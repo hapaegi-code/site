@@ -193,6 +193,107 @@ body.in .hero h2{opacity:1;transform:none}
   </div>
 </section>
 
+
+<!-- 안내도: 주인이 그린 목욕탕 평면, 방을 누르면 안이 보임 -->
+<style>
+.plan{max-width:1320px;margin:0 auto;padding:clamp(40px,6vw,90px) clamp(18px,4vw,48px) clamp(100px,12vw,170px)}
+.plan .hd{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 30px;margin-bottom:clamp(24px,3vw,40px)}
+.plan h2{font-family:Hahmlet,serif;font-weight:500;font-size:clamp(32px,4vw,56px);color:var(--steam)}
+.plan .hd p{margin:0;font-family:"Gowun Batang",serif;color:var(--mute);font-size:16px}
+.pl{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,3.5vw,56px);align-items:start}
+.map{position:relative;background:radial-gradient(120% 90% at 50% 40%,#1d2427,#121719);border-radius:4px;box-shadow:inset 0 0 0 1px rgba(241,238,232,.08),0 40px 80px -40px rgba(0,0,0,.9)}
+.map svg{display:block;width:100%;height:auto}
+.map .ln{fill:#1a2124;stroke:rgba(241,238,232,.5);stroke-width:2}
+.map .rm{cursor:pointer;outline:none}
+.map .rm .ln{transition:fill .35s,stroke .35s}
+.map .ph{opacity:.22;transition:opacity .4s;pointer-events:none}.map .rm:hover .ph{opacity:.4}.map .rm.on .ph{opacity:.62}
+.map .rm text{paint-order:stroke;stroke:rgba(10,14,15,.85);stroke-width:5px}
+.map .rm:hover .ln,.map .rm:focus-visible .ln{fill:#252d2f;stroke:#f1eee8}
+.map .rm.on .ln{fill:#3a2c1c;stroke:var(--lamp);stroke-width:3}
+.map .pool{fill:url(#wat);stroke:rgba(143,224,232,.55);stroke-width:2;transition:filter .35s}
+.map .rm.on .pool{filter:brightness(1.35) drop-shadow(0 0 8px rgba(227,162,87,.6))}
+.map .hot{fill:url(#hotw)}.map .cold{fill:url(#coldw)}
+.map text{font-family:"Gowun Batang",serif;font-size:24px;fill:#e9e4da;pointer-events:none}
+.map text.s{font-family:"IBM Plex Sans KR",sans-serif;font-size:15px;fill:#9fa39d}
+.map .rm.on text{fill:#ffd9a8}
+.map .rip{fill:none;stroke:rgba(241,238,232,.25);stroke-width:1.5;animation:rip 4s ease-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes rip{from{transform:scale(.3);opacity:1}to{transform:scale(1.6);opacity:0}}
+.map .wall{stroke:#6d7774;stroke-width:9;stroke-linecap:round}
+.map .riv{fill:none;stroke:rgba(143,224,232,.35);stroke-width:2;stroke-dasharray:14 10;animation:rv 3s linear infinite}
+@keyframes rv{to{stroke-dashoffset:-48}}
+.map .torch{fill:#e3a257;filter:drop-shadow(0 0 5px #e3a257)}
+.room{position:sticky;top:24px}
+.room figure{margin:0;position:relative;overflow:hidden;border-radius:4px;aspect-ratio:1216/832;background:#0e1213}
+.room figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .5s var(--ease),transform 1.2s var(--ease)}
+.room figure img.out{opacity:0;transform:scale(1.04)}
+.room figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 18px 14px;background:linear-gradient(transparent,rgba(0,0,0,.75));font-size:13px;color:#e4ddd0}
+.room h3{font-family:Hahmlet,serif;font-weight:800;font-size:clamp(34px,4vw,58px);color:var(--steam);margin:24px 0 12px}
+.room .f{font-size:13px;color:var(--lamp);margin-bottom:6px}
+.room p.t{font-family:"Gowun Batang",serif;font-size:clamp(17px,1.4vw,19px);line-height:1.9;color:#ddd8cf;max-width:32em;min-height:5.7em}
+.chips{display:none}
+@media(max-width:900px){.pl{grid-template-columns:minmax(0,1fr)}.room{position:static}
+ .chips{display:flex;gap:8px;overflow-x:auto;padding:14px 0 4px;margin:0;list-style:none;scrollbar-width:none}
+ .chips li{flex:none}.chips button{white-space:nowrap;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(241,238,232,.25);background:none;color:#e4ddd0;font-family:"Gowun Batang",serif;font-size:15px}
+ .chips button[aria-pressed=true]{border-color:var(--lamp);color:#ffd9a8;background:rgba(227,162,87,.12)}}
+</style>
+<section class="plan" aria-labelledby="ph">
+  <div class="hd"><h2 id="ph">레테 목욕탕 안내도</h2><p>방을 누르면 안을 들여다볼 수 있습니다.</p></div>
+  <div class="pl">
+    <div>
+    <div class="map">
+      <svg viewBox="0 0 1000 720" role="group" aria-label="목욕탕 평면도">
+        <defs>
+          <linearGradient id="wat" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2b5b60"/><stop offset="1" stop-color="#1b3c40"/></linearGradient>
+          <linearGradient id="hotw" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6a4a35"/><stop offset="1" stop-color="#3d2a20"/></linearGradient>
+          <linearGradient id="coldw" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3f6f86"/><stop offset="1" stop-color="#22465a"/></linearGradient>
+        </defs>
+        <path class="riv" d="M0 30 C120 10 240 50 360 30 S600 10 720 30 S900 50 1000 28"/>
+        <path class="riv" d="M0 52 C140 36 260 70 400 52 S640 34 780 52 S920 66 1000 50" style="animation-duration:4.5s"/>
+        <circle class="torch" cx="140" cy="12" r="3"/><circle class="torch" cx="470" cy="9" r="3"/><circle class="torch" cx="820" cy="12" r="3"/>
+        <text class="s" x="20" y="88">레테강 · 강 건너로 두 나라의 횃불</text>
+        <g class="rm" data-k="open" tabindex="0" role="button" aria-label="노천탕"><rect class="ln" x="330" y="100" width="650" height="110" rx="3"/><image class="ph" href="https://raw.githubusercontent.com/hapaegi-code/12/refs/heads/main/L8.webp" x="332" y="102" width="646" height="106" preserveAspectRatio="xMidYMid slice"/><path class="pool" d="M520 125 C600 110 760 112 860 128 C930 140 940 185 880 195 C760 205 600 200 520 190 C470 180 470 135 520 125Z"/><ellipse class="rip" cx="700" cy="160" rx="60" ry="14"/><text x="350" y="140">노천탕</text><text class="s" x="350" y="162">안뜰 바위탕</text></g><g class="rm" data-k="steam" tabindex="0" role="button" aria-label="증기실"><rect class="ln" x="20" y="100" width="290" height="140" rx="3"/><image class="ph" href="https://raw.githubusercontent.com/hapaegi-code/12/refs/heads/main/L4.webp" x="22" y="102" width="286" height="136" preserveAspectRatio="xMidYMid slice"/><g stroke="rgba(241,238,232,.18)" fill="none"><path d="M200 200 q10-20 0-40 q-10-20 0-40"/><path d="M240 205 q10-20 0-40 q-10-20 0-40"/></g><text x="40" y="150">증기실</text></g><g class="rm" data-k="oil" tabindex="0" role="button" aria-label="향유실"><rect class="ln" x="20" y="250" width="290" height="160" rx="3"/><image class="ph" href="https://raw.githubusercontent.com/hapaegi-code/12/refs/heads/main/L5.webp" x="22" y="252" width="286" height="156" preserveAspectRatio="xMidYMid slice"/><rect x="170" y="300" width="110" height="46" rx="6" fill="none" stroke="rgba(241,238,232,.35)"/><text x="40" y="300">향유실</text><text class="s" x="40" y="322">돌 침상</text></g><g class="rm" data-k="change" tabindex="0" role="button" aria-label="탈의실"><rect class="ln" x="20" y="420" width="290" height="190" rx="3"/><image class="ph" href="https://raw.githubusercontent.com/hapaegi-code/12/refs/heads/main/L2.webp" x="22" y="422" width="286" height="186" preserveAspectRatio="xMidYMid slice"/><g stroke="rgba(241,238,232,.25)"><line x1="180" y1="560" x2="180" y2="595"/><line x1="198" y1="560" x2="198" y2="595"/><line x1="216" y1="560" x2="216" y2="595"/><line x1="234" y1="560" x2="234" y2="595"/><line x1="252" y1="560" x2="252" y2="595"/><line x1="270" y1="560" x2="270" y2="595"/><line x1="288" y1="560" x2="288" y2="595"/></g><text x="40" y="470">탈의실</text></g><g class="rm" data-k="hall" tabindex="0" role="button" aria-label="대욕장 · 온탕"><rect class="ln" x="330" y="220" width="370" height="390" rx="3"/><image class="ph" href="https://raw.githubusercontent.com/hapaegi-code/12/refs/heads/main/L3.webp" x="332" y="222" width="366" height="386" preserveAspectRatio="xMidYMid slice"/><rect class="pool" x="350" y="350" width="330" height="240" rx="26"/><ellipse class="rip" cx="515" cy="470" rx="80" ry="40"/><text x="372" y="395">대욕장 · 온탕</text><text class="s" x="372" y="417">남편들이 기다리는 탕</text></g><g class="rm" data-k="hot" tabindex="0" role="button" aria-label="열탕"><rect class="ln" x="342" y="232" width="164" height="106" rx="3" style="fill:transparent"/><rect class="pool hot" x="352" y="262" width="144" height="66" rx="14"/><text x="356" y="256">열탕</text></g><g class="rm" data-k="cold" tabindex="0" role="button" aria-label="냉탕"><rect class="ln" x="524" y="232" width="164" height="106" rx="3" style="fill:transparent"/><rect class="pool cold" x="534" y="262" width="144" height="66" rx="14"/><text x="538" y="256">냉탕</text></g><g class="rm" data-k="private" tabindex="0" role="button" aria-label="개인탕"><rect class="ln" x="718" y="390" width="180" height="120" rx="3"/><image class="ph" href="https://raw.githubusercontent.com/hapaegi-code/12/refs/heads/main/L6.webp" x="720" y="392" width="176" height="116" preserveAspectRatio="xMidYMid slice"/><circle class="pool" cx="842" cy="455" r="34"/><text x="734" y="430">개인탕</text><text class="s" x="734" y="452">예약제</text></g><g class="rm" data-k="room" tabindex="0" role="button" aria-label="2층 객실"><rect class="ln" x="718" y="220" width="262" height="160" rx="3"/><image class="ph" href="https://raw.githubusercontent.com/hapaegi-code/12/refs/heads/main/L15.webp" x="720" y="222" width="258" height="156" preserveAspectRatio="xMidYMid slice"/><g stroke="rgba(241,238,232,.3)"><line x1="740" y1="300" x2="740" y2="368"/><line x1="754" y1="300" x2="754" y2="368"/><line x1="768" y1="300" x2="768" y2="368"/><line x1="782" y1="300" x2="782" y2="368"/><line x1="796" y1="300" x2="796" y2="368"/><line x1="810" y1="300" x2="810" y2="368"/><line x1="824" y1="300" x2="824" y2="368"/><line x1="838" y1="300" x2="838" y2="368"/><line x1="852" y1="300" x2="852" y2="368"/><line x1="866" y1="300" x2="866" y2="368"/><line x1="880" y1="300" x2="880" y2="368"/><line x1="894" y1="300" x2="894" y2="368"/><line x1="908" y1="300" x2="908" y2="368"/><line x1="922" y1="300" x2="922" y2="368"/><line x1="936" y1="300" x2="936" y2="368"/><line x1="950" y1="300" x2="950" y2="368"/></g><text x="734" y="266">2층 객실</text><text class="s" x="734" y="288">계단을 올라</text></g><g class="rm" data-k="lounge" tabindex="0" role="button" aria-label="휴게실"><rect class="ln" x="718" y="520" width="262" height="90" rx="3"/><image class="ph" href="https://raw.githubusercontent.com/hapaegi-code/12/refs/heads/main/L7.webp" x="720" y="522" width="258" height="86" preserveAspectRatio="xMidYMid slice"/><text x="734" y="570">휴게실</text></g><g class="rm" data-k="gate" tabindex="0" role="button" aria-label="입구 · 접수대"><rect class="ln" x="400" y="630" width="220" height="80" rx="3"/><image class="ph" href="https://raw.githubusercontent.com/hapaegi-code/12/refs/heads/main/L1.webp" x="402" y="632" width="216" height="76" preserveAspectRatio="xMidYMid slice"/><line x1="470" y1="710" x2="550" y2="710" stroke="#e3a257" stroke-width="4"/><text x="428" y="668">입구 · 접수대</text><text class="s" x="428" y="690">문턱 = 결계</text></g><line class="wall" x1="709" y1="390" x2="709" y2="510"/><text class="s" x="709" y="380" text-anchor="middle">벽 하나</text>
+      </svg>
+    </div>
+    <ul class="chips" id="chips"></ul>
+    </div>
+    <div class="room" aria-live="polite">
+      <figure><img id="rimg" src="" alt=""><figcaption id="rcap"></figcaption></figure>
+      <h3 id="rname"></h3>
+      <p class="f" id="rfloor"></p>
+      <p class="t" id="rtext"></p>
+    </div>
+  </div>
+</section>
+
+<script>
+(()=>{const I="https://raw.githubusercontent.com/hapaegi-code/12/refs/heads/main/";
+const R={
+gate:["입구 · 접수대","1층","EP34","하티, 먼 길에서 막 도착","문턱을 넘는 순간 칼도 활도 지팡이도, 공격 마법도 저주도 잠듭니다. 누구를 들이고 누구를 내보낼지는 주인의 말 한마디로 정해집니다."],
+change:["탈의실","1층","CP33","루치아, 성녀의 옷을 벗는 중","갑옷과 법의를 벗어 두는 곳입니다. 진영도 직함도 여기 함께 걸어 두고 들어가십시오."],
+hall:["대욕장 · 온탕","1층","CT22","루치아, 탕가에 기대어","가장 넓은 탕입니다. 남편분들은 대개 이곳에서 기다리십니다. 벽 하나 너머가 개인탕입니다."],
+hot:["열탕","1층 대욕장","BT23","카르미나, 열탕 버티기","손끝이 저릴 만큼 뜨겁습니다. 누가 오래 버티나 겨루는 손님이 있습니다. 쓰러지시면 주인이 건져 드립니다."],
+cold:["냉탕","1층 대욕장","AT24","네리스, 냉탕에서","열탕 뒤에 뛰어드는 찬 탕입니다. 샘의 정령이 가장 자주 솟아오르는 곳이니 놀라지 마십시오."],
+steam:["증기실","1층","DT25","엘리시엔, 증기실에서","달군 돌에 물을 끼얹는 좁은 방입니다. 김이 짙어서 가까이 붙어야 얼굴이 보입니다."],
+oil:["향유실","1층","FT26","이졸데, 돌 침상에 엎드려","따뜻한 돌 침상에 엎드리시면 향유를 바르고, 굽은 긁개로 긁어 낸 뒤 다시 바릅니다. 라벤더는 진정, 장미는 피부, 몰약은 상처, 재스민은 기분을 들뜨게 합니다. 문을 닫아도 소리가 조금 샙니다."],
+private:["개인탕","1층 · 예약제","L6","등불과 장미 꽃잎","문이 잠기고, 둘이 들어가면 꽉 찹니다. 바로 옆이 남편분들이 기다리시는 온탕입니다. 밤에는 노천탕과 이곳만 혼욕입니다."],
+lounge:["휴게실","1층","BG30","카르미나, 가운 차림으로 한잔","탕에서 나와 가운 차림으로 쉬는 곳입니다. 술과 과일이 있습니다. 탕 안의 일은 여기서도 꺼내지 않습니다."],
+open:["노천탕","안뜰","ET32","하티, 노천탕의 달 아래","안뜰의 바위탕입니다. 밤이면 강 건너 두 나라의 횃불이 보입니다. 밤에는 개인탕과 이곳만 혼욕입니다."],
+room:["객실","2층","L15","등불과 털 담요","복도를 따라 작은 침대방이 몇 칸 있습니다. 벽과 마루가 얇아 옆방의 말소리도 발소리도 들립니다. 남편분이 옆방에 묵으실 때도 있습니다. 씻고 가시는 것과 자고 가시는 것은 다릅니다."]};
+const order=["gate","change","hall","hot","cold","steam","oil","private","lounge","open","room"];
+const img=document.getElementById("rimg"),cap=document.getElementById("rcap"),nm=document.getElementById("rname"),fl=document.getElementById("rfloor"),tx=document.getElementById("rtext");
+const gs=[...document.querySelectorAll(".map .rm")],chips=document.getElementById("chips");
+chips.innerHTML=order.map(k=>`<li><button type="button" data-k="${k}" aria-pressed="false">${R[k][0]}</button></li>`).join("");
+const bs=[...chips.querySelectorAll("button")];
+order.forEach(k=>{const p=new Image();p.src=I+R[k][2]+".webp"});
+function show(k,first){const r=R[k];
+ gs.forEach(g=>g.classList.toggle("on",g.dataset.k===k));bs.forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===k));
+ const set=()=>{img.src=I+r[2]+".webp";img.alt=r[3];cap.textContent=r[3];nm.textContent=r[0];fl.textContent=r[1];tx.textContent=r[4];img.classList.remove("out")};
+ if(first)set();else{img.classList.add("out");setTimeout(set,260)}}
+gs.forEach(g=>{g.addEventListener("click",()=>show(g.dataset.k));g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();show(g.dataset.k)}})});
+bs.forEach(b=>b.addEventListener("click",()=>show(b.dataset.k)));
+show("hall",true);})();
+</script>
+
 <!-- 다섯 쌍: 벽 하나를 사이에 둔 한 화면씩 -->
 <style>
 .cp{--x:34fr;position:relative;display:grid;grid-template-columns:minmax(0,34fr) clamp(56px,5vw,76px) minmax(0,66fr);grid-template-areas:"h w f";height:min(100svh,940px);min-height:640px;border-top:1px solid #000;overflow:hidden}
