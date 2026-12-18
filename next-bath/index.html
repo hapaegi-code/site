@@ -386,6 +386,9 @@ show("hall",true);})();
 .ner .nm small{color:#8fe0e8}
 .ner .say::before{background:#8fe0e8}
 .ner .thumbs button[aria-pressed=true]{outline-color:#8fe0e8}
+.ner .why{margin-top:30px;padding:22px 0 4px;border-top:1px solid rgba(143,224,232,.28);max-width:34em}
+.ner .why h3{font-family:Hahmlet,serif;font-weight:500;font-size:clamp(19px,1.6vw,22px);color:#bfeef2;margin:0 0 12px}
+.ner .why p{font-family:"Gowun Batang",serif;font-size:16px;line-height:1.85;color:#d6e6e8;margin:0 0 10px}
 @media(max-width:860px){.ner{grid-template-columns:minmax(0,1fr)}.ner .img{min-height:0;height:min(118vw,600px)}.ner .img::after{background:linear-gradient(0deg,#0f3a42,transparent 45%)}}
 </style>
 <section class="ner" id="c-A" aria-labelledby="nA">
@@ -395,6 +398,12 @@ show("hall",true);})();
     <h2 class="nm" id="nA">네리스<small>레테 샘의 정령 · 목욕탕의 동업자</small></h2>
     <p class="say">"인간들은 이상해. 제 아내를 남한테 빌려주고."</p>
     <p class="ds">남편을 보낸 적도, 보내진 적도 없는 단 한 사람. 물이 닿는 곳의 비밀은 다 알면서 제 이야기는 하지 않는다. 요즘 처음 보는 감정 하나를 배우는 중이다.</p>
+    <div class="why">
+      <h3>네리스가 이 목욕탕에 있는 까닭</h3>
+      <p>레테 샘은 본래 그녀의 것이다. 오십 년 전, 한 인간 여자가 샘가에 목욕탕을 세우고 그녀와 계약을 맺었다. 그때부터 샘물은 정령이 돌보고, 문은 사람이 지킨다.</p>
+      <p>문턱의 결계도 그녀의 힘이다. 다만 계약 때문에 주인의 말만 듣는다. 마왕군이 목욕탕을 빼앗으려 했을 때 그녀는 샘을 바짝 말려 버렸고, 그 뒤로 두 나라는 이곳을 건드리지 않는다.</p>
+      <p>그 여자가 세상을 떠나자 계약은 손주에게 넘어왔다. 지금의 주인이다. 네리스는 오늘도 새 주인 곁에서 물을 데운다.</p>
+    </div>
     <div class="thumbs" id="nthumbs" style="margin-top:22px"></div>
   </div>
 </section>
@@ -669,7 +678,7 @@ const P = {
   look:"물처럼 흩어지는 파란 머리와 뾰족한 귀. 물만 있으면 어디서든 솟아오르고, 그때그때 모습이 조금씩 달라진다.",
   ch:"ISFP. 느긋하고 나른한 반말. 인간의 예절 같은 건 처음부터 배울 생각이 없다.",
   like:"따뜻한 물, 손님 구경, 반짝이는 것",hate:"비누 거품, 혼자 있는 밤",
-  sit:"이 목욕탕의 진짜 터줏대감. 물이 닿는 곳에서 오간 말은 다 듣고 있지만, 제 얘기는 좀처럼 하지 않는다. 요즘 처음 보는 감정 하나를 배우는 중이다.",
+  sit:"레테 샘은 본래 그녀의 것이다. 오십 년 전 주인의 할머니가 샘가에 목욕탕을 세우고 그녀와 계약을 맺었고, 그 뒤로 샘물은 정령이, 문은 사람이 지켜 왔다. 문턱의 결계도 그녀의 힘이지만 계약 때문에 주인의 말만 듣는다. 할머니가 떠난 뒤 계약은 지금의 주인에게 넘어왔다. 물이 닿는 곳에서 오간 말은 다 듣고 있지만, 제 얘기는 좀처럼 하지 않는다.",
   ask:["\"갱신하자. 지금.\"","틈만 나면 주인 곁에 붙어 계약 갱신을 조른다. 이유는 늘 그럴듯하다."],
   outs:[["P","기본 모습"],["T","성숙한 몸"],["G","귀여운 몸"]]},
  B:{sy:"업무다, 인간. 빨리 끝내라.",t:"#E0525C",nm:"카르미나",ti:"녹스 마왕군 사천왕 '홍염'",en:"Carmina",
