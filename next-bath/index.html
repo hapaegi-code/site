@@ -558,11 +558,11 @@ picks.addEventListener("click", e => {
   tonight.textContent = `오늘 밤은 ${c.nm}. 옆 탕에는 ${c.h.nm}${ga(c.h.nm)} 먼저 들어가 있다.`;
 });
 document.querySelectorAll(".playlink").forEach(a => {
-  /* 12-18 오후 7시(한국 시간) 전에는 문을 잠가 둠, 시간이 되면 저절로 열림 */
-  const OPEN_AT = Date.parse("2026-12-18T19:00:00+09:00");
+  /* 12-18 오후 8시(한국 시간) 전에는 문을 잠가 둠, 시간이 되면 저절로 열림 */
+  const OPEN_AT = Date.parse("2026-12-18T20:00:00+09:00");
   if (Date.now() < OPEN_AT) {
     a.href = "#"; a.setAttribute("aria-disabled", "true"); a.style.opacity = ".55"; a.style.cursor = "not-allowed";
-    a.querySelector("small").textContent = "오늘 저녁 7시에 열립니다";
+    a.querySelector("small").textContent = "오늘 저녁 8시에 열립니다";
     a.addEventListener("click", e => { if (Date.now() < OPEN_AT) e.preventDefault(); else location.reload(); });
   } else if (CRACK_URL) { a.href = CRACK_URL; a.target = "_blank"; a.rel = "noopener"; }
   else a.addEventListener("click", e => { e.preventDefault(); a.querySelector("small").textContent = "크랙 링크 준비 중"; });
