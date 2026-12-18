@@ -55,6 +55,7 @@ img,.ph,.pfv figure,.thumbs button,.emo button,.picks span,.hi,svg image{-webkit
 .env.open .flap{transform:rotateX(180deg)}
 .env.open .seal{opacity:0}
 .env.open .peek{opacity:1;transform:translateY(-62%);z-index:4;transition:transform .7s var(--ease) .25s,opacity .3s .2s}
+@media(max-width:700px){.envs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:52px 18px;width:min(100%,360px);margin-left:auto;margin-right:auto}.env{width:100%}.env:nth-child(5){grid-column:1/-1;width:calc(50% - 9px);justify-self:center}.env .who{top:calc(100% + 10px)}}
 .gh{margin-top:clamp(54px,7vw,80px);font-family:"Gowun Batang",serif;color:#e8d6b8;font-size:17px}
 .gh button{background:none;border:0;border-bottom:1px solid #c7a77a;padding:0 0 2px;color:#c7a77a;font-size:15px;margin-top:10px}
 .gn{margin-top:28px;font-size:12px;color:#8d7b66}
@@ -358,7 +359,7 @@ show("hall",true);})();
 @media(max-width:860px){
  .cp,.cp.flip{grid-template-columns:minmax(0,1fr);grid-template-areas:"f" "w" "h";height:auto;min-height:0}
  .wife{aspect-ratio:auto;min-height:0}
- .wife .ph{height:min(118vw,620px);position:relative;inset:auto}
+ .wife .ph{display:block;height:min(118vw,620px);position:relative;inset:auto}
  .wife .ph.b{position:absolute;top:0;left:0;right:0}
  .wife::after{height:min(118vw,620px);bottom:auto;background:linear-gradient(0deg,#120c08,rgba(18,12,8,.2) 40%,transparent 70%)}
  .fin{position:relative;margin-top:-140px;padding:0 20px 34px}
@@ -367,7 +368,8 @@ show("hall",true);})();
  .ear{position:static;writing-mode:horizontal-tb;flex-direction:row;width:auto;padding:10px 18px}
  .hus{min-height:520px}
  .leak{top:24px}
- .wife .leak{top:24px;max-width:80%}
+ .wife .leak{top:18px;max-width:calc(100% - 36px)}
+ .leak{padding:10px 14px;border-radius:4px;background:rgba(10,8,6,.5);backdrop-filter:blur(3px);right:auto}
  .cp.flip .wife .leak{left:clamp(18px,2.6vw,36px);right:auto;text-align:left}
 }
 </style>
