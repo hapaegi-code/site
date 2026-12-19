@@ -271,13 +271,16 @@ button{font:inherit;color:inherit;cursor:pointer}
 .ic-mor{background:radial-gradient(120% 120% at 20% 0,#2b3b5c,#0b0e14 70%)}
 .ic-mgr{background:linear-gradient(180deg,#5a6b85,#2c3647);color:#fff;font-size:15px;font-weight:700}
 
-.bgm{position:fixed;z-index:80;right:clamp(14px,2vw,24px);bottom:clamp(14px,2vw,24px);display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(13,17,24,.7);backdrop-filter:blur(10px);color:#e2e9f1;font-size:13px}
+.bgm{position:fixed;z-index:120;top:clamp(12px,2vw,22px);right:clamp(12px,2vw,22px);width:46px;height:46px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(255,255,255,.2);background:rgba(13,17,24,.6);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#e2e9f1;padding:0;transition:background .3s,border-color .3s}
+.bgm:hover{border-color:var(--sky)}
 .bgm[hidden]{display:none}
-.bgm i{display:flex;gap:2px;align-items:flex-end;height:14px}
+.bgm i{display:flex;gap:3px;align-items:flex-end;height:16px}
 .bgm i b{width:3px;background:var(--sky);border-radius:2px;height:30%;animation:eq 1s ease-in-out infinite}
 .bgm i b:nth-child(2){animation-delay:.2s}.bgm i b:nth-child(3){animation-delay:.4s}
-.bgm.off i b{animation:none;height:30%;opacity:.5}
+.bgm .mute{display:none;width:22px;height:22px}
+.bgm.off i{display:none}.bgm.off .mute{display:block}
 @keyframes eq{50%{height:100%}}
+.gate .cap .snd{display:block;margin-bottom:4px;color:#a9d4f5}
 
 .g19{position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;background:rgba(8,10,14,.65);backdrop-filter:blur(8px)}
 .g19[hidden]{display:none}
@@ -329,7 +332,7 @@ button{font:inherit;color:inherit;cursor:pointer}
       <div class="pinfoot"><button type="button" id="hintBtn">힌트</button><button type="button" id="delBtn">지우기</button></div>
     </div>
   </div></div>
-  <p class="cap">19세 이상 · 남의 휴대폰을 여는 중입니다<span class="readc" hidden> · <b>읽음 <span data-read></span></b></span></p>
+  <p class="cap"><span class="snd">♪ 잠금을 풀면 배경음악이 흘러요</span>19세 이상 · 남의 휴대폰을 여는 중입니다<span class="readc" hidden> · <b>읽음 <span data-read></span></b></span></p>
 </div>
 
 <main>
@@ -496,7 +499,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 </div></section>
 </main>
 
-<button class="bgm" id="bgm" type="button" hidden aria-pressed="true"><i aria-hidden="true"><b></b><b></b><b></b></i><span>음악 끄기</span></button>
+<button class="bgm" id="bgm" type="button" hidden aria-pressed="true" aria-label="배경음악 끄기" title="배경음악 끄기"><i aria-hidden="true"><b></b><b></b><b></b></i><svg class="mute" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
 <audio id="bgmAudio" loop preload="none"></audio>
 
 <div class="g19" id="g19" hidden role="dialog" aria-modal="true" aria-labelledby="g19t">
@@ -507,7 +510,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 (() => {
 const REPO = "13";               // 이미지 저장소
 const CRACK_URL = "";            // 크랙 작품 주소
-const BGM = "";                  // 배경음악 주소(정해지면)
+const BGM_LOCAL = "bgm.mp3";     // 같은 폴더에 올린 곡 파일(있으면 이걸 먼저)
+const BGM = "https://cdn.pixabay.com/download/audio/2025/12/31/audio_5512fb67b1.mp3"; // Late Night Session (Pixabay AI 생성곡) — 파일이 없을 때 대신
 const PIN = "0517";
 const IMG = c => REPO ? `https://raw.githubusercontent.com/hapaegi-code/${REPO}/refs/heads/main/${c}.webp` : "";
 function pic(el, code){
@@ -541,8 +545,14 @@ fetch("https://countapi.mileshilliard.com/api/v1/hit/hapaegi_site_sodam_read",{c
 
 /* 배경음악 */
 const bgm=document.getElementById("bgm"), au=document.getElementById("bgmAudio");
-function bgmStart(){ if(!BGM) return; au.src=BGM; au.volume=.55; au.play().then(()=>{bgm.hidden=false;}).catch(()=>{bgm.hidden=false;bgm.classList.add("off");bgm.setAttribute("aria-pressed","false");bgm.querySelector("span").textContent="음악 켜기";}); }
-bgm.addEventListener("click",()=>{ const on=au.paused; if(on) au.play(); else au.pause(); bgm.classList.toggle("off",!on); bgm.setAttribute("aria-pressed",on); bgm.querySelector("span").textContent=on?"음악 끄기":"음악 켜기"; });
+function bgmSet(on){ bgm.classList.toggle("off",!on); bgm.setAttribute("aria-pressed",on); const t=on?"배경음악 끄기":"배경음악 켜기"; bgm.setAttribute("aria-label",t); bgm.title=t; }
+function bgmStart(){
+  au.volume=.5; bgm.hidden=false;
+  let tried=0; const srcs=[BGM_LOCAL,BGM].filter(Boolean);
+  const tryNext=()=>{ if(tried>=srcs.length){ bgm.hidden=true; return; } au.src=srcs[tried++]; au.play().then(()=>bgmSet(true)).catch(err=>{ if(err&&err.name==="NotAllowedError") bgmSet(false); }); };
+  au.addEventListener("error",tryNext); tryNext();
+}
+bgm.addEventListener("click",()=>{ if(au.paused){ au.play().then(()=>bgmSet(true)).catch(()=>{}); } else { au.pause(); bgmSet(false); } });
 
 /* 1. 잠금 화면 */
 const gate = document.getElementById("gate");
