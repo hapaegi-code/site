@@ -204,7 +204,25 @@ button{font:inherit;color:inherit;cursor:pointer}
 .p-act svg{width:21px;height:21px;color:#1d2430}
 .p-l{padding:0 12px;font-size:12.5px;font-weight:600}
 .p-c{padding:3px 12px;font-size:12.5px;line-height:1.5}
-.cmts{display:flex;flex-direction:column;gap:16px;margin-top:30px}
+.cmts{display:flex;flex-direction:column;gap:16px;margin-top:22px}
+.feed{flex:1;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;cursor:grab;touch-action:pan-x pan-y;overscroll-behavior-x:contain}
+.feed::-webkit-scrollbar{display:none}
+.feed.drag{cursor:grabbing;scroll-snap-type:none}
+.feed .post{flex:0 0 100%;scroll-snap-align:start;display:flex;flex-direction:column;user-select:none}
+.feed .p-ph{flex:none}
+.feed .post:not(:first-child) .p-ph{--pos:50% 30%}
+.fdots{display:flex;justify-content:center;gap:5px;padding:6px 0 10px}
+.fdots i{width:5px;height:5px;border-radius:50%;background:#cfd6de;transition:background .3s,transform .3s}
+.fdots i.on{background:#2f7bf6;transform:scale(1.3)}
+.fnav{display:flex;align-items:center;gap:12px;margin-top:22px;flex-wrap:wrap}
+.fnav button{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:none;color:var(--mist);font-size:22px;line-height:1}
+.fnav button:hover{border-color:var(--sky);color:var(--sky)}
+.fnav span{font-variant-numeric:tabular-nums;font-size:14px;color:var(--mute);min-width:44px;text-align:center}
+.fnav small{flex-basis:100%;font-size:12px;color:#6f7b8c}
+.cmts .c{transition:opacity .4s var(--ease),transform .5s var(--ease)}
+.cmts.swap .c{opacity:0;transform:translateY(8px)}
+.cmts .c.her p{color:var(--sky);font-family:var(--serif)}
+
 .cmts .c{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start}
 .cmts .c i{font-style:normal;font-size:13px;color:var(--mute);padding-top:3px;min-width:120px}
 .cmts .c p{margin:0;font-size:clamp(16px,1.4vw,19px);line-height:1.6}
@@ -432,20 +450,14 @@ button{font:inherit;color:inherit;cursor:pointer}
     <div class="phone rv"><div class="scr">
       <div class="isl"></div>
       <div class="p-top"><div class="pic" data-code="AO2"></div><b>sodam_official<i>✓</i></b></div>
-      <div class="pic p-ph" data-code="AO21"></div>
-      <div class="p-act" id="pAct"></div>
-      <div class="p-l">좋아요 4.8만 개</div>
-      <div class="p-c"><b>sodam_official</b> 오늘 녹화도 감사했습니다. 대본을 세 번 읽었는데도 떨렸습니다 🙇‍♀️</div>
+      <div class="feed" id="feed" tabindex="0" aria-label="공식 계정 게시물, 옆으로 넘겨 보기"></div>
+      <div class="fdots" id="fdots" aria-hidden="true"></div>
     </div></div>
     <div class="rv">
       <span class="tag">공식 계정</span>
       <h2 class="h2">댓글은<br>모두 소담의 편이다</h2>
-      <div class="cmts">
-        <div class="c"><i>팬</i><p>국민 며느리감 오늘도 참하다 💕</p></div>
-        <div class="c"><i>jihoon_lee</i><p>우리 소담이 최고 ❤️ 오늘 방송 애들이랑 같이 볼게</p></div>
-        <div class="c"><i>sangwoo.p</i><p>형수님 신인상 가즈아</p></div>
-        <div class="c"><i>minhyuk_c</i><p>회식 사진은 없어요? ㅋㅋ</p></div>
-      </div>
+      <div class="fnav"><button type="button" id="fPrev" aria-label="이전 게시물">‹</button><span id="fNum">1 / 6</span><button type="button" id="fNext" aria-label="다음 게시물">›</button><small>휴대폰 화면을 옆으로 끌어도 넘어가요</small></div>
+      <div class="cmts" id="cmts" aria-live="polite"></div>
     </div>
   </div>
   <div class="secret">
@@ -529,7 +541,6 @@ const SVG = {
 };
 document.getElementById("endIc").innerHTML = SVG.mor;
 document.getElementById("secIc").innerHTML = SVG.lock.replace('viewBox','width="24" height="24" viewBox');
-document.getElementById("pAct").innerHTML = SVG.heart + SVG.bubble + '<span style="flex:1"></span>' + SVG.mark;
 /* 배경 띠 그림 */
 const studio = IMG("L6"), street = IMG("L7");
 if (studio) document.getElementById("hero").style.setProperty("--studio", `url('${studio}')`);
@@ -648,6 +659,39 @@ document.getElementById("qs").innerHTML=[
   ["지난주","연예대상 신인상 드레스",""],
   ["지난주","남자친구 크리스마스 선물",""]
 ].map(q=>`<div class="q${q[2]?" del":""} rv"><time>${q[0]}</time><span>${q[1]}</span><em>${q[2]}</em></div>`).join("");
+
+
+/* 7-1. 공식 계정: 옆으로 넘기는 게시물 */
+const POSTS=[
+  ["AO21","4.8만","오늘 녹화도 감사했습니다. 대본을 세 번 읽었는데도 떨렸습니다 🙇‍♀️","3시간 전",[["팬","국민 며느리감 오늘도 참하다 💕"],["jihoon_lee","우리 소담이 최고 ❤️ 오늘 방송 애들이랑 같이 볼게"],["minhyuk_c","회식 사진은 없어요? ㅋㅋ"]]],
+  ["AO26","3.9만","대기실 거울 앞. 오늘도 예쁘게 만들어 주신 선생님들 감사합니다.","1일 전",[["팬","단아함 그 자체…"],["jihoon_lee","예쁘다 우리 소담이 😍"],["gyeongtae_o","형수님 오늘 립 색 평소랑 다르시네요?"]]],
+  ["AO47","2.7만","변장 성공? 오늘은 아무도 못 알아봤습니다.","3일 전",[["팬","어디 가셨는데요ㅠㅠ 마주치고 싶다"],["minhyuk_c","그날 저녁 회식이라고 하지 않으셨어요? ㅋㅋ"],["sodam_official","@minhyuk_c 회식 가는 길이었습니다 😊",1]]],
+  ["AO38","3.1만","요즘 읽는 책. 표지는 비밀입니다 📚","5일 전",[["jihoon_lee","무슨 책인데~ 나도 알려 줘"],["gyeongtae_o","조신한 분들이 원래 더 무서운 책 읽음 ㅋㅋ"],["sodam_official","@gyeongtae_o 한국어 공부용입니다.",1]]],
+  ["AO30","5.2만","한국에서 맞는 다섯 번째 겨울. 베르겐보다 따뜻합니다.","1주 전",[["팬","노르웨이 겨울이 더 춥죠? 감기 조심하세요!"],["sangwoo.p","형수님 한국어 저보다 잘하심"],["jihoon_lee","이번 겨울엔 내가 더 따뜻하게 해 줄게 ❤️"]]],
+  ["AO4","9.6만","연예대상 신인상 후보라니. 과분한 마음, 감사히 받겠습니다.","2주 전",[["팬","국민 며느리감 신인상 가자!!!"],["sangwoo.p","형수님 신인상 가즈아"],["jihoon_lee","30일에 객석에서 제일 크게 응원할게 ❤️"]]]
+];
+const feed=document.getElementById("feed"), fdots=document.getElementById("fdots"), cmts=document.getElementById("cmts"), fNum=document.getElementById("fNum");
+feed.innerHTML=POSTS.map((p,i)=>`<article class="post" aria-label="게시물 ${i+1}"><div class="pic p-ph" data-code="${p[0]}"></div><div class="p-act">${SVG.heart}${SVG.bubble}<span style="flex:1"></span>${SVG.mark}</div><div class="p-l">좋아요 ${p[1]} 개</div><div class="p-c"><b>sodam_official</b> ${p[2]}</div></article>`).join("");
+fdots.innerHTML=POSTS.map(()=>"<i></i>").join("");
+let cur=-1;
+function showPost(i){
+  if(i===cur) return; cur=i; fNum.textContent=`${i+1} / ${POSTS.length}`;
+  [...fdots.children].forEach((d,k)=>d.classList.toggle("on",k===i));
+  cmts.classList.add("swap");
+  setTimeout(()=>{ cmts.innerHTML=POSTS[i][4].map(c=>`<div class="c${c[2]?" her":""}"><i>${c[0]}</i><p>${c[1]}</p></div>`).join("")+`<div class="c"><i style="min-width:0"></i><p style="font-size:13px;color:#6f7b8c">${POSTS[i][3]}</p></div>`; requestAnimationFrame(()=>cmts.classList.remove("swap")); },180);
+}
+const go=i=>{ i=Math.max(0,Math.min(POSTS.length-1,i)); feed.scrollTo({left:i*feed.clientWidth,behavior:"smooth"}); };
+feed.addEventListener("scroll",()=>showPost(Math.round(feed.scrollLeft/feed.clientWidth)),{passive:true});
+document.getElementById("fPrev").addEventListener("click",()=>go(cur-1));
+document.getElementById("fNext").addEventListener("click",()=>go(cur+1));
+feed.addEventListener("keydown",e=>{ if(e.key==="ArrowRight"){e.preventDefault();go(cur+1);} if(e.key==="ArrowLeft"){e.preventDefault();go(cur-1);} });
+/* 마우스로 끌기(터치는 기본 스와이프) */
+let dx=null, sl=0;
+feed.addEventListener("pointerdown",e=>{ if(e.pointerType!=="mouse") return; dx=e.clientX; sl=feed.scrollLeft; feed.classList.add("drag"); feed.setPointerCapture(e.pointerId); });
+feed.addEventListener("pointermove",e=>{ if(dx===null) return; feed.scrollLeft=sl-(e.clientX-dx); });
+const end=e=>{ if(dx===null) return; const moved=e.clientX-dx; dx=null; feed.classList.remove("drag"); const base=Math.round(sl/feed.clientWidth); go(Math.abs(moved)>40 ? base+(moved<0?1:-1) : base); };
+feed.addEventListener("pointerup",end); feed.addEventListener("pointercancel",end);
+showPost(0);
 
 /* 7. 비밀 계정 (얼굴 없는 셀카, 19세 확인 뒤) */
 document.getElementById("rowB").innerHTML=["AC1","AC4","AC5","AC7","AC8","AC15"].map(c=>`<span class="pic" data-code="${c}"></span>`).join("");
