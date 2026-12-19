@@ -225,6 +225,15 @@ button{font:inherit;color:inherit;cursor:pointer}
 .cta[aria-disabled=true]{opacity:.65;cursor:default}
 .legal{margin:60px auto 0;font-size:12px;color:#8a8090;line-height:1.7;max-width:40em}
 
+.readc b{font-weight:600;color:#c9bfd0;font-variant-numeric:tabular-nums}
+.readline{margin:-22px 0 30px;font-size:13px;color:#9d93ab;font-variant-numeric:tabular-nums}
+.bgm{position:fixed;z-index:80;right:clamp(14px,2vw,24px);bottom:clamp(14px,2vw,24px);display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(18,15,23,.7);backdrop-filter:blur(10px);color:#e9e1ec;font-size:13px}
+.bgm[hidden]{display:none}
+.bgm i{display:flex;gap:2px;align-items:flex-end;height:14px}
+.bgm i b{width:3px;background:var(--rose);border-radius:2px;height:30%;animation:eq 1s ease-in-out infinite}
+.bgm i b:nth-child(2){animation-delay:.2s}.bgm i b:nth-child(3){animation-delay:.4s}
+.bgm.off i b{animation:none;height:30%;opacity:.5}
+@keyframes eq{50%{height:100%}}
 .ic{display:flex;align-items:center;justify-content:center}.ic svg{width:60%;height:60%}
 .ic-msg{background:linear-gradient(180deg,#6be27a,#27b844)}
 .ic-mor{background:radial-gradient(120% 120% at 20% 0,#3b2c5c,#0e0b14 70%)}
@@ -282,7 +291,7 @@ button{font:inherit;color:inherit;cursor:pointer}
       <div class="pinfoot"><button type="button" id="hintBtn">힌트</button><button type="button" id="delBtn">지우기</button></div>
     </div>
   </div></div>
-  <p class="cap">19세 이상 · 남의 휴대폰을 여는 중입니다</p>
+  <p class="cap">19세 이상 · 남의 휴대폰을 여는 중입니다<span class="readc" hidden> · <b>읽음 <span data-read></span></b></span></p>
 </div>
 
 <main>
@@ -401,12 +410,16 @@ button{font:inherit;color:inherit;cursor:pointer}
 
 <section class="end"><div>
   <div class="push rv"><span class="ic ic-mor" id="endIc"></span><div><b>모르는 사이</b><span>오늘만: 오늘만, 만날래요?</span></div><time>지금</time></div>
+  <p class="readline readc" hidden>읽음 <span data-read></span></p>
   <h2 class="rv">오늘만,<br>만날래요?</h2>
   <p class="s rv">같은 시각, 지훈은 “자?”를 한 번 더 보낸다.</p>
   <a class="cta playlink" href="#">대화 시작<small>크랙에서 플레이</small></a>
   <p class="legal">19세 이상 · 이 페이지는 창작 스토리의 세계관 소개용 가상 페이지이며, 등장하는 인물·앱·장소는 모두 허구입니다. 모든 인물은 성인입니다.</p>
 </div></section>
 </main>
+
+<button class="bgm" id="bgm" type="button" hidden aria-pressed="true"><i aria-hidden="true"><b></b><b></b><b></b></i><span>음악 끄기</span></button>
+<audio id="bgmAudio" loop preload="none"></audio>
 
 <div class="g19" id="g19" hidden role="dialog" aria-modal="true" aria-labelledby="g19t">
   <div class="box"><p><b id="g19t">가려진 앨범</b>19세 이상만 열 수 있어요.</p><div class="bt"><button type="button" id="g19no">취소</button><button type="button" id="g19yes">성인입니다</button></div></div>
@@ -435,6 +448,22 @@ const SVG = {
 document.getElementById("endIc").innerHTML = SVG.mor;
 document.getElementById("pAct").innerHTML = SVG.heart + SVG.bubble + '<span style="flex:1"></span>' + SVG.mark;
 
+
+/* 읽음: 페이지를 열 때마다(새로고침 포함) 1씩 올라감 */
+const COUNT_KEY = "hapaegi_site_sodam_read";
+fetch("https://countapi.mileshilliard.com/api/v1/hit/"+COUNT_KEY,{cache:"no-store"})
+  .then(r=>r.ok?r.json():Promise.reject()).then(d=>{
+    const n=Number(d.value); if(!Number.isFinite(n)) return;
+    document.querySelectorAll("[data-read]").forEach(el=>el.textContent=n.toLocaleString("ko-KR"));
+    document.querySelectorAll(".readc").forEach(el=>el.hidden=false);
+  }).catch(()=>{});
+
+/* 배경음악: 곡이 정해지면 BGM에 주소만 넣으면 됨, 잠금을 푸는 순간 시작 */
+const BGM = "";
+const bgm=document.getElementById("bgm"), au=document.getElementById("bgmAudio");
+function bgmStart(){ if(!BGM) return; au.src=BGM; au.volume=.55; au.play().then(()=>{bgm.hidden=false;}).catch(()=>{bgm.hidden=false;bgm.classList.add("off");bgm.setAttribute("aria-pressed","false");bgm.querySelector("span").textContent="음악 켜기";}); }
+bgm.addEventListener("click",()=>{ const on=au.paused; if(on) au.play(); else au.pause(); bgm.classList.toggle("off",!on); bgm.setAttribute("aria-pressed",on); bgm.querySelector("span").textContent=on?"음악 끄기":"음악 켜기"; });
+
 /* 1. 잠금 화면 */
 const gate = document.getElementById("gate");
 document.getElementById("notis").innerHTML = [
@@ -454,7 +483,7 @@ keys.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||code
 document.getElementById("delBtn").addEventListener("click",()=>{code=code.slice(0,-1);showDots();});
 document.getElementById("hintBtn").addEventListener("click",()=>{hints++;hint.textContent=hints===1?"지훈 씨는 우리 사귄 날인 줄 알아.":"사실은, 이 앱을 처음 깐 날. 6월 13일.";});
 function check(){
-  if(code===PIN){gate.classList.add("gone");document.body.classList.remove("locked");return;}
+  if(code===PIN){gate.classList.add("gone");document.body.classList.remove("locked");bgmStart();return;}
   dots.classList.add("shake");setTimeout(()=>{dots.classList.remove("shake");code="";showDots();},420);
   if(!hints){hints=1;hint.textContent="지훈 씨는 우리 사귄 날인 줄 알아.";}
 }
