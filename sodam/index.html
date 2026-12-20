@@ -127,14 +127,14 @@ button{font:inherit;color:inherit;cursor:pointer}
 
 /* 2-1. 랜챗 기록 */
 .log{padding:clamp(90px,11vw,160px) 0 clamp(60px,8vw,110px)}
-.log .wrap{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(30px,5vw,80px);align-items:start}
-.loghd{position:sticky;top:clamp(40px,8vh,90px)}
+.log .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(30px,6vw,100px);align-items:center}
 .logsub{font-family:var(--serif);font-size:clamp(17px,1.5vw,20px);line-height:1.8;color:#cfd8e3;margin:18px 0 0}
-.logbox{padding:clamp(18px,3vw,34px);border-radius:28px;background:#0b0e14;border:1px solid #1e2836;box-shadow:0 40px 80px -50px rgba(169,212,245,.25)}
+
 .day{position:relative;text-align:center;margin:28px 0 16px;font-size:12px;color:#6f7b8c;font-variant-numeric:tabular-nums}
 .blk:first-child .day{margin-top:0}.blk+.blk .day{margin-top:38px}
 .day::before{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:#1b2430;z-index:0}
 .day span{position:relative;z-index:1;padding:0 12px;background:#0b0e14}
+.cmbody .lg .m{font-size:14.5px;max-width:84%}.cmbody .lg .her.big{font-size:15.5px}
 .lg{display:flex;flex-direction:column;gap:6px}
 .lg .m{max-width:82%;padding:11px 16px;border-radius:20px;font-size:clamp(15px,1.25vw,17px);line-height:1.6}
 .lg .her{align-self:flex-start;background:#1a2331;color:#e9f1f8;border-bottom-left-radius:6px}
@@ -146,6 +146,34 @@ button{font:inherit;color:inherit;cursor:pointer}
 .more{display:block;margin:20px auto 0;min-height:44px;padding:0 22px;border-radius:999px;border:1px solid #2a3646;background:none;color:var(--mist);font-size:14px}
 .more:hover{border-color:var(--sky);color:var(--sky)}
 .logbox.fold .lg-wrap>.blk:nth-child(n+3){display:none}
+
+.logphone{--pw:clamp(280px,25vw,330px);display:block;border:0;cursor:pointer;justify-self:center;text-align:left;font:inherit;transition:transform .4s var(--ease)}
+.logphone:hover{transform:translateY(-6px)}
+.logphone .scr{display:flex}
+.rooms{display:flex;flex-direction:column}
+.room{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;align-items:center;padding:12px 14px;border-bottom:1px solid #161d28;opacity:.45}
+.room.on{opacity:1;background:rgba(169,212,245,.06)}
+.rav{width:44px;height:44px;border-radius:50%;background:#1c2533;display:block}
+.room.on .rav{display:grid;place-items:center;background:radial-gradient(120% 120% at 20% 0,#2b3b5c,#0b0e14 70%)}
+.rav svg{width:60%;height:60%}
+.rtx{display:block;min-width:0}
+.rtx b{display:block;font-size:14px;color:#e7eef6}
+.rtx b i{font-style:normal;font-size:10px;font-weight:500;color:var(--sky);border:1px solid #3d5a76;border-radius:4px;padding:1px 4px;margin-left:4px;vertical-align:2px}
+.rtx span{display:block;font-size:12.5px;color:#8a97a8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rtm{display:flex;flex-direction:column;align-items:flex-end;gap:4px;font-size:11px;color:#6f7b8c}
+.rtm em{font-style:normal;min-width:18px;height:18px;border-radius:9px;background:#e8434f;color:#fff;font-size:11px;display:grid;place-items:center}
+.tap{position:absolute;left:50%;bottom:7%;transform:translateX(-50%);padding:10px 18px;border-radius:999px;background:var(--sky);color:#0d1118;font-size:13px;font-weight:700;white-space:nowrap;animation:tapp 2.2s ease-in-out infinite}
+@keyframes tapp{50%{box-shadow:0 0 0 10px rgba(169,212,245,0)}0%,100%{box-shadow:0 0 0 0 rgba(169,212,245,.45)}}
+.chatm{position:fixed;inset:0;z-index:95;display:grid;place-items:center;background:rgba(6,8,12,.78);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:16px}
+.chatm[hidden]{display:none}
+.chatm .cmphone{--pw:min(420px,92vw,calc((100svh - 32px)/2.13))}
+.chatm[open-anim]{animation:pfin .5s var(--ease)}
+@keyframes pfin{from{opacity:0;transform:scale(.96)}}
+.cmtop{display:flex;align-items:center;gap:8px;text-align:left}
+.cmtop span{flex:1;text-align:center;margin-right:36px}
+.cmx{width:36px;height:36px;border:0;background:none;color:var(--sky);font-size:28px;line-height:1}
+.cmbody{padding:14px 14px 30px!important}
+@media (max-width:760px){.chatm{padding:0}.chatm .cmphone{--pw:100vw;aspect-ratio:auto;height:100dvh;border-radius:0;padding:0;background:none;box-shadow:none}.chatm .cmphone .scr{border-radius:0}}
 
 /* 3. 같은 시각 */
 .two{padding:0 0 clamp(100px,12vw,180px)}
@@ -323,7 +351,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 @keyframes eq{50%{height:100%}}
 .gate .cap .snd{display:block;margin-bottom:4px;color:#a9d4f5}
 
-.g19{position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;background:rgba(8,10,14,.65);backdrop-filter:blur(8px)}
+.g19{position:fixed;inset:0;z-index:110;display:flex;align-items:center;justify-content:center;background:rgba(8,10,14,.65);backdrop-filter:blur(8px)}
 .g19[hidden]{display:none}
 .g19 .box{width:280px;border-radius:16px;background:rgba(245,247,250,.97);color:#141016;text-align:center;overflow:hidden}
 .g19 p{margin:0;padding:20px 16px;font-size:14px;line-height:1.5}
@@ -334,7 +362,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 
 @media (max-width:900px){
   .hero{grid-template-columns:minmax(0,1fr);padding-top:60px}
-  .log .wrap{grid-template-columns:minmax(0,1fr)}.loghd{position:static}
+  .log .wrap{grid-template-columns:minmax(0,1fr)}
   .tv .cap{padding:20px 10px 10px}.tv .lower{padding:6px 10px}.tv .lower b{font-size:15px}.tv .lower span{font-size:11px}
   .pair{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
   .pair .mid{grid-column:1/-1;grid-row:1;display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center}
@@ -403,9 +431,21 @@ button{font:inherit;color:inherit;cursor:pointer}
   <div class="loghd rv">
     <span class="tag">랜덤채팅 · 「오늘만」과의 대화 기록</span>
     <h2 class="h2">얼굴을 모르는 사람에게만<br>할 수 있는 말</h2>
-    <p class="logsub">몇 주 동안, 그녀는 화면 너머의 당신에게 자기를 하나씩 설명했다.</p>
+    <p class="logsub">몇 주 동안, 그녀는 화면 너머의 당신에게 자기를 하나씩 설명했다. 그 대화는 아직 그녀의 휴대폰에 남아 있다.</p>
   </div>
-  <div class="logbox rv" id="logbox"></div>
+  <button type="button" class="phone dark rv logphone" id="logOpen" aria-label="랜덤채팅 대화방 열기">
+    <span class="scr">
+      <span class="isl"></span>
+      <span class="top">랜덤채팅<small>대화</small></span>
+      <span class="rooms">
+        <span class="room on"><span class="rav" id="rav1"></span><span class="rtx"><b>오늘만 <i>친구</i></b><span>오늘만입니다. 딱 오늘만.</span></span><span class="rtm">어제<em>1</em></span></span>
+        <span class="room"><span class="rav"></span><span class="rtx"><b>익명 4821</b><span>상대방이 대화방을 나갔습니다.</span></span><span class="rtm">5주 전</span></span>
+        <span class="room"><span class="rav"></span><span class="rtx"><b>익명 0613</b><span>상대방이 대화방을 나갔습니다.</span></span><span class="rtm">2달 전</span></span>
+        <span class="room"><span class="rav"></span><span class="rtx"><b>익명 1977</b><span>대화 기록이 사라졌습니다.</span></span><span class="rtm">3달 전</span></span>
+      </span>
+      <span class="tap">눌러서 대화 열기</span>
+    </span>
+  </button>
 </div></section>
 
 <!-- 3. 같은 시각 -->
@@ -549,6 +589,15 @@ button{font:inherit;color:inherit;cursor:pointer}
 <button class="bgm" id="bgm" type="button" hidden aria-pressed="true" aria-label="배경음악 끄기" title="배경음악 끄기"><i aria-hidden="true"><b></b><b></b><b></b></i><svg class="mute" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
 <audio id="bgmAudio" loop preload="none"></audio>
 
+
+<div class="chatm" id="chatm" hidden role="dialog" aria-modal="true" aria-label="오늘만과의 대화">
+  <div class="phone dark cmphone"><div class="scr">
+    <div class="isl"></div>
+    <div class="top cmtop"><button type="button" class="cmx" id="chatX" aria-label="닫기">‹</button><span>오늘만<small>친구 · 대화 37일째</small></span></div>
+    <div class="body cmbody" id="logbox"></div>
+  </div></div>
+</div>
+
 <div class="g19" id="g19" hidden role="dialog" aria-modal="true" aria-labelledby="g19t">
   <div class="box"><p><b id="g19t">비밀 계정</b>19세 이상만 볼 수 있어요.</p><div class="bt"><button type="button" id="g19no">취소</button><button type="button" id="g19yes">성인입니다</button></div></div>
 </div>
@@ -640,24 +689,38 @@ function channel(){
 document.getElementById("chBtn").addEventListener("click",channel);
 
 
-/* 2-1. 랜챗 기록 */
+
+/* 19세 확인(한 번 확인하면 다시 묻지 않음) */
+const g19=document.getElementById("g19"); let g19cb=null;
+function ask19(t,d,cb){ document.getElementById("g19t").textContent=t; g19.querySelector("p").lastChild.textContent=d; g19cb=cb; g19.hidden=false; document.getElementById("g19yes").focus(); }
+document.getElementById("g19no").addEventListener("click",()=>{g19.hidden=true;g19cb=null;});
+document.getElementById("g19yes").addEventListener("click",()=>{g19.hidden=true; const f=g19cb; g19cb=null; f&&f();});
+
+/* 2-1. 랜챗 기록: 휴대폰을 누르면 열림(19세 확인) */
 const LOG=[
- ["5주 전 · 새벽 1:12",[["h","안녕하세요. 먼저 말씀드리면, 저는 여기서 거짓말을 하지 않기로 했습니다."],["y","왜요?"],["h","밖에서는 거짓말만 하거든요. 여기서까지 하면 제가 남지 않을 것 같아서요."]]],
- ["4주 전 · 새벽 0:40",[["h","사람들은 저를 착하다고 합니다. 조신하다고도요."],["h","사실 저는 착한 게 아니라, 시키는 걸 잘하는 사람입니다. 그리고 누가 시킬 때가 좋습니다.",1],["y","시키는 게 좋다는 건?"],["h","무릎을 꿇으라고 하면 꿇고 싶습니다. 고르지 않아도 되는 게 좋습니다. 하루 종일 무엇이든 골라야 하는 사람이라서요."]]],
- ["3주 전 · 밤 11:58",[["h","정리해 보았습니다. 제가 원하는 것."],["h","하나, 명령받는 것. 둘, 무엇이든 허락을 구하는 것. 셋, 잘하면 칭찬을, 못하면 벌을 받는 것. 저는 벌도 상처럼 받고 싶습니다.",1],["h","넷, 아무도 모르는 곳에 남는 자국. 보이는 곳은 안 됩니다. 저는 내일도 웃어야 하니까요."],["y","남자친구는요?"],["h","있습니다. 다정한 사람입니다. 저를 깨질 것처럼 안아 줍니다."],["h","…그래서 말하지 못했습니다. 그 사람 눈에 비친 저를 깨뜨리고 싶지 않아서요."]]],
- ["2주 전 · 새벽 2:03",[["h","오늘 촬영장에서 누가 \"정말 참하시네요\"라고 했습니다. 웃으며 감사하다고 했습니다."],["h","그런 말을 들을수록, 누가 저를 함부로 다뤄 주길 바라게 됩니다. 이상하지요."],["y","함부로라면?"],["h","조신한 척한다고. 그 얼굴로 그런 걸 바라냐고. 정확하게 말해 주는 사람이요. 저는 그 말에 얼굴이 뜨거워질 겁니다.",1]]],
- ["1주 전 · 밤 10:21",[["h","큰 손을 좋아합니다. 제 손목 두 개가 한 손에 잡히는."],["h","이런 이야기를 소리 내지 않고 하고 있습니다. 화면이라서 다행입니다."],["h","Jeg er redd.<em class=\"no\"><small>(무서워요.)</small></em> 그런데 그만두고 싶지는 않습니다.",1]]],
- ["어제 · 새벽 1:30",[["y","만날래요?"],["h","…네."],["h","토요일 밤 아홉 시 반, 연남동 지하 바. 저를 알아보셔도 모른 척해 주세요."],["h","오늘만입니다. 딱 오늘만.",1]]]
+ ["5주 전 · 새벽 1:12",[["h","안녕하세요. 먼저 말씀드리면, 저는 여기서 거짓말을 하지 않기로 했습니다."],["y","왜요?"],["h","밖에서는 거짓말만 하거든요. 여기서까지 하면, 제가 남지 않을 것 같아서요."]]],
+ ["4주 전 · 새벽 0:40",[["h","사람들은 저를 착하다고 합니다. 조신하다고도요."],["h","사실 저는 착한 게 아니라, 시키는 걸 잘하는 사람입니다. 그리고 누가 시킬 때 젖습니다.",1],["y","어떤 걸 시켰으면 좋겠는데요?"],["h","무릎 꿇으라고 하면 꿇고, 입 벌리라고 하면 벌리고 싶습니다. 고르지 않아도 되는 게 좋습니다. 하루 종일 무엇이든 골라야 하는 사람이라서요."],["h","혼자 있을 때 가죽 초커를 채워 본 적이 있습니다. 거울 앞에서 숨이 막혔습니다. 좋아서요."]]],
+ ["3주 전 · 밤 11:58",[["h","정리해 보았습니다. 제가 원하는 것."],["h","하나, 명령받는 것. 둘, 무엇이든 허락을 구하는 것. 가는 것까지도요. 참으라고 하시면 울면서 참겠습니다.",1],["h","셋, 벌. 엉덩이가 붉어질 때까지 맞고, 맞을 때마다 감사하다고 말하는 것. 저는 벌도 상처럼 받고 싶습니다.",1],["h","넷, 손목을 등 뒤로 묶인 채 아무것도 할 수 없는 것. 다섯, 아무도 모르는 곳에 남는 자국. 보이는 곳은 안 됩니다. 저는 내일도 웃어야 하니까요."],["y","남자친구는요?"],["h","있습니다. 다정한 사람입니다. 저를 깨질 것처럼 안아 줍니다."],["h","…그래서 말하지 못했습니다. 그 사람 눈에 비친 저를 깨뜨리고 싶지 않아서요."]]],
+ ["2주 전 · 새벽 2:03",[["h","오늘 촬영장에서 누가 \"정말 참하시네요\"라고 했습니다. 웃으며 감사하다고 했습니다."],["h","그런 말을 들을수록 누가 저를 함부로 다뤄 주길 바라게 됩니다. 이상하지요."],["y","함부로라면?"],["h","머리채를 잡고 귀에 대고 말해 주는 사람이요. 조신한 척하는 음란한 년이라고. 그 얼굴로 이런 걸 바라냐고.",1],["h","정확한 말일수록 좋습니다. 저는 그 말에, 다리가 풀릴 겁니다."]]],
+ ["1주 전 · 밤 10:21",[["h","큰 손을 좋아합니다. 제 손목 두 개가 한 손에 잡히는. 제 입을 다 막을 수 있는."],["h","고백할 것이 있습니다. 지금 이 대화를, 장난감을 넣은 채 대기실에서 하고 있습니다. 십 분 뒤에 녹화입니다.",1],["y","그대로 녹화 들어가요?"],["h","네. 아무도 모를 겁니다. 그게 좋습니다."],["h","Jeg er redd.<em class=\"no\"><small>(무서워요.)</small></em> 그런데 그만두고 싶지는 않습니다.",1]]],
+ ["어제 · 새벽 1:30",[["y","만날래요?"],["h","…네."],["h","부탁이 하나 있습니다. 만나면, 화면 밖의 저도 이렇다는 걸 확인해 주세요."],["h","토요일 밤 아홉 시 반, 연남동 지하 바. 저를 알아보셔도 모른 척해 주세요."],["h","오늘만입니다. 딱 오늘만.",1]]]
 ];
 const logbox=document.getElementById("logbox");
-logbox.classList.add("fold");
-logbox.innerHTML='<div class="lg-wrap">'+LOG.map(([d,ms])=>{
+logbox.innerHTML=LOG.map(([d,ms])=>{
   let prev="";
   return `<div class="blk"><div class="day"><span>${d}</span></div><div class="lg">${ms.map(([w,t,big])=>{
     const head = w!==prev ? (w==="h"?'<span class="who">오늘만</span>':'<span class="who r">나</span>') : ""; prev=w;
     return head+`<div class="m ${w==="h"?"her":"you"}${big?" big":""}">${t}</div>`; }).join("")}</div></div>`;
-}).join("")+'</div><button type="button" class="more" id="logMore">이어지는 대화 펼치기</button>';
-document.getElementById("logMore").addEventListener("click",e=>{ logbox.classList.remove("fold"); e.currentTarget.remove(); });
+}).join("");
+document.getElementById("rav1").innerHTML=SVG.mor;
+const chatm=document.getElementById("chatm");
+let adult=false;
+function openChat(){ chatm.hidden=false; chatm.setAttribute("open-anim",""); document.body.style.overflow="hidden"; logbox.scrollTop=0; document.getElementById("chatX").focus(); }
+function closeChat(){ chatm.hidden=true; document.body.style.overflow=""; document.getElementById("logOpen").focus(); }
+document.getElementById("logOpen").addEventListener("click",()=>{ if(adult) openChat(); else ask19("오늘만과의 대화","19세 이상만 볼 수 있어요.",()=>{adult=true;openChat();}); });
+document.getElementById("chatX").addEventListener("click",closeChat);
+chatm.addEventListener("click",e=>{ if(e.target===chatm) closeChat(); });
+document.addEventListener("keydown",e=>{ if(e.key==="Escape"&&!chatm.hidden) closeChat(); });
 
 /* 3. 같은 시각 */
 const B=(s,t,n,x="")=>`<div class="b ${s}${x}" data-s="${n}">${t}</div>`;
@@ -751,10 +814,8 @@ showPost(0);
 /* 7. 비밀 계정 (얼굴 없는 셀카, 19세 확인 뒤) */
 document.getElementById("rowB").innerHTML=["AC1","AC4","AC5","AC7","AC8","AC15"].map(c=>`<span class="pic" data-code="${c}"></span>`).join("");
 document.getElementById("hidLab").innerHTML=SVG.lock+"비공개 계정<small>누르면 열립니다 · 19세 이상</small>";
-const hid=document.getElementById("hid"), g19=document.getElementById("g19");
-hid.addEventListener("click",()=>{if(!hid.classList.contains("open"))g19.hidden=false;});
-document.getElementById("g19no").addEventListener("click",()=>g19.hidden=true);
-document.getElementById("g19yes").addEventListener("click",()=>{g19.hidden=true;hid.classList.add("open");});
+const hid=document.getElementById("hid");
+hid.addEventListener("click",()=>{ if(hid.classList.contains("open")) return; if(adult){hid.classList.add("open");return;} ask19("비밀 계정","19세 이상만 볼 수 있어요.",()=>{adult=true;hid.classList.add("open");}); });
 document.addEventListener("keydown",e=>{if(e.key==="Escape")g19.hidden=true;});
 
 document.querySelectorAll(".pic[data-code]").forEach(el=>pic(el,el.dataset.code));
