@@ -124,6 +124,29 @@ button{font:inherit;color:inherit;cursor:pointer}
 .hero .sub{font-family:var(--serif);font-size:clamp(18px,1.6vw,22px);line-height:1.7;color:#dbe4ee;margin:28px 0 0}
 .hero .sub b{color:var(--sky);font-weight:600}
 
+
+/* 2-1. 랜챗 기록 */
+.log{padding:clamp(90px,11vw,160px) 0 clamp(60px,8vw,110px)}
+.log .wrap{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(30px,5vw,80px);align-items:start}
+.loghd{position:sticky;top:clamp(40px,8vh,90px)}
+.logsub{font-family:var(--serif);font-size:clamp(17px,1.5vw,20px);line-height:1.8;color:#cfd8e3;margin:18px 0 0}
+.logbox{padding:clamp(18px,3vw,34px);border-radius:28px;background:#0b0e14;border:1px solid #1e2836;box-shadow:0 40px 80px -50px rgba(169,212,245,.25)}
+.day{position:relative;text-align:center;margin:28px 0 16px;font-size:12px;color:#6f7b8c;font-variant-numeric:tabular-nums}
+.blk:first-child .day{margin-top:0}.blk+.blk .day{margin-top:38px}
+.day::before{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:#1b2430;z-index:0}
+.day span{position:relative;z-index:1;padding:0 12px;background:#0b0e14}
+.lg{display:flex;flex-direction:column;gap:6px}
+.lg .m{max-width:82%;padding:11px 16px;border-radius:20px;font-size:clamp(15px,1.25vw,17px);line-height:1.6}
+.lg .her{align-self:flex-start;background:#1a2331;color:#e9f1f8;border-bottom-left-radius:6px}
+.lg .her.big{font-family:var(--serif);font-size:clamp(17px,1.5vw,20px);background:#1f2b3d}
+.lg .you{align-self:flex-end;background:none;border:1px solid #3d5a76;color:var(--sky);border-bottom-right-radius:6px}
+.lg .who{align-self:flex-start;font-size:12px;color:var(--sky);margin:10px 4px 0}
+.lg .who.r{align-self:flex-end;color:#6f8aa5}
+.lg .m .no{display:block;margin-top:4px;font-size:.86em}
+.more{display:block;margin:20px auto 0;min-height:44px;padding:0 22px;border-radius:999px;border:1px solid #2a3646;background:none;color:var(--mist);font-size:14px}
+.more:hover{border-color:var(--sky);color:var(--sky)}
+.logbox.fold .lg-wrap>.blk:nth-child(n+3){display:none}
+
 /* 3. 같은 시각 */
 .two{padding:0 0 clamp(100px,12vw,180px)}
 .two .head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:24px 40px;margin:clamp(20px,3vw,40px) 0 clamp(40px,5vw,70px)}
@@ -311,6 +334,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 
 @media (max-width:900px){
   .hero{grid-template-columns:minmax(0,1fr);padding-top:60px}
+  .log .wrap{grid-template-columns:minmax(0,1fr)}.loghd{position:static}
   .tv .cap{padding:20px 10px 10px}.tv .lower{padding:6px 10px}.tv .lower b{font-size:15px}.tv .lower span{font-size:11px}
   .pair{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
   .pair .mid{grid-column:1/-1;grid-row:1;display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center}
@@ -372,6 +396,17 @@ button{font:inherit;color:inherit;cursor:pointer}
     <p class="sub">화면 속에서 수줍게 웃는 그 얼굴은,<br>같은 시각 <b>연남동 지하 바</b>에서<br>위스키 잔을 단숨에 비우고 있었다.</p>
   </div>
 </section>
+
+
+<!-- 2-1. 만나기 전 몇 주의 랜챗 -->
+<section class="log"><div class="wrap">
+  <div class="loghd rv">
+    <span class="tag">랜덤채팅 · 「오늘만」과의 대화 기록</span>
+    <h2 class="h2">얼굴을 모르는 사람에게만<br>할 수 있는 말</h2>
+    <p class="logsub">몇 주 동안, 그녀는 화면 너머의 당신에게 자기를 하나씩 설명했다.</p>
+  </div>
+  <div class="logbox rv" id="logbox"></div>
+</div></section>
 
 <!-- 3. 같은 시각 -->
 <section class="two">
@@ -603,6 +638,26 @@ function channel(){
   },260);
 }
 document.getElementById("chBtn").addEventListener("click",channel);
+
+
+/* 2-1. 랜챗 기록 */
+const LOG=[
+ ["5주 전 · 새벽 1:12",[["h","안녕하세요. 먼저 말씀드리면, 저는 여기서 거짓말을 하지 않기로 했습니다."],["y","왜요?"],["h","밖에서는 거짓말만 하거든요. 여기서까지 하면 제가 남지 않을 것 같아서요."]]],
+ ["4주 전 · 새벽 0:40",[["h","사람들은 저를 착하다고 합니다. 조신하다고도요."],["h","사실 저는 착한 게 아니라, 시키는 걸 잘하는 사람입니다. 그리고 누가 시킬 때가 좋습니다.",1],["y","시키는 게 좋다는 건?"],["h","무릎을 꿇으라고 하면 꿇고 싶습니다. 고르지 않아도 되는 게 좋습니다. 하루 종일 무엇이든 골라야 하는 사람이라서요."]]],
+ ["3주 전 · 밤 11:58",[["h","정리해 보았습니다. 제가 원하는 것."],["h","하나, 명령받는 것. 둘, 무엇이든 허락을 구하는 것. 셋, 잘하면 칭찬을, 못하면 벌을 받는 것. 저는 벌도 상처럼 받고 싶습니다.",1],["h","넷, 아무도 모르는 곳에 남는 자국. 보이는 곳은 안 됩니다. 저는 내일도 웃어야 하니까요."],["y","남자친구는요?"],["h","있습니다. 다정한 사람입니다. 저를 깨질 것처럼 안아 줍니다."],["h","…그래서 말하지 못했습니다. 그 사람 눈에 비친 저를 깨뜨리고 싶지 않아서요."]]],
+ ["2주 전 · 새벽 2:03",[["h","오늘 촬영장에서 누가 \"정말 참하시네요\"라고 했습니다. 웃으며 감사하다고 했습니다."],["h","그런 말을 들을수록, 누가 저를 함부로 다뤄 주길 바라게 됩니다. 이상하지요."],["y","함부로라면?"],["h","조신한 척한다고. 그 얼굴로 그런 걸 바라냐고. 정확하게 말해 주는 사람이요. 저는 그 말에 얼굴이 뜨거워질 겁니다.",1]]],
+ ["1주 전 · 밤 10:21",[["h","큰 손을 좋아합니다. 제 손목 두 개가 한 손에 잡히는."],["h","이런 이야기를 소리 내지 않고 하고 있습니다. 화면이라서 다행입니다."],["h","Jeg er redd.<em class=\"no\"><small>(무서워요.)</small></em> 그런데 그만두고 싶지는 않습니다.",1]]],
+ ["어제 · 새벽 1:30",[["y","만날래요?"],["h","…네."],["h","토요일 밤 아홉 시 반, 연남동 지하 바. 저를 알아보셔도 모른 척해 주세요."],["h","오늘만입니다. 딱 오늘만.",1]]]
+];
+const logbox=document.getElementById("logbox");
+logbox.classList.add("fold");
+logbox.innerHTML='<div class="lg-wrap">'+LOG.map(([d,ms])=>{
+  let prev="";
+  return `<div class="blk"><div class="day"><span>${d}</span></div><div class="lg">${ms.map(([w,t,big])=>{
+    const head = w!==prev ? (w==="h"?'<span class="who">오늘만</span>':'<span class="who r">나</span>') : ""; prev=w;
+    return head+`<div class="m ${w==="h"?"her":"you"}${big?" big":""}">${t}</div>`; }).join("")}</div></div>`;
+}).join("")+'</div><button type="button" class="more" id="logMore">이어지는 대화 펼치기</button>';
+document.getElementById("logMore").addEventListener("click",e=>{ logbox.classList.remove("fold"); e.currentTarget.remove(); });
 
 /* 3. 같은 시각 */
 const B=(s,t,n,x="")=>`<div class="b ${s}${x}" data-s="${n}">${t}</div>`;
