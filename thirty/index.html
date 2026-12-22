@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>이혼 중인데 아내가 소개팅에 따라 나온다</title>
+<meta name="description" content="서로 다른 사람 만나기로 했잖아. …근데 왜 옆 테이블에 앉아?">
+<meta property="og:title" content="이혼 중인데 아내가 소개팅에 따라 나온다">
+<meta property="og:description" content="숙려기간 30일. 합의서엔 간섭하지 않는다고 적었다.">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Gaegu:wght@400;700&display=swap">
+<style>
+:root{
+  --paper:#ece3e0; --paper2:#f6f0ee; --floor:#ddd0cb; --ink:#231b25; --mute:#6f6470; --line:#c9bab5;
+  --yw:#2f5da8; --yj:#c8322b; --sy:#7a2338; --ny:#227c78; --to:#55535c;
+  --red:#d2232a; --serif:"Gowun Batang",serif; --sans:"Pretendard Variable",Pretendard,system-ui,sans-serif; --pen:"Gaegu",cursive;
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);word-break:keep-all;-webkit-font-smoothing:antialiased;overflow-x:clip;line-height:1.6}
+body.locked{overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer}
+img{display:block;max-width:100%}
+.wrap{width:min(1200px,92vw);margin:0 auto}
+:focus-visible{outline:2px solid var(--yw);outline-offset:3px}
+.h2{font-family:var(--serif);font-weight:700;font-size:clamp(32px,4.4vw,62px);line-height:1.18;letter-spacing:-.02em;margin:0;text-wrap:balance}
+.kick{font-size:14px;color:var(--mute);margin:0 0 14px}
+.pen{font-family:var(--pen);color:var(--red);font-size:1.32em;line-height:1.25}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .9s var(--ease),transform 1s var(--ease)}
+.rv.in{opacity:1;transform:none}
+
+/* 그림 자리: 이미지가 아직 없으면 이름 글자로 */
+.pic{position:relative;overflow:hidden;background:var(--c,#999);-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.pic img{width:100%;height:100%;object-fit:cover;object-position:50% 18%;pointer-events:none;-webkit-user-drag:none}
+.pic .mono{position:absolute;inset:0;display:grid;place-items:center;color:rgba(255,255,255,.88);font-family:var(--serif);font-weight:700;font-size:clamp(40px,7vw,96px)}
+.pic.ok .mono{display:none}
+.pic::after{content:"";position:absolute;inset:0}
+
+/* 0. 입장: 예약석 카드 */
+.gate{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:24px;background:
+  radial-gradient(120% 90% at 50% 40%,#f7f1ef 0,#e6dbd7 60%,#d8cac5 100%);transition:opacity .8s var(--ease),visibility .8s}
+.gate.gone{opacity:0;visibility:hidden}
+.rsv{position:relative;width:min(380px,86vw);perspective:1400px}
+.rsv .card{position:relative;width:100%;aspect-ratio:3/4;transform-style:preserve-3d;transition:transform 1s var(--ease)}
+.rsv.flip .card{transform:rotateY(180deg)}
+.rsv .side{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:4px;background:var(--paper2);box-shadow:0 30px 60px -28px rgba(35,27,37,.45),0 0 0 1px rgba(35,27,37,.08);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:34px 28px}
+.rsv .side.b{transform:rotateY(180deg)}
+.rsv .brand{font-family:var(--serif);font-size:15px;letter-spacing:.3em;color:var(--mute)}
+.rsv .big{font-family:var(--serif);font-weight:700;font-size:clamp(40px,11vw,58px);letter-spacing:.04em;margin:18px 0 10px}
+.rsv .meta{font-size:15px;color:var(--ink);font-variant-numeric:tabular-nums}
+.rsv .rule{width:48px;height:1px;background:var(--line);margin:22px auto}
+.rsv .note{font-size:14px;color:var(--mute)}
+.rsv .b .q{font-family:var(--serif);font-size:19px;line-height:1.6}
+.rsv .b .pen{margin-top:16px;font-size:24px}
+.rsv .b .pen s{color:var(--mute)}
+.gate .go{margin-top:26px;border:0;background:var(--ink);color:#fff;padding:14px 26px;border-radius:999px;font-weight:600;font-size:15px}
+.gate .go[hidden]{display:none}
+.gate .act{display:flex;flex-direction:column;align-items:center}
+.gate .fine{margin-top:18px;font-size:12.5px;color:var(--mute);text-align:center}
+.gate .fine b{font-weight:600;color:var(--ink)}
+
+/* 1. 배치도 */
+.hero{padding:clamp(28px,5vw,56px) 0 0}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:20px;flex-wrap:wrap;margin-bottom:clamp(16px,2vw,24px)}
+.title{font-family:var(--serif);font-weight:700;font-size:clamp(30px,4.6vw,64px);line-height:1.15;letter-spacing:-.03em;margin:0;max-width:14ch;text-wrap:balance}
+.sub{max-width:30ch;font-size:16px;color:var(--mute);margin:0}
+.planbox{position:relative;max-width:1040px;margin:0 auto;border-radius:6px;background:var(--paper2);box-shadow:0 0 0 1px rgba(35,27,37,.08),0 40px 80px -60px rgba(35,27,37,.5)}
+.pscroll{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch}.pscroll::-webkit-scrollbar{display:none}
+.pin{position:relative;min-width:720px}
+.plan{display:block;width:100%;height:auto}
+.plan .wall{fill:none;stroke:var(--ink);stroke-width:6}
+.plan .thin{fill:none;stroke:var(--line);stroke-width:1.5}
+.plan .tbl{fill:#fff;stroke:var(--ink);stroke-width:1.6}
+.plan .chair{fill:var(--floor);stroke:none}
+.plan .lbl{font:500 13px var(--sans);fill:var(--mute);letter-spacing:.04em}
+.plan .lbl.big{font:700 15px var(--serif);fill:var(--ink)}
+.plan .tok{cursor:pointer;opacity:0;transform:scale(.6);transform-box:fill-box;transform-origin:center;transition:opacity .6s var(--ease),transform .7s var(--ease)}
+.plan .tok.on{opacity:1;transform:none}
+.plan .tok .ring{fill:var(--c);stroke:#fff;stroke-width:4}
+.plan .tok .ini{font:700 26px var(--serif);fill:#fff;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.plan .tok image{pointer-events:none}
+.plan .tok .nm{font:600 14px var(--sans);fill:var(--ink);text-anchor:middle}
+.plan .tok:hover .ring,.plan .tok:focus-visible .ring{stroke:var(--ink)}
+.plan .tok:focus{outline:none}
+.plan .me .ring{fill:var(--ink)}
+.plan .pulse{fill:none;stroke:var(--c);stroke-width:2;opacity:0}
+.plan .tok.new .pulse{animation:pl 1.8s var(--ease) 2}
+@keyframes pl{0%{opacity:.8;r:40}100%{opacity:0;r:70}}
+.bub{position:absolute;max-width:min(270px,44%);padding:10px 14px;border-radius:14px;background:#fff;color:var(--ink);font-size:14.5px;line-height:1.45;box-shadow:0 14px 30px -18px rgba(35,27,37,.55),0 0 0 1px rgba(35,27,37,.06);opacity:0;transform:translateY(6px);transition:opacity .5s,transform .6s var(--ease);pointer-events:none}
+.bub.on{opacity:1;transform:none}
+.bub b{display:block;font-size:12px;color:var(--c);margin-bottom:2px}
+.clock{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:clamp(14px,2.4vw,28px);align-items:center;padding:clamp(16px,2vw,22px) clamp(16px,2.4vw,28px);border-top:1px solid #e7dcd8}
+.clock .t{font-family:var(--serif);font-weight:700;font-size:clamp(28px,3.4vw,42px);font-variant-numeric:tabular-nums;letter-spacing:.02em;min-width:4.2ch}
+.clock .cap{margin:0;font-size:16px;line-height:1.6;min-height:3.2em}
+.clock .cap em{font-style:normal;color:var(--mute)}
+.steps{display:flex;gap:6px}
+.steps button{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:12px;font-variant-numeric:tabular-nums;display:grid;place-items:center}
+.steps button[aria-current="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.range{grid-column:1/-1;width:100%;accent-color:var(--ink);margin:0}
+.hint{max-width:1040px;margin:14px auto 0;font-size:13.5px;color:var(--mute);text-align:right}
+
+/* 인물 패널 */
+.sheet{position:fixed;inset:0;z-index:80;display:grid;grid-template-columns:minmax(0,1fr) min(560px,100vw);background:rgba(35,27,37,.45);opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s}
+.sheet.open{opacity:1;visibility:visible}
+.sheet .pane{grid-column:2;height:100dvh;overflow:auto;background:var(--paper2);transform:translateX(30px);transition:transform .5s var(--ease);overscroll-behavior:contain}
+.sheet.open .pane{transform:none}
+.sheet .portrait{--c:#888;height:min(62vh,640px)}
+.sheet .x{position:absolute;top:14px;right:14px;z-index:2;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.92);font-size:22px;line-height:1}
+.sheet .inner{padding:24px clamp(20px,3vw,34px) 40px}
+.sheet .who{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.sheet .who h3{font-family:var(--serif);font-size:34px;margin:0}
+.sheet .who span{color:var(--mute);font-size:14.5px}
+.sheet .line{font-family:var(--serif);font-size:20px;line-height:1.6;margin:14px 0 22px;padding-left:14px;border-left:3px solid var(--c)}
+.lv{display:flex;gap:6px;margin-bottom:12px}
+.lv button{flex:1;height:44px;border:1px solid var(--line);background:#fff;border-radius:8px;font-weight:600;font-variant-numeric:tabular-nums}
+.lv button[aria-pressed="true"]{background:var(--c);border-color:var(--c);color:#fff}
+.lvtxt{margin:0;min-height:3.4em;font-size:16.5px}
+.lvtxt small{display:block;color:var(--mute);font-size:13px;margin-bottom:2px}
+.sheet .np{display:flex;justify-content:space-between;margin-top:28px;gap:10px}
+.sheet .np button{border:0;background:none;color:var(--mute);font-size:14px;padding:10px 0}
+
+/* 2. 네 사람 */
+.cast{padding:clamp(90px,12vw,160px) 0 0}
+.cast .h2{margin-bottom:clamp(40px,6vw,70px)}
+.who4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.6vw,20px)}
+.who4 button{border:0;padding:0;background:none;text-align:left}
+.who4 .pic{display:block;aspect-ratio:3/4.4;border-radius:4px;transition:transform .5s var(--ease)}
+.who4 button:hover .pic{transform:translateY(-6px)}
+.who4 .cap{display:block;padding:12px 2px 0}
+.who4 .cap b{font-family:var(--serif);font-size:22px;font-weight:700;color:var(--c)}
+.who4 .cap span{display:block;font-size:13.5px;color:var(--mute)}
+.who4 .cap q{display:block;font-size:15px;margin-top:6px;quotes:"“" "”"}
+.tao{margin-top:clamp(30px,4vw,48px);display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center;padding:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.tao .pic{width:84px;height:84px;border-radius:50%}
+.tao .pic .mono{font-size:30px}
+.tao p{margin:0}
+.tao b{font-family:var(--serif)}
+.tao span{color:var(--mute);font-size:14px}
+
+/* 3. 합의서 */
+.deal{padding:clamp(100px,13vw,170px) 0}
+.deal .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(30px,6vw,90px);align-items:start}
+.deal .head{position:sticky;top:12vh}
+.deal .head p{color:var(--mute);margin:18px 0 0;max-width:28ch}
+.doc{position:relative;background:#fff;padding:clamp(26px,4vw,56px) clamp(22px,4vw,56px) clamp(30px,4vw,52px);box-shadow:0 1px 0 #e5dcd9,0 30px 60px -40px rgba(35,27,37,.45);background-image:repeating-linear-gradient(transparent 0 35px,#f1ebe9 35px 36px)}
+.doc h3{font-family:var(--serif);font-size:clamp(22px,2.4vw,28px);text-align:center;margin:0 0 6px;letter-spacing:.12em}
+.doc .dsub{text-align:center;color:var(--mute);font-size:13px;margin:0 0 34px}
+.cl{position:relative;padding:18px 0 20px;border-top:1px solid #ece4e1}
+.cl p{margin:0;font-family:var(--serif);font-size:17px;line-height:1.75}
+.cl p b{font-family:var(--sans);font-size:13px;color:var(--mute);margin-right:8px;font-weight:600}
+.cl .pen{display:block;margin-top:6px;transform:rotate(-1.2deg);transform-origin:left}
+.cl .pen.r{transform:rotate(1deg)}
+.cl mark{background:linear-gradient(transparent 55%,rgba(210,35,42,.18) 55%);color:inherit}
+.sticky{position:absolute;right:-10px;top:8px;width:min(230px,62%);padding:16px 18px 18px;background:#f7e27a;color:#4b3d12;font-family:var(--pen);font-size:22px;line-height:1.25;transform:rotate(3deg);box-shadow:0 14px 24px -14px rgba(0,0,0,.45);border:0;text-align:left;transition:transform .7s var(--ease),opacity .6s}
+.sticky small{display:block;font-family:var(--sans);font-size:11.5px;opacity:.7;margin-top:6px}
+.sticky.peel{transform:translate(40px,-30px) rotate(18deg);opacity:0;pointer-events:none}
+.cl.hide p,.cl.hide .pen{filter:blur(5px);transition:filter .7s}
+.sign{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:34px;padding-top:20px;border-top:1px solid #ece4e1;font-size:14px;color:var(--mute)}
+.sign div{position:relative}
+.sign b{display:block;font-family:var(--serif);font-size:22px;color:var(--ink);font-weight:400;margin-top:4px}
+.seal{position:absolute;right:6px;top:-2px;width:54px;height:54px;border:2.5px solid var(--red);border-radius:50%;color:var(--red);display:grid;place-items:center;font-family:var(--serif);font-size:15px;font-weight:700;transform:rotate(-12deg);opacity:.85}
+
+/* 4. 영수증 */
+.bill{padding:0 0 clamp(90px,12vw,150px)}
+.bill .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,6vw,90px);align-items:center}
+.rcpt{justify-self:center;width:min(360px,100%);background:#fff;padding:30px 26px 34px;font-size:14px;font-variant-numeric:tabular-nums;box-shadow:0 30px 60px -40px rgba(35,27,37,.5);transform:rotate(-1.5deg);
+  -webkit-mask:linear-gradient(#000 0 0) top/100% calc(100% - 10px) no-repeat,radial-gradient(circle 6px at 8px 100%,transparent 98%,#000) bottom/16px 10px repeat-x;
+  mask:linear-gradient(#000 0 0) top/100% calc(100% - 10px) no-repeat,radial-gradient(circle 6px at 8px 100%,transparent 98%,#000) bottom/16px 10px repeat-x}
+.rcpt h4{font-family:var(--serif);font-size:20px;text-align:center;margin:0;letter-spacing:.2em}
+.rcpt .c{text-align:center;color:var(--mute);font-size:12.5px;margin:4px 0 18px}
+.rcpt .r{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px dashed #ddd}
+.rcpt .r span:first-child small{display:block;color:var(--mute);font-size:12px}
+.rcpt .tot{display:flex;justify-content:space-between;margin-top:14px;font-weight:700;font-size:16px}
+.rcpt .pen{display:block;text-align:center;margin-top:18px;font-size:23px}
+.end h2{margin-bottom:22px}
+.end p{color:var(--mute);max-width:34ch;margin:0 0 28px}
+.cta{display:inline-flex;align-items:center;gap:10px;border:0;background:var(--ink);color:#fff;text-decoration:none;padding:17px 30px;border-radius:999px;font-weight:700;font-size:16px}
+.cta[aria-disabled="true"]{background:#9a8f96;cursor:not-allowed}
+.guest{display:block;margin-top:14px;font-size:13px;color:var(--mute)}
+footer{padding:28px 0 46px;border-top:1px solid var(--line);font-size:12.5px;color:var(--mute)}
+footer p{margin:0 0 4px}
+
+@media (max-width:900px){
+  .who4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .deal .wrap,.bill .wrap{grid-template-columns:minmax(0,1fr)}
+  .deal .head{position:static}
+}
+@media (max-width:700px){
+  .clock{grid-template-columns:auto minmax(0,1fr)}
+  .steps{grid-column:1/-1;justify-content:space-between}
+  .bub{font-size:13px;max-width:230px;padding:8px 11px}
+  .phint{display:block!important}
+  .sheet{grid-template-columns:minmax(0,1fr);align-items:end}
+  .sheet .pane{grid-column:1;height:92dvh;border-radius:16px 16px 0 0;transform:translateY(40px)}
+  .sheet .portrait{height:46vh}
+  .sticky{right:0;font-size:19px}
+  .hint{text-align:left}
+}
+</style>
+</head>
+<body class="locked">
+
+<!-- 0. 입장 -->
+<div class="gate" id="gate" role="dialog" aria-modal="true" aria-label="예약 확인">
+  <div class="act">
+    <div class="rsv" id="rsv">
+      <div class="card">
+        <div class="side a">
+          <span class="brand">레스토랑 서른날</span>
+          <span class="big">RESERVED</span>
+          <span class="meta">토요일 19:30 · 2인 · 창가 옆 4번</span>
+          <span class="rule"></span>
+          <span class="note">소개팅으로 예약하셨습니다.<br>옆 테이블은 비워 두었습니다.</span>
+        </div>
+        <div class="side b">
+          <span class="q">“숙려기간 동안,<br>서로 다른 사람을 만나도<br>간섭하지 않는다.”</span>
+          <span class="pen">간섭은 안 해.<br><s>따라가는 건</s> 우연이야.</span>
+        </div>
+      </div>
+    </div>
+    <button class="go" id="flip" type="button">예약 카드 뒤집기</button>
+    <button class="go" id="enter" type="button" hidden>자리에 앉기</button>
+    <p class="fine"><b>19세 이상</b> · 등장인물은 모두 성인이며 이야기는 허구입니다<span id="guestG"></span></p>
+  </div>
+</div>
+
+<main>
+<!-- 1. 배치도 -->
+<section class="hero"><div class="wrap">
+  <div class="top">
+    <h1 class="title">이혼 중인데 아내가 소개팅에 따라 나온다</h1>
+    <p class="sub">합의서엔 간섭하지 않는다고 적었다. 옆 테이블에 앉지 말라는 말은 없었다.</p>
+  </div>
+  <div class="planbox" id="planbox">
+    <div class="pscroll" id="pscroll"><div class="pin" id="pin">
+    <svg class="plan" id="plan" viewBox="0 0 1000 600" role="img" aria-label="레스토랑 배치도">
+      <defs>
+        <pattern id="tile" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#efe7e4" stroke-width="1"/></pattern>
+        <clipPath id="cc"><circle r="34"/></clipPath>
+      </defs>
+      <rect x="20" y="20" width="960" height="560" fill="url(#tile)"/>
+      <!-- 벽·창·입구 -->
+      <path class="wall" d="M20 20H980V580H260M150 580H20V20"/>
+      <path class="thin" d="M28 70V530" stroke-dasharray="14 8"/>
+      <text class="lbl" x="44" y="56">창가</text>
+      <path class="thin" d="M150 580a110 110 0 0 1 110 -110"/>
+      <text class="lbl" x="272" y="566">입구</text>
+      <!-- 바 -->
+      <rect class="tbl" x="640" y="40" width="320" height="56" rx="4"/>
+      <text class="lbl big" x="660" y="74">바</text>
+      <circle class="chair" cx="700" cy="122" r="16"/><circle class="chair" cx="770" cy="122" r="16"/><circle class="chair" cx="840" cy="122" r="16"/><circle class="chair" cx="910" cy="122" r="16"/>
+      <!-- 창가 2인석 -->
+      <rect class="tbl" x="70" y="120" width="96" height="96" rx="4"/><text class="lbl" x="80" y="140">1</text>
+      <rect class="tbl" x="70" y="300" width="96" height="96" rx="4"/><text class="lbl" x="80" y="320">2</text>
+      <!-- 가운데 -->
+      <rect class="tbl" x="300" y="220" width="160" height="110" rx="4"/><text class="lbl big" x="314" y="246">4</text><circle class="chair" cx="255" cy="275" r="20"/><circle class="chair" cx="505" cy="275" r="20"/>
+      <rect class="tbl" x="660" y="220" width="130" height="110" rx="4"/><text class="lbl big" x="674" y="246">5</text>
+      <rect class="tbl" x="330" y="420" width="130" height="90" rx="4"/><text class="lbl" x="344" y="442">6</text>
+      <rect class="tbl" x="830" y="380" width="110" height="90" rx="4"/><text class="lbl" x="844" y="402">7</text>
+      <text class="lbl" x="800" y="560">계산대</text>
+      <rect class="tbl" x="790" y="500" width="150" height="34" rx="4"/>
+      <g id="toks"></g>
+    </svg>
+    <div id="bubs"></div>
+    </div></div>
+    <div class="clock">
+      <div class="t" id="t">19:30</div>
+      <p class="cap" id="cap" aria-live="polite"></p>
+      <div class="steps" id="steps" role="group" aria-label="시각 고르기"></div>
+      <input class="range" id="range" type="range" min="0" max="5" step="1" value="0" aria-label="시각 넘기기">
+    </div>
+  </div>
+  <p class="hint"><span class="phint" hidden>배치도는 옆으로 밀어 볼 수 있어요. </span>시간을 넘겨 보세요. 자리에 앉은 사람을 누르면 자세히 보여요.</p>
+</div></section>
+
+<!-- 2. 네 사람 -->
+<section class="cast"><div class="wrap">
+  <p class="kick rv">오늘 밤 이 식당에 온 사람들</p>
+  <h2 class="h2 rv">소개팅 상대는<br>분명 한 명이었다</h2>
+  <div class="who4" id="who4"></div>
+  <div class="tao rv"><button class="pic" id="taoPic" style="--c:var(--to);border:0;padding:0" aria-label="윤태오 자세히"></button>
+    <p><b>윤태오</b> <span>34 · 같은 로펌 파트너 변호사 · ENFJ</span><br>“차 변호사, 여기 계셨네요. 댁까지 모셔다드릴까요?”</p></div>
+</div></section>
+
+<!-- 3. 합의서 -->
+<section class="deal"><div class="wrap">
+  <div class="head rv">
+    <p class="kick">숙려기간 30일</p>
+    <h2 class="h2">그녀가 직접 쓴<br>합의서</h2>
+    <p>이혼 전문 변호사가 한 줄씩 고쳐 쓴 문서. 빨간 펜은 서명한 다음에 생겼다.</p>
+  </div>
+  <div class="doc rv">
+    <h3>합 의 서</h3>
+    <p class="dsub">협의이혼 숙려기간 중 당사자 간 약정</p>
+    <div class="cl"><p><b>제1조</b>숙려기간 30일 동안 서로의 연애에 <mark>간섭하지 않는다.</mark></p><span class="pen">간섭은 안 했어. 옆 테이블에 앉았을 뿐이야.</span></div>
+    <div class="cl"><p><b>제2조</b>상대가 누구를 만나는지 <mark>묻지 않는다.</mark></p><span class="pen r">묻지 않았어. 직접 봤지.</span></div>
+    <div class="cl"><p><b>제3조</b>공동 재산(신혼집)은 숙려기간이 끝날 때까지 그대로 둔다.</p><span class="pen">현관 비밀번호도 그대로야. 바꿀 이유가 없잖아.</span></div>
+    <div class="cl hide" id="cl4"><p><b>제4조</b>이 합의서는 둘 중 한 명이 원하면 <mark>언제든</mark> 폐기할 수 있다.</p><span class="pen r">이건 내가 넣었어. ‘언제든’이라고 썼어.</span>
+      <button class="sticky" id="sticky" type="button">읽지 마.<small>눌러서 떼어 보기</small></button></div>
+    <div class="sign"><div>갑 (아내)<b>차연우</b><span class="seal">연우</span></div><div>을 (남편)<b>당신</b></div></div>
+  </div>
+</div></section>
+
+<!-- 4. 계산서 -->
+<section class="bill"><div class="wrap">
+  <div class="rcpt rv">
+    <h4>서른날</h4>
+    <p class="c">토요일 · 테이블 4 · 2인</p>
+    <div class="r"><span>저녁 코스 2인</span><span>136,000</span></div>
+    <div class="r"><span>탄산수<small>테이블 5 · 메뉴판으로 얼굴 가린 손님</small></span><span>6,000</span></div>
+    <div class="r"><span>콜라<small>창가 1 · 볼캡 쓴 손님</small></span><span>5,000</span></div>
+    <div class="r"><span>하우스 와인 한 병<small>바 · “형부 앞으로 달아 주세요”</small></span><span>58,000</span></div>
+    <div class="tot"><span>합계</span><span>205,000</span></div>
+    <span class="pen">숙려기간 D-30</span>
+  </div>
+  <div class="end rv">
+    <p class="kick">오늘의 계산서</p>
+    <h2 class="h2">2인분을 예약했는데<br>네 사람이 왔다</h2>
+    <p>계산은 한 번. 같이 나갈 사람도 한 명. 서른 날 뒤, 법원 앞에 누구와 서 있을지는 당신이 정한다.</p>
+    <a class="cta" id="cta" href="#" target="_blank" rel="noopener">크랙에서 자리에 앉기</a>
+    <span class="guest" id="guestE"></span>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <p>「이혼 중인데 아내가 소개팅에 따라 나온다」 · 크랙 스토리챗 · 19세 이상</p>
+  <p>이 페이지의 인물·장소·단체는 모두 허구이며 실제와 관계없습니다. 이미지 무단 저장·사용을 금합니다.</p>
+</div></footer>
+
+<!-- 인물 패널 -->
+<div class="sheet" id="sheet" aria-hidden="true">
+  <div class="pane" role="dialog" aria-modal="true" aria-labelledby="pName">
+    <div style="position:relative">
+      <button class="x" id="sx" type="button" aria-label="닫기">×</button>
+      <div class="pic portrait" id="pPic"></div>
+    </div>
+    <div class="inner">
+      <div class="who"><h3 id="pName"></h3><span id="pMeta"></span></div>
+      <p class="line" id="pLine"></p>
+      <div class="lv" id="lv" role="group" aria-label="가까워진 정도"></div>
+      <p class="lvtxt" id="lvtxt"></p>
+      <div class="np"><button id="prev" type="button">‹ 이전 사람</button><button id="next" type="button">다음 사람 ›</button></div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ===== 설정 ===== */
+const REPO = "14";                    // 이미지 저장소
+const CRACK_URL = "";                 // 크랙 작품 주소(비어 있으면 버튼이 '곧 열려요')
+const COUNT_KEY = "hapaegi_site_thirty_guest";
+const IMG = c => `https://raw.githubusercontent.com/hapaegi-code/${REPO}/refs/heads/main/${c}.webp`;
+
+/* ===== 인물 ===== */
+const P = {
+  yw:{name:"차연우",meta:"31 · 이혼 전문 변호사 · ISTJ",c:"var(--yw)",k:"A",line:"“나도 소개팅이야. 상대가 좀 늦네.”",
+      lv:[["1","AP10","“우린 남남이야. 서류상으론 아직 아니지만.”"],["2","AP2","“지나가다 들렀어. 두고 간 우편물이 있어서.”"],["3","AP7","“오소율 씨, 그 사람 매운 거 못 먹어요.”"],["4","AP13","“합의서 다시 읽어 봤어. 4조.”"],["5","AP3","“내 거야. 서류가 뭐라고 하든.”"]]},
+  yj:{name:"차연지",meta:"26 · 패션·뷰티 인플루언서 · ENTP",c:"var(--yj)",k:"B",line:"“언니가 형부 좀 봐 달래서요. 지금 보는 중인데요?”",
+      lv:[["1","BP1","“형부, 오늘 셔츠 언니가 골라 준 거죠? 티 나요.”"],["2","BP4","“저 오늘 촬영 일찍 끝났는데. 형부는요?”"],["3","BP14","“협찬받은 건데, 형부한테 제일 먼저 보여 주고 싶었어요.”"],["4","BP2","“익숙해지면 안 돼요, 형부. 내일의 저는 또 다를 거니까.”"],["5","BP3","“오래 기다렸어요. 언니 결혼식 날부터.”"]]},
+  sy:{name:"오소율",meta:"29 · 국제선 승무원 · ENTJ",c:"var(--sy)",k:"C",line:"“이혼 확정되기 전엔, 연습만 해요. 우리.”",
+      lv:[["1","CP2","“처음 뵙겠습니다. 나윤이한테 얘기 많이 들었어요.”"],["2","CP4","“연습이잖아요. 손 정도는 잡아도 되죠?”"],["3","CP14","“옆 테이블 분, 아까부터 저만 보시네요. 재밌다.”"],["4","CP13","“연습은 오늘까지만 할래요. 내일부턴 진짜로.”"],["5","CP3","“비행 끝나면 제일 먼저 갈게요. …안아 줘요.”"]]},
+  ny:{name:"권나윤",meta:"24 · 승무원 준비생, 의붓여동생 · ISTP",c:"var(--ny)",k:"D",line:"“주선자는 사후 관리까지 하는 거야. 신경 꺼.”",
+      lv:[["1","DP1","“오빠 방 보일러 켜 놨어. 별 뜻 없어.”"],["2","DP10","“밥은. …먹었냐고.”"],["3","DP7","“그 선배, 오빠한테 너무 잘 웃더라. 원래 안 그래.”"],["4","DP13","“오빠 좋아해. 표정 없어도 진심이야.”"],["5","DP3","“웃는 거 처음 봤지. 오빠한테만이야.”"]]},
+};
+const ORDER=["yw","yj","sy","ny"];
+const TAO={name:"윤태오",meta:"34 · 파트너 변호사 · ENFJ",c:"var(--to)",k:"T",line:"“차 변호사, 여기 계셨네요. 댁까지 모셔다드릴까요?”",lv:null,img:"TP2"};
+
+/* 그림 넣기: 없으면 이름 첫 글자 */
+function pic(el,code,name){
+  el.innerHTML=`<span class="mono">${name[name.length-2]}</span>`;
+  const im=new Image(); im.alt=""; im.decoding="async"; im.draggable=false;
+  im.onload=()=>{el.prepend(im);el.classList.add("ok")}; im.src=IMG(code);
+}
+
+/* ===== 배치도 ===== */
+const SEAT={me:[505,275],sy:[255,275],yw:[615,275],ny:[215,168],yj:[840,140],to:[205,505]};
+const STEPS=[
+ {t:"19:30",show:["me","sy"],say:{sy:"처음 뵙겠습니다. 이혼 중이시라면서요? 그래서 나왔어요."},cap:"예약석 4번. 소개팅 상대가 먼저 와 있었다. 메뉴판보다 사람을 먼저 읽는 눈이었다."},
+ {t:"19:41",show:["me","sy","yw"],say:{yw:"나도 소개팅이야. 상대가 좀 늦네."},cap:"옆 테이블 5번에 손님이 앉았다. 메뉴판을 거꾸로 들고 있었다. 왼손 약지에 반지 자국이 하얗게 남아 있었다."},
+ {t:"19:58",show:["me","sy","yw","ny"],say:{ny:"주선자는 사후 관리까지 하는 거야."},cap:"창가 1번, 볼캡을 깊게 눌러 쓴 손님. 콜라 한 잔을 시켜 놓고 빨대만 씹고 있다. 오늘 소개팅을 잡아 준 사람이다."},
+ {t:"20:15",show:["me","sy","yw","ny","yj"],say:{yj:"언니가 형부 좀 봐 달래서요~ 저는 그냥 와인 마셔요."},cap:"바 자리에서 누가 휴대폰 카메라를 들었다. 처제였다. 언니의 부탁을 받고 왔다는데, 언니는 이미 옆 테이블에 있다."},
+ {t:"20:47",show:["me","sy","yw","ny","yj","to"],say:{to:"차 변호사, 여기 계셨네요."},cap:"입구에 수트 차림의 남자가 섰다. 옆 테이블의 손님이 처음으로 메뉴판을 내려놓았다. 식탁 위 공기가 한 칸 내려앉았다."},
+ {t:"21:30",show:["me","sy","yw","ny","yj","to"],say:{yw:"간섭한 거 아니야. 우연이야.",sy:"재밌네요. 다음에도 연습해요, 우리."},cap:"계산서는 한 장으로 나왔다. 2인분을 예약했는데, 네 사람이 오늘 밤 같은 식당에 있었다."},
+];
+const toks=document.getElementById("toks"), bubs=document.getElementById("bubs");
+const NS="http://www.w3.org/2000/svg";
+const TK={};
+function mkTok(id){
+  const [x,y]=SEAT[id]; const me=id==="me"; const d=me?{name:"나",c:"var(--ink)"}:(id==="to"?TAO:P[id]);
+  const pos=document.createElementNS(NS,"g"); pos.setAttribute("transform",`translate(${x} ${y})`);
+  const g=document.createElementNS(NS,"g"); g.setAttribute("class","tok"+(me?" me":"")); g.style.setProperty("--c",d.c); pos.appendChild(g);
+  if(!me){g.setAttribute("tabindex","0");g.setAttribute("role","button");g.setAttribute("aria-label",d.name+" 자세히 보기");}
+  g.innerHTML=`<circle class="pulse" r="40"/><circle class="ring" r="38"/><text class="ini">${me?"나":d.name[1]}</text>${me?"":`<image clip-path="url(#cc)" x="-34" y="-34" width="68" height="68" preserveAspectRatio="xMidYMid slice"/>`}<text class="nm" y="62">${d.name}</text>`;
+  if(!me){
+    const code=id==="to"?TAO.img:d.lv[1][1]; const im=g.querySelector("image"); const t=new Image();
+    t.onload=()=>{im.setAttributeNS("http://www.w3.org/1999/xlink","href",IMG(code));im.setAttribute("href",IMG(code))}; t.src=IMG(code);
+    const open=()=>openSheet(id); g.addEventListener("click",open); g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();open()}});
+  }
+  toks.appendChild(pos); TK[id]=g;
+}
+Object.keys(SEAT).forEach(mkTok);
+const BUB={};
+["sy","yw","ny","yj","to"].forEach(id=>{const b=document.createElement("div");b.className="bub";b.style.setProperty("--c",(id==="to"?TAO:P[id]).c);bubs.appendChild(b);BUB[id]=b;});
+const BPOS={sy:[40,372],yw:[560,150],ny:[268,92],yj:[640,185],to:[270,470]};
+function placeBubs(){
+  const box=document.getElementById("plan").getBoundingClientRect(), k=box.width/1000;
+  for(const id in BPOS){const [x,y]=BPOS[id];const b=BUB[id];b.style.left=(x*k)+"px";b.style.top=(y*k)+"px";}
+}
+const tEl=document.getElementById("t"),cap=document.getElementById("cap"),range=document.getElementById("range"),stepsEl=document.getElementById("steps");
+STEPS.forEach((s,i)=>{const b=document.createElement("button");b.type="button";b.textContent=i+1;b.setAttribute("aria-label",s.t);b.onclick=()=>{stop();go(i)};stepsEl.appendChild(b);});
+let cur=-1;
+function go(i){
+  const s=STEPS[i]; tEl.textContent=s.t; cap.textContent=s.cap; range.value=i;
+  [...stepsEl.children].forEach((b,j)=>b.setAttribute("aria-current",j===i));
+  for(const id in TK){const on=s.show.includes(id);const was=TK[id].classList.contains("on");TK[id].classList.toggle("on",on);TK[id].classList.toggle("new",on&&!was&&i>cur);}
+  for(const id in BUB){const t=s.say[id];BUB[id].classList.toggle("on",!!t);if(t)BUB[id].innerHTML=`<b>${(id==="to"?TAO:P[id]).name}</b>${t}`;}
+  cur=i;
+}
+range.addEventListener("input",()=>{stop();go(+range.value)});
+let timer=null;
+function play(){let i=0;go(0);timer=setInterval(()=>{i++;if(i>=STEPS.length){stop();return}go(i)},3600);}
+function stop(){clearInterval(timer);timer=null;}
+addEventListener("resize",placeBubs);
+
+/* ===== 인물 패널 ===== */
+const sheet=document.getElementById("sheet"),pPic=document.getElementById("pPic"),lv=document.getElementById("lv"),lvtxt=document.getElementById("lvtxt");
+let curP=null,lastFocus=null;
+const LVN=["남남","곁을 맴돎","맞섬","다가감","숨기지 않음"];
+function setLv(d,i){
+  [...lv.children].forEach((b,j)=>b.setAttribute("aria-pressed",j===i));
+  lvtxt.innerHTML=`<small>${i+1}단계 · ${LVN[i]}</small>${d.lv[i][2]}`; pic(pPic,d.lv[i][1],d.name);
+}
+function openSheet(id){
+  lastFocus=document.activeElement; curP=id; const d=id==="to"?TAO:P[id];
+  sheet.querySelector(".pane").style.setProperty("--c",d.c); pPic.style.setProperty("--c",d.c);
+  document.getElementById("pName").textContent=d.name; document.getElementById("pMeta").textContent=d.meta; document.getElementById("pLine").textContent=d.line;
+  lv.innerHTML="";
+  if(d.lv){ d.lv.forEach((x,i)=>{const b=document.createElement("button");b.type="button";b.textContent=x[0];b.setAttribute("aria-label",(i+1)+"단계");b.onclick=()=>setLv(d,i);lv.appendChild(b)}); setLv(d,0); lv.hidden=false; lvtxt.hidden=false; }
+  else { lv.hidden=true; lvtxt.hidden=true; pic(pPic,d.img,d.name); }
+  document.getElementById("prev").hidden=document.getElementById("next").hidden=!d.lv;
+  sheet.classList.add("open"); sheet.setAttribute("aria-hidden","false"); document.body.style.overflow="hidden";
+  sheet.querySelector(".pane").scrollTop=0; document.getElementById("sx").focus();
+}
+function closeSheet(){sheet.classList.remove("open");sheet.setAttribute("aria-hidden","true");document.body.style.overflow="";lastFocus&&lastFocus.focus();}
+document.getElementById("sx").onclick=closeSheet;
+sheet.addEventListener("click",e=>{if(e.target===sheet)closeSheet()});
+addEventListener("keydown",e=>{if(e.key==="Escape"&&sheet.classList.contains("open"))closeSheet()});
+const step=n=>{const i=ORDER.indexOf(curP);openSheet(ORDER[(i+n+ORDER.length)%ORDER.length])};
+document.getElementById("prev").onclick=()=>step(-1); document.getElementById("next").onclick=()=>step(1);
+
+/* ===== 네 사람 ===== */
+const who4=document.getElementById("who4");
+ORDER.forEach((id,i)=>{const d=P[id];const b=document.createElement("button");b.type="button";b.className="rv";b.style.setProperty("--c",d.c);b.style.transitionDelay=(i*.08)+"s";
+  b.innerHTML=`<span class="pic" style="--c:${d.c}"></span><span class="cap"><b>${d.name}</b><span>${d.meta}</span><q>${d.line.replace(/[“”]/g,"")}</q></span>`;
+  pic(b.querySelector(".pic"),d.lv[1][1],d.name); b.onclick=()=>openSheet(id); who4.appendChild(b);});
+const taoPic=document.getElementById("taoPic"); pic(taoPic,TAO.img,TAO.name); taoPic.onclick=()=>openSheet("to");
+
+/* ===== 합의서 4조 ===== */
+document.getElementById("sticky").onclick=e=>{e.currentTarget.classList.add("peel");document.getElementById("cl4").classList.remove("hide");};
+
+/* ===== 크랙 버튼 ===== */
+const cta=document.getElementById("cta");
+if(CRACK_URL){cta.href=CRACK_URL}else{cta.setAttribute("aria-disabled","true");cta.textContent="곧 문을 엽니다";cta.addEventListener("click",e=>e.preventDefault())}
+
+/* ===== 입장 ===== */
+const gate=document.getElementById("gate"),rsv=document.getElementById("rsv");
+document.getElementById("flip").onclick=e=>{rsv.classList.add("flip");e.currentTarget.hidden=true;const en=document.getElementById("enter");en.hidden=false;en.focus();};
+document.getElementById("enter").onclick=()=>{gate.classList.add("gone");document.body.classList.remove("locked");placeBubs();
+  if(matchMedia("(prefers-reduced-motion:reduce)").matches)go(STEPS.length-1);else play();};
+go(0); placeBubs();
+function centerPlan(){const sc=document.getElementById("pscroll");sc.scrollLeft=(sc.scrollWidth-sc.clientWidth)*.45;}
+centerPlan();
+
+/* ===== 나타나기 ===== */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll(".rv").forEach(el=>io.observe(el));
+
+/* ===== 다녀간 손님(열 때마다 +1) ===== */
+fetch(`https://countapi.mileshilliard.com/api/v1/hit/${COUNT_KEY}`).then(r=>r.json()).then(j=>{const n=Number(j.value);if(!n)return;const s=n.toLocaleString("ko-KR");
+  document.getElementById("guestG").textContent=` · 다녀간 손님 ${s}`;document.getElementById("guestE").textContent=`다녀간 손님 ${s}`;}).catch(()=>{});
+
+/* ===== 그림 저장 막기 ===== */
+document.addEventListener("contextmenu",e=>{if(e.target.closest(".pic,.plan,.sheet"))e.preventDefault()});
+document.addEventListener("dragstart",e=>{if(e.target.closest(".pic,.plan"))e.preventDefault()});
+</script>
+</body>
+</html>
