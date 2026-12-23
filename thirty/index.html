@@ -68,45 +68,54 @@ img{display:block;max-width:100%}
 .top{display:flex;justify-content:space-between;align-items:baseline;gap:20px;flex-wrap:wrap;margin-bottom:clamp(16px,2vw,24px)}
 .title{font-family:var(--serif);font-weight:700;font-size:clamp(30px,4.6vw,64px);line-height:1.15;letter-spacing:-.03em;margin:0;max-width:14ch;text-wrap:balance}
 .sub{max-width:30ch;font-size:16px;color:var(--mute);margin:0}
-.planbox{position:relative;max-width:1080px;margin:0 auto;border-radius:18px;overflow:hidden;background:#1b1311;color:#f3e7da;box-shadow:0 50px 90px -50px rgba(35,20,15,.7)}
-.pband{position:relative;height:clamp(110px,15vw,170px)}
-.pband .pic{position:absolute;inset:0;background:#2b1d18}
-.pband .pic img{object-position:50% 70%}
-.pband::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(27,19,17,.1),rgba(27,19,17,.92))}
-.pband p{position:absolute;left:clamp(18px,3vw,34px);bottom:14px;margin:0;z-index:1;display:flex;flex-direction:column}
-.pband span{font-family:var(--serif);font-weight:700;font-size:clamp(22px,2.6vw,32px);letter-spacing:.06em}
-.pband em{font-style:normal;font-size:13.5px;color:#c9a86a}
-.pscroll{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch}.pscroll::-webkit-scrollbar{display:none}
-.pin{position:relative;min-width:640px}
+.board{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(18px,2.4vw,32px);background:#fff;border-radius:14px;padding:clamp(16px,2.4vw,30px);box-shadow:0 0 0 1px rgba(35,27,37,.06),0 40px 80px -60px rgba(35,27,37,.45)}
+.maphd{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;padding-bottom:12px;border-bottom:2px solid var(--ink);margin-bottom:14px}
+.maphd b{font-family:var(--serif);font-size:20px}.maphd span{font-size:13px;color:var(--mute)}
 .plan{display:block;width:100%;height:auto}
-.plan .lbl{font:600 14px var(--serif);fill:#c9a86a;letter-spacing:.08em}
-.plan .tent{font:700 13px var(--serif);fill:#3a2117;text-anchor:middle;dominant-baseline:central}
-.plan .tok{cursor:pointer;opacity:0;transform:scale(.6);transform-box:fill-box;transform-origin:center;transition:opacity .6s var(--ease),transform .7s var(--ease)}
+.key{display:flex;gap:16px;flex-wrap:wrap;margin:14px 0 0;font-size:12.5px;color:var(--mute)}.key i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}.key .k1{background:var(--yw)}.key .k2{background:#f3efed;border:1px solid #cfc5c1}.key .k3{background:#fff;border:1.6px solid var(--ink)}
+.plan .wall{fill:none;stroke:var(--ink);stroke-width:3}
+.plan .win{stroke:#9fb4d8;stroke-width:6;stroke-linecap:round}
+.plan .door{fill:none;stroke:#bdb2ae;stroke-width:1.5;stroke-dasharray:4 4}
+.plan .lbl{font:500 12px var(--sans);fill:var(--mute)}
+.plan .fx{fill:#f3efed;stroke:#cfc5c1;stroke-width:1.2}
+.plan .tb{fill:#f3efed;stroke:#cfc5c1;stroke-width:1.2}
+.plan .tb.main{fill:#fff;stroke:var(--ink);stroke-width:1.6}
+.plan .tn{font:700 14px var(--serif);fill:#9a8f8b;text-anchor:middle;dominant-baseline:central}
+.plan .tsub{font:500 10px var(--sans);fill:var(--mute);text-anchor:middle;dominant-baseline:central}
+.plan .tok{cursor:pointer;opacity:0;transform:scale(.6);transform-box:fill-box;transform-origin:center;transition:opacity .5s var(--ease),transform .6s var(--ease)}
 .plan .tok.on{opacity:1;transform:none}
-.plan .tok .ring{fill:var(--c);stroke:var(--c);stroke-width:5}
-.plan .tok .halo{fill:var(--c);opacity:.28}
-.plan .tok .ini{font:700 26px var(--serif);fill:#fff;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.plan .tok .ring{fill:var(--c);stroke:#fff;stroke-width:3}
+.plan .tok .ini{font:700 15px var(--serif);fill:#fff;text-anchor:middle;dominant-baseline:central;pointer-events:none}
 .plan .tok image{pointer-events:none}
-.plan .tok .tag rect{fill:#120c0b;stroke:var(--c);stroke-width:1.5}
-.plan .tok .tag text{font:600 13px var(--sans);fill:#f3e7da;text-anchor:middle;dominant-baseline:central}
-.plan .tok:hover .ring,.plan .tok:focus-visible .ring{stroke:#fff}
-.plan .tok:focus{outline:none}
-.plan .me .ring{fill:#f3e7da;stroke:#f3e7da}.plan .me .ini{fill:#1b1311}
+.plan .tok .nm{font:600 11.5px var(--sans);fill:var(--ink);text-anchor:middle}
+.plan .tok .hl{fill:none;stroke:var(--c);stroke-width:2;opacity:0;transition:opacity .3s}
+.plan .tok.lit .hl{opacity:1}
+.plan .tok:focus{outline:none}.plan .tok:focus-visible .hl{opacity:1}
+.plan .me .ring{fill:var(--ink)}
 .plan .pulse{fill:none;stroke:var(--c);stroke-width:2;opacity:0}
-.plan .tok.new .pulse{animation:pl 1.8s var(--ease) 2}
-@keyframes pl{0%{opacity:.8;r:40}100%{opacity:0;r:70}}
-.bub{position:absolute;max-width:min(270px,44%);padding:10px 14px;border-radius:14px;background:#fff;color:var(--ink);font-size:14.5px;line-height:1.45;box-shadow:0 14px 30px -18px rgba(35,27,37,.55),0 0 0 1px rgba(35,27,37,.06);opacity:0;transform:translateY(6px);transition:opacity .5s,transform .6s var(--ease);pointer-events:none}
-.bub.on{opacity:1;transform:none}
-.bub b{display:block;font-size:12px;color:var(--c);margin-bottom:2px}
-.clock{color:#f3e7da;background:#140e0c;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:clamp(14px,2.4vw,28px);align-items:center;padding:clamp(16px,2vw,22px) clamp(16px,2.4vw,28px);border-top:1px solid #3a2a24}
-.clock .t{font-family:var(--serif);font-weight:700;font-size:clamp(28px,3.4vw,42px);font-variant-numeric:tabular-nums;letter-spacing:.02em;min-width:4.2ch}
-.clock .cap{margin:0;font-size:16px;line-height:1.6;min-height:3.2em}
-.clock .t{color:#e8c98c}.clock .cap em{font-style:normal;color:#b9a99b}
-.steps{display:flex;gap:6px}
-.steps button{width:34px;height:34px;border-radius:50%;border:1px solid #5a4a42;background:transparent;color:#f3e7da;font-size:12px;font-variant-numeric:tabular-nums;display:grid;place-items:center}
-.steps button[aria-current="true"]{background:#e8c98c;color:#1b1311;border-color:#e8c98c}
-.range{grid-column:1/-1;width:100%;accent-color:#e8c98c;margin:0}
-.hint{max-width:1040px;margin:14px auto 0;font-size:13.5px;color:var(--mute);text-align:right}
+.plan .tok.new .pulse{animation:pl 1.6s var(--ease) 2}
+@keyframes pl{0%{opacity:.9;r:22}100%{opacity:0;r:40}}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-content:start}
+.pcard{position:relative;border:0;padding:0;background:none;text-align:left;display:flex;flex-direction:column;transition:opacity .5s,filter .5s}
+.pcard .pic{display:block;aspect-ratio:4/5;border-radius:8px;transition:transform .4s var(--ease),box-shadow .4s}
+.pcard .pic .mono{font-size:40px}
+.pcard .bar{position:absolute;top:8px;left:8px;padding:3px 8px;border-radius:999px;background:rgba(255,255,255,.92);font-size:11.5px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--ink)}
+.pcard .bar i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--c);margin-right:5px;vertical-align:1px}
+.pcard b{font-family:var(--serif);font-size:18px;color:var(--c);margin-top:8px}
+.pcard q{display:block;font-size:13px;line-height:1.45;color:var(--ink);margin-top:2px;quotes:"“" "”"}
+.pcard.off{filter:grayscale(1);opacity:.32;pointer-events:none}
+.pcard.off q{visibility:hidden}
+.pcard.cur .pic{box-shadow:0 0 0 3px #fff,0 0 0 5px var(--c)}
+.pcard:hover .pic{transform:translateY(-3px)}
+.now{display:flex;flex-direction:column;justify-content:flex-end;border-radius:8px;background:var(--ink);color:#fff;padding:14px 14px 16px;min-height:220px}
+.now .t{font-family:var(--serif);font-weight:700;font-size:clamp(30px,3vw,40px);font-variant-numeric:tabular-nums;color:#f2d9a4;line-height:1}
+.now .cap{margin:10px 0 0;font-size:13.5px;line-height:1.55;color:#e9e2df}
+.clock{grid-column:1/-1;display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center;padding-top:16px;border-top:1px solid #eee6e3}
+.steps{display:flex;gap:6px;flex-wrap:wrap}
+.steps button{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:12px;font-variant-numeric:tabular-nums;display:grid;place-items:center}
+.steps button[aria-current="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.range{width:100%;accent-color:var(--ink);margin:0}
+.hint{max-width:none;margin:14px 0 0;font-size:13.5px;color:var(--mute);text-align:right}
 
 /* 인물 패널 */
 .sheet{position:fixed;inset:0;z-index:80;display:grid;grid-template-columns:minmax(0,1fr) min(560px,100vw);background:rgba(35,27,37,.45);opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s}
@@ -238,16 +247,21 @@ img{display:block;max-width:100%}
 footer{padding:28px 0 46px;border-top:1px solid var(--line);font-size:12.5px;color:var(--mute)}
 footer p{margin:0 0 4px}
 
+@media (max-width:980px){
+  .board{grid-template-columns:minmax(0,1fr)}
+}
 @media (max-width:900px){
   .who4{grid-template-columns:repeat(2,minmax(0,1fr))}
   .deal .wrap,.bill .wrap{grid-template-columns:minmax(0,1fr)}
   .deal .head{position:static}
 }
 @media (max-width:700px){
-  .clock{grid-template-columns:auto minmax(0,1fr)}
-  .steps{grid-column:1/-1;justify-content:space-between}
-  .bub{font-size:13px;max-width:230px;padding:8px 11px}
-  .phint{display:block!important}
+  .board{grid-template-columns:minmax(0,1fr)}
+  .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .clock{grid-template-columns:minmax(0,1fr)}
+  .steps{justify-content:flex-start;gap:5px}
+  .steps button{font-size:11.5px;padding:0 8px!important;height:30px}
+
   .sheet{grid-template-columns:minmax(0,1fr);align-items:end}
   .sheet .pane{grid-column:1;height:92dvh;border-radius:16px 16px 0 0;transform:translateY(40px)}
   .sheet .portrait{height:46vh}
@@ -289,71 +303,42 @@ footer p{margin:0 0 4px}
     <h1 class="title">이혼 중인데 아내가 소개팅에 따라 나온다</h1>
     <p class="sub">합의서엔 간섭하지 않는다고 적었다. 옆 테이블에 앉지 말라는 말은 없었다.</p>
   </div>
-  <div class="planbox" id="planbox">
-    <div class="pband"><div class="pic" id="band" style="--c:#2b1d18"></div><p><span>레스토랑 서른날</span><em>토요일 밤 · 오늘의 예약 2인</em></p></div>
-    <div class="pscroll" id="pscroll"><div class="pin" id="pin">
-    <svg class="plan" id="plan" viewBox="0 0 1000 600" role="img" aria-label="레스토랑 서른날을 위에서 본 그림">
-      <defs>
-        <pattern id="wood" width="60" height="30" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-          <rect width="60" height="30" fill="#2b1d18"/><rect width="30" height="15" fill="#31221c"/><rect x="30" y="15" width="30" height="15" fill="#31221c"/>
-          <path d="M0 15H60M30 0V15M0 15V30M60 15V30" stroke="#22160f" stroke-width="1"/>
-        </pattern>
-        <radialGradient id="pool"><stop offset="0" stop-color="#ffc77a" stop-opacity=".42"/><stop offset=".55" stop-color="#ff9e4a" stop-opacity=".12"/><stop offset="1" stop-color="#ff9e4a" stop-opacity="0"/></radialGradient>
-        <radialGradient id="cloth" cx=".42" cy=".38"><stop offset="0" stop-color="#fffaf3"/><stop offset=".8" stop-color="#ede3d8"/><stop offset="1" stop-color="#d9cbbd"/></radialGradient>
-        <radialGradient id="flame"><stop offset="0" stop-color="#fff6d8"/><stop offset=".35" stop-color="#ffd27a"/><stop offset="1" stop-color="#ff9a3c" stop-opacity="0"/></radialGradient>
-        <linearGradient id="glass" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#0b1224"/><stop offset="1" stop-color="#1a2440"/></linearGradient>
-        <linearGradient id="bar" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#5a3423"/><stop offset="1" stop-color="#3a2117"/></linearGradient>
-        <radialGradient id="vig" cx=".5" cy=".5" r=".75"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></radialGradient>
-        <filter id="sh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#000" flood-opacity=".55"/></filter>
-        <clipPath id="cc"><circle r="34"/></clipPath>
-        <g id="chair"><rect x="-17" y="-17" width="34" height="34" rx="11" fill="#6e1f2c"/><rect x="-17" y="-17" width="34" height="9" rx="4" fill="#4c121c"/></g>
-        <g id="setting"><circle r="13" fill="#fff" stroke="#e0d4c8" stroke-width="1.2"/><circle r="8" fill="none" stroke="#e8ddd2" stroke-width="1"/></g>
-        <g id="candle"><circle r="26" fill="url(#flame)" opacity=".75"/><circle r="4" fill="#c9a86a"/><circle r="2.2" fill="#fff6d8"/></g>
-        <g id="plant"><circle r="22" fill="#1f3a26"/><circle cx="-9" cy="-6" r="13" fill="#2f5537"/><circle cx="9" cy="5" r="12" fill="#3b6844"/><circle cx="3" cy="-11" r="8" fill="#4d7d55"/></g>
-      </defs>
-      <rect x="0" y="0" width="1000" height="600" fill="url(#wood)"/>
-      <!-- 창(도시 불빛) -->
-      <rect x="0" y="0" width="1000" height="44" fill="url(#glass)"/>
-      <g id="city"></g>
-      <path d="M0 44H1000" stroke="#c9a86a" stroke-width="2" opacity=".6"/>
-      <path d="M120 0V44M300 0V44M480 0V44M660 0V44" stroke="#0a0f1c" stroke-width="4"/>
-      <!-- 빛 웅덩이 -->
-      <g style="mix-blend-mode:screen">
-        <circle cx="140" cy="190" r="120" fill="url(#pool)"/><circle cx="140" cy="420" r="110" fill="url(#pool)"/>
-        <circle cx="385" cy="285" r="170" fill="url(#pool)"/><circle cx="705" cy="285" r="140" fill="url(#pool)"/>
-        <circle cx="430" cy="495" r="110" fill="url(#pool)"/><circle cx="885" cy="440" r="110" fill="url(#pool)"/>
-        <circle cx="860" cy="110" r="150" fill="url(#pool)"/>
-      </g>
-      <!-- 바 -->
-      <g filter="url(#sh)"><path d="M770 64H990V200H950V108H770Z" fill="url(#bar)"/></g>
-      <path d="M770 64H990" stroke="#c9a86a" stroke-width="2"/>
-      <g id="bottles"></g>
-      <circle cx="800" cy="150" r="14" fill="#3a2117" stroke="#c9a86a" stroke-width="1.5"/><circle cx="880" cy="150" r="14" fill="#3a2117" stroke="#c9a86a" stroke-width="1.5"/><circle cx="920" cy="230" r="14" fill="#3a2117" stroke="#c9a86a" stroke-width="1.5"/>
-      <text class="lbl" x="784" y="92">바</text>
-      <!-- 테이블 -->
-      <g id="tables"></g>
-      <!-- 입구 -->
-      <rect x="150" y="588" width="110" height="12" fill="#c9a86a" opacity=".85"/>
-      <rect x="160" y="548" width="90" height="36" rx="3" fill="#4c121c" opacity=".9"/>
-      <text class="lbl" x="272" y="580">입구</text>
-      <!-- 계산대 -->
-      <g filter="url(#sh)"><rect x="800" y="530" width="170" height="44" rx="4" fill="url(#bar)"/></g>
-      <circle cx="950" cy="552" r="16" fill="url(#flame)" opacity=".7"/>
-      <text class="lbl" x="812" y="557">계산대</text>
-      <use href="#plant" x="40" y="560"/><use href="#plant" x="965" y="300"/><use href="#plant" x="560" y="80"/>
-      <rect width="1000" height="600" fill="url(#vig)" pointer-events="none"/>
-      <g id="toks"></g>
-    </svg>
-    <div id="bubs"></div>
-    </div></div>
+  <div class="board" id="board">
+    <div class="mapcol">
+      <div class="maphd"><b>레스토랑 서른날</b><span>토요일 저녁 · 예약 2인 · 테이블 4</span></div>
+      <svg class="plan" id="plan" viewBox="0 0 600 520" role="img" aria-label="레스토랑 서른날 좌석 배치도">
+        <defs>
+          <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#e4dedb"/></pattern>
+          <clipPath id="cc"><circle r="19"/></clipPath>
+        </defs>
+        <rect x="20" y="20" width="560" height="480" fill="url(#dots)"/>
+        <path class="wall" d="M20 20H580V500H150M70 500H20V20"/>
+        <path class="win" d="M40 20H560"/>
+        <text class="lbl" x="300" y="40" text-anchor="middle">창 · 야경</text>
+        <path class="door" d="M70 500a80 80 0 0 1 80 -80"/>
+        <text class="lbl" x="110" y="516" text-anchor="middle">입구</text>
+        <rect class="fx" x="430" y="54" width="130" height="34" rx="3"/><text class="lbl" x="495" y="76" text-anchor="middle">바</text>
+        <circle class="fx" cx="455" cy="106" r="8"/><circle class="fx" cx="485" cy="106" r="8"/><circle class="fx" cx="535" cy="106" r="8"/>
+        <rect class="fx" x="440" y="452" width="120" height="30" rx="3"/><text class="lbl" x="500" y="472" text-anchor="middle">계산대</text>
+        <circle class="tb" cx="110" cy="130" r="30"/><text class="tn" x="110" y="130">1</text>
+        <circle class="tb" cx="110" cy="300" r="30"/><text class="tn" x="110" y="300">2</text>
+        <circle class="tb main" cx="280" cy="250" r="46"/><text class="tn" x="280" y="243">4</text><text class="tsub" x="280" y="263">예약석</text>
+        <circle class="tb" cx="430" cy="250" r="34"/><text class="tn" x="430" y="250">5</text>
+        <circle class="tb" cx="280" cy="410" r="30"/><text class="tn" x="280" y="410">6</text>
+        <circle class="tb" cx="480" cy="360" r="30"/><text class="tn" x="480" y="360">7</text>
+        <g id="toks"></g>
+      </svg>
+      <p class="key"><span><i class="k1"></i>도착한 사람</span><span><i class="k2"></i>빈 테이블</span><span><i class="k3"></i>오늘 예약한 자리</span></p>
+    </div>
+    <div class="cards" id="cards">
+      <div class="now"><div class="t" id="t">19:30</div><p class="cap" id="cap" aria-live="polite"></p></div>
+    </div>
     <div class="clock">
-      <div class="t" id="t">19:30</div>
-      <p class="cap" id="cap" aria-live="polite"></p>
       <div class="steps" id="steps" role="group" aria-label="시각 고르기"></div>
       <input class="range" id="range" type="range" min="0" max="5" step="1" value="0" aria-label="시각 넘기기">
     </div>
   </div>
-  <p class="hint"><span class="phint" hidden>배치도는 옆으로 밀어 볼 수 있어요. </span>시간을 넘겨 보세요. 자리에 앉은 사람을 누르면 자세히 보여요.</p>
+  <p class="hint">시간을 넘겨 보세요. 카드나 자리를 누르면 그 사람을 자세히 보여 줘요.</p>
 </div></section>
 
 <!-- 2. 네 사람 -->
@@ -440,15 +425,16 @@ const IMG = c => `https://raw.githubusercontent.com/hapaegi-code/${REPO}/refs/he
 /* ===== 인물 ===== */
 const P = {
   yw:{name:"차연우",meta:"31 · 이혼 전문 변호사 · ISTJ",c:"var(--yw)",k:"A",line:"“나도 소개팅이야. 상대가 좀 늦네.”",
-      lv:[["1","AP10","“우린 남남이야. 서류상으론 아직 아니지만.”"],["2","AP2","“지나가다 들렀어. 두고 간 우편물이 있어서.”"],["3","AP7","“오소율 씨, 그 사람 매운 거 못 먹어요.”"],["4","AP13","“합의서 다시 읽어 봤어. 4조.”"],["5","AP3","“내 거야. 서류가 뭐라고 하든.”"]]},
+      lv:[["1","AW10","“우린 남남이야. 서류상으론 아직 아니지만.”"],["2","AP2","“지나가다 들렀어. 두고 간 우편물이 있어서.”"],["3","AW7","“오소율 씨, 그 사람 매운 거 못 먹어요.”"],["4","AH13","“합의서 다시 읽어 봤어. 4조.”"],["5","AH3","“내 거야. 서류가 뭐라고 하든.”"]]},
   yj:{name:"차연지",meta:"26 · 패션·뷰티 인플루언서 · ENTP",c:"var(--yj)",k:"B",line:"“언니가 형부 좀 봐 달래서요. 지금 보는 중인데요?”",
-      lv:[["1","BP1","“형부, 오늘 셔츠 언니가 골라 준 거죠? 티 나요.”"],["2","BP4","“저 오늘 촬영 일찍 끝났는데. 형부는요?”"],["3","BP14","“협찬받은 건데, 형부한테 제일 먼저 보여 주고 싶었어요.”"],["4","BP2","“익숙해지면 안 돼요, 형부. 내일의 저는 또 다를 거니까.”"],["5","BP3","“오래 기다렸어요. 언니 결혼식 날부터.”"]]},
+      lv:[["1","BW1","“형부, 오늘 셔츠 언니가 골라 준 거죠? 티 나요.”"],["2","BP4","“저 오늘 촬영 일찍 끝났는데. 형부는요?”"],["3","BH14","“협찬받은 건데, 형부한테 제일 먼저 보여 주고 싶었어요.”"],["4","BW2","“익숙해지면 안 돼요, 형부. 내일의 저는 또 다를 거니까.”"],["5","BH3","“오래 기다렸어요. 언니 결혼식 날부터.”"]]},
   sy:{name:"오소율",meta:"29 · 국제선 승무원 · ENTJ",c:"var(--sy)",k:"C",line:"“이혼 확정되기 전엔, 연습만 해요. 우리.”",
-      lv:[["1","CP2","“처음 뵙겠습니다. 나윤이한테 얘기 많이 들었어요.”"],["2","CP4","“연습이잖아요. 손 정도는 잡아도 되죠?”"],["3","CP14","“옆 테이블 분, 아까부터 저만 보시네요. 재밌다.”"],["4","CP13","“연습은 오늘까지만 할래요. 내일부턴 진짜로.”"],["5","CP3","“비행 끝나면 제일 먼저 갈게요. …안아 줘요.”"]]},
+      lv:[["1","CW2","“처음 뵙겠습니다. 나윤이한테 얘기 많이 들었어요.”"],["2","CP4","“연습이잖아요. 손 정도는 잡아도 되죠?”"],["3","CW14","“옆 테이블 분, 아까부터 저만 보시네요. 재밌다.”"],["4","CH13","“연습은 오늘까지만 할래요. 내일부턴 진짜로.”"],["5","CH3","“비행 끝나면 제일 먼저 갈게요. …안아 줘요.”"]]},
   ny:{name:"권나윤",meta:"24 · 승무원 준비생, 의붓여동생 · ISTP",c:"var(--ny)",k:"D",line:"“주선자는 사후 관리까지 하는 거야. 신경 꺼.”",
-      lv:[["1","DP1","“오빠 방 보일러 켜 놨어. 별 뜻 없어.”"],["2","DP10","“밥은. …먹었냐고.”"],["3","DP7","“그 선배, 오빠한테 너무 잘 웃더라. 원래 안 그래.”"],["4","DP13","“오빠 좋아해. 표정 없어도 진심이야.”"],["5","DP3","“웃는 거 처음 봤지. 오빠한테만이야.”"]]},
+      lv:[["1","DH1","“오빠 방 보일러 켜 놨어. 별 뜻 없어.”"],["2","DH10","“밥은. …먹었냐고.”"],["3","DP7","“그 선배, 오빠한테 너무 잘 웃더라. 원래 안 그래.”"],["4","DW13","“오빠 좋아해. 표정 없어도 진심이야.”"],["5","DH3","“웃는 거 처음 봤지. 오빠한테만이야.”"]]},
 };
 const ORDER=["yw","yj","sy","ny"];
+const CARDIMG={yw:"AP2",yj:"BP4",sy:"CP4",ny:"DP10"};
 const TAO={name:"윤태오",meta:"34 · 파트너 변호사 · ENFJ",c:"var(--to)",k:"T",line:"“차 변호사, 여기 계셨네요. 댁까지 모셔다드릴까요?”",lv:null,img:"TP2"};
 
 /* 그림 넣기: 없으면 이름 첫 글자 */
@@ -459,24 +445,6 @@ function pic(el,code,name){
 }
 
 /* ===== 배치도 ===== */
-/* 평면도 그리기 */
-(function(){
-  const NS="http://www.w3.org/2000/svg", T=document.getElementById("tables");
-  const tables=[[140,190,46,"1",[[218,190]]],[140,420,46,"2",[[218,420],[62,420]]],[385,285,64,"4",[[298,285],[472,285]]],[705,285,52,"5",[[628,285],[782,285]]],[430,495,46,"6",[[352,495],[508,495]]],[885,440,46,"7",[[885,362],[885,518]]]];
-  let h="";
-  tables.forEach(([x,y,r,n,ch])=>{
-    ch.forEach(([cx,cy])=>{const a=Math.atan2(y-cy,x-cx)*180/Math.PI+90;h+=`<use href="#chair" transform="translate(${cx} ${cy}) rotate(${a})"/>`;});
-    h+=`<g filter="url(#sh)"><circle cx="${x}" cy="${y}" r="${r}" fill="url(#cloth)"/></g>`;
-    ch.forEach(([cx,cy])=>{const k=(r-18)/Math.hypot(cx-x,cy-y);h+=`<use href="#setting" x="${x+(cx-x)*k}" y="${y+(cy-y)*k}"/>`;});
-    h+=`<use href="#candle" x="${x}" y="${y-6}"/><rect x="${x-11}" y="${y+10}" width="22" height="16" rx="2" fill="#f7efe4" stroke="#c9a86a" stroke-width="1"/><text class="tent" x="${x}" y="${y+18}">${n}</text>`;
-  });
-  T.innerHTML=h;
-  let c="";for(let i=0;i<90;i++){const x=(i*113)%1000,y=6+((i*37)%32),r=.8+((i*7)%3)*.6,col=["#ffd27a","#ffe9b8","#9fc3ff","#ff9e6a"][i%4];c+=`<circle cx="${x}" cy="${y}" r="${r}" fill="${col}" opacity="${.35+((i*13)%6)/10}"/>`;}
-  document.getElementById("city").innerHTML=c;
-  let b="";for(let i=0;i<22;i++){const x=782+i*9.6,hh=10+((i*7)%9);b+=`<rect x="${x}" y="${64-hh+4}" width="6" height="${hh}" rx="2" fill="${["#7a2338","#c9a86a","#2f5d3a","#e8dcc8"][i%4]}" opacity=".9"/>`;}
-  document.getElementById("bottles").innerHTML=b;
-})();
-const SEAT={me:[472,285],sy:[298,285],yw:[628,285],ny:[218,190],yj:[880,150],to:[205,505]};
 const STEPS=[
  {t:"19:30",show:["me","sy"],say:{sy:"처음 뵙겠습니다. 이혼 중이시라면서요? 그래서 나왔어요."},cap:"예약석 4번. 소개팅 상대가 먼저 와 있었다. 메뉴판보다 사람을 먼저 읽는 눈이었다."},
  {t:"19:41",show:["me","sy","yw"],say:{yw:"나도 소개팅이야. 상대가 좀 늦네."},cap:"옆 테이블 5번에 손님이 앉았다. 메뉴판을 거꾸로 들고 있었다. 왼손 약지에 반지 자국이 하얗게 남아 있었다."},
@@ -485,46 +453,42 @@ const STEPS=[
  {t:"20:47",show:["me","sy","yw","ny","yj","to"],say:{to:"차 변호사, 여기 계셨네요."},cap:"입구에 수트 차림의 남자가 섰다. 옆 테이블의 손님이 처음으로 메뉴판을 내려놓았다. 식탁 위 공기가 한 칸 내려앉았다."},
  {t:"21:30",show:["me","sy","yw","ny","yj","to"],say:{yw:"간섭한 거 아니야. 우연이야.",sy:"재밌네요. 다음에도 연습해요, 우리."},cap:"계산서는 한 장으로 나왔다. 2인분을 예약했는데, 네 사람이 오늘 밤 같은 식당에 있었다."},
 ];
-const toks=document.getElementById("toks"), bubs=document.getElementById("bubs");
-const NS="http://www.w3.org/2000/svg";
-const TK={};
+const SEAT={me:[330,250],sy:[230,250],yw:[386,250],ny:[150,130],yj:[485,106],to:[110,455]};
+const WHERE={sy:"테이블 4 · 소개팅 상대",yw:"테이블 5 · 혼자",ny:"창가 1 · 볼캡",yj:"바 · 와인",to:"입구"};
+const ARR=["sy","yw","ny","yj","to"];
+const toks=document.getElementById("toks"),NS="http://www.w3.org/2000/svg",TK={},CARD={};
 function mkTok(id){
-  const [x,y]=SEAT[id]; const me=id==="me"; const d=me?{name:"나",c:"var(--ink)"}:(id==="to"?TAO:P[id]);
-  const pos=document.createElementNS(NS,"g"); pos.setAttribute("transform",`translate(${x} ${y})`);
-  const g=document.createElementNS(NS,"g"); g.setAttribute("class","tok"+(me?" me":"")); g.style.setProperty("--c",d.c); pos.appendChild(g);
-  if(!me){g.setAttribute("tabindex","0");g.setAttribute("role","button");g.setAttribute("aria-label",d.name+" 자세히 보기");}
-  const tw=me?34:d.name.length*14+22;
-  g.innerHTML=`<circle class="halo" r="54"/><circle class="pulse" r="40"/><circle class="ring" r="38"/><text class="ini">${me?"나":d.name[1]}</text>${me?"":`<image clip-path="url(#cc)" x="-34" y="-34" width="68" height="68" preserveAspectRatio="xMidYMin slice"/>`}${me?"":`<g class="tag" transform="translate(0 56)"><rect x="${-tw/2}" y="-12" width="${tw}" height="24" rx="12"/><text>${d.name}</text></g>`}`;
-  if(!me){
-    const code=id==="to"?TAO.img:d.lv[1][1]; const im=g.querySelector("image"); const t=new Image();
-    t.onload=()=>{im.setAttributeNS("http://www.w3.org/1999/xlink","href",IMG(code));im.setAttribute("href",IMG(code))}; t.src=IMG(code);
-    const open=()=>openSheet(id); g.addEventListener("click",open); g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();open()}});
-  }
-  toks.appendChild(pos); TK[id]=g;
+  const [x,y]=SEAT[id],me=id==="me",d=me?{name:"나",c:"var(--ink)"}:(id==="to"?TAO:P[id]);
+  const pos=document.createElementNS(NS,"g");pos.setAttribute("transform",`translate(${x} ${y})`);
+  const g=document.createElementNS(NS,"g");g.setAttribute("class","tok"+(me?" me":""));g.style.setProperty("--c",d.c);pos.appendChild(g);
+  g.innerHTML=`<circle class="hl" r="27"/><circle class="pulse" r="22"/><circle class="ring" r="21"/><text class="ini">${me?"나":d.name[1]}</text>${me?"":`<image clip-path="url(#cc)" x="-19" y="-19" width="38" height="38" preserveAspectRatio="xMidYMin slice"/>`}<text class="nm" y="${id==="yw"?-30:38}">${d.name}</text>`;
+  if(!me){g.setAttribute("tabindex","0");g.setAttribute("role","button");g.setAttribute("aria-label",d.name+" 자세히 보기");
+    const code=id==="to"?TAO.img:d.lv[1][1],im=g.querySelector("image"),t=new Image();t.onload=()=>im.setAttribute("href",IMG(code));t.src=IMG(code);
+    const open=()=>openSheet(id);g.addEventListener("click",open);g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();open()}});
+    g.addEventListener("mouseenter",()=>CARD[id]&&CARD[id].classList.add("cur"));g.addEventListener("mouseleave",()=>go(cur));}
+  toks.appendChild(pos);TK[id]=g;
 }
 Object.keys(SEAT).forEach(mkTok);
-const BUB={};
-["sy","yw","ny","yj","to"].forEach(id=>{const b=document.createElement("div");b.className="bub";b.style.setProperty("--c",(id==="to"?TAO:P[id]).c);bubs.appendChild(b);BUB[id]=b;});
-const BPOS={sy:[60,360],yw:[540,150],ny:[270,70],yj:[600,170],to:[270,460]};
-function placeBubs(){
-  const box=document.getElementById("plan").getBoundingClientRect(), k=box.width/1000;
-  for(const id in BPOS){const [x,y]=BPOS[id];const b=BUB[id];b.style.left=(x*k)+"px";b.style.top=(y*k)+"px";}
-}
+const cardsEl=document.getElementById("cards"),nowEl=cardsEl.querySelector(".now");
+ARR.forEach(id=>{const d=id==="to"?TAO:P[id],st=STEPS.find(s=>s.say[id]),b=document.createElement("button");
+  b.type="button";b.className="pcard off";b.style.setProperty("--c",d.c);
+  b.innerHTML=`<span class="pic" style="--c:${d.c}"></span><span class="bar"><i></i>${st.t} · ${WHERE[id]}</span><b>${d.name}</b><q>${st.say[id]}</q>`;
+  pic(b.querySelector(".pic"),id==="to"?TAO.img:CARDIMG[id],d.name);b.onclick=()=>openSheet(id);
+  b.addEventListener("mouseenter",()=>TK[id].classList.add("lit"));b.addEventListener("mouseleave",()=>TK[id].classList.remove("lit"));
+  cardsEl.insertBefore(b,nowEl);CARD[id]=b;});
 const tEl=document.getElementById("t"),cap=document.getElementById("cap"),range=document.getElementById("range"),stepsEl=document.getElementById("steps");
-STEPS.forEach((s,i)=>{const b=document.createElement("button");b.type="button";b.textContent=i+1;b.setAttribute("aria-label",s.t);b.onclick=()=>{stop();go(i)};stepsEl.appendChild(b);});
+STEPS.forEach((s,i)=>{const b=document.createElement("button");b.type="button";b.textContent=s.t;b.style.width="auto";b.style.padding="0 10px";b.style.borderRadius="999px";b.onclick=()=>{stop();go(i)};stepsEl.appendChild(b);});
 let cur=-1;
-function go(i){
-  const s=STEPS[i]; tEl.textContent=s.t; cap.textContent=s.cap; range.value=i;
+function go(i){const s=STEPS[i];tEl.textContent=s.t;cap.textContent=s.cap;range.value=i;
   [...stepsEl.children].forEach((b,j)=>b.setAttribute("aria-current",j===i));
-  for(const id in TK){const on=s.show.includes(id);const was=TK[id].classList.contains("on");TK[id].classList.toggle("on",on);TK[id].classList.toggle("new",on&&!was&&i>cur);}
-  for(const id in BUB){const t=s.say[id];BUB[id].classList.toggle("on",!!t);if(t)BUB[id].innerHTML=`<b>${(id==="to"?TAO:P[id]).name}</b>${t}`;}
-  cur=i;
-}
+  for(const id in TK){const on=s.show.includes(id),was=TK[id].classList.contains("on");TK[id].classList.toggle("on",on);TK[id].classList.toggle("new",on&&!was&&i>cur);}
+  for(const id in CARD){CARD[id].classList.toggle("off",!s.show.includes(id));CARD[id].classList.toggle("cur",!!s.say[id]);}
+  cur=i;}
 range.addEventListener("input",()=>{stop();go(+range.value)});
 let timer=null;
-function play(){let i=0;go(0);timer=setInterval(()=>{i++;if(i>=STEPS.length){stop();return}go(i)},3600);}
+function play(){let i=0;go(0);timer=setInterval(()=>{i++;if(i>=STEPS.length){stop();return}go(i)},3200);}
 function stop(){clearInterval(timer);timer=null;}
-addEventListener("resize",placeBubs);
+function placeBubs(){}
 
 
 /* 인물 패널: 인물마다 다른 물건 */
@@ -536,12 +500,12 @@ const ID={
  yj:()=>`<div class="sns"><div class="hd"><div class="av"><span class="pic" data-c="BP1"></span></div><div><div class="h">yeonji.cha<b>✓</b></div>
    <div class="st"><span><b>1,204</b>게시물</span><span><b>48.2만</b>팔로워</span><span><b>3</b>팔로잉</span></div></div></div>
    <p class="bio">차연지 · 26 · ENTP · 175<br>뷰티·패션 / 협찬 DM 확인 늦어요<br>요즘 관심사: 남의 비밀 🤫</p>
-   <div class="grid"><span class="pic" data-c="BP2"></span><span class="pic" data-c="BP3"></span><span class="pic" data-c="BP14"></span></div></div>`,
+   <div class="grid"><span class="pic" data-c="BW2"></span><span class="pic" data-c="BP3"></span><span class="pic" data-c="BH14"></span></div></div>`,
  sy:()=>`<div class="crew"><div class="m"><div class="air">${PLANE}HANBYUL AIR · CABIN CREW</div>
-   <div class="row"><span class="pic ph" data-c="CP2"></span><div><div class="en">OH SOYUL</div><div class="ko">오소율</div><div class="rk">선임 승무원 · 인천 베이스<br>29 · ENTJ · 172cm</div></div></div>
+   <div class="row"><span class="pic ph" data-c="CW2"></span><div><div class="en">OH SOYUL</div><div class="ko">오소율</div><div class="rk">선임 승무원 · 인천 베이스<br>29 · ENTJ · 172cm</div></div></div>
    <div class="bc"></div></div><div class="stub"><span>다음 비행</span><span><b>ICN</b>↓<b>CDG</b></span><span>06:40</span></div></div>`,
  ny:()=>`<div class="adm"><div class="tt"><b>객실승무원 공채 응시표</b><span>응시번호 0417</span></div>
-   <div class="row"><span class="pic ph" data-c="DP1"></span><table><tr><th>성명</th><td>권나윤</td></tr><tr><th>나이</th><td>24</td></tr><tr><th>MBTI</th><td>ISTP</td></tr><tr><th>키</th><td>167cm</td></tr><tr><th>전형</th><td>최종 면접 (세 번째)</td></tr></table></div>
+   <div class="row"><span class="pic ph" data-c="DW1"></span><table><tr><th>성명</th><td>권나윤</td></tr><tr><th>나이</th><td>24</td></tr><tr><th>MBTI</th><td>ISTP</td></tr><tr><th>키</th><td>167cm</td></tr><tr><th>전형</th><td>최종 면접 (세 번째)</td></tr></table></div>
    <p class="memo">면접관 메모 · <span>미소가 안 보임</span></p><span class="post">오빠 앞에선 웃음</span></div>`,
  to:()=>`<div class="bcard dark"><div class="firm"><i>正</i>법무법인 정언</div><p class="nm">윤태오<small>파트너 변호사</small></p><div class="rl"></div>
    <dl><dt>나이</dt><dd>34</dd><dt>MBTI</dt><dd>ENFJ</dd><dt>키</dt><dd>185cm</dd></dl></div>`
@@ -575,12 +539,11 @@ addEventListener("keydown",e=>{if(e.key==="Escape"&&sheet.classList.contains("op
 const step=n=>{const i=ORDER.indexOf(curP);openSheet(ORDER[(i+n+ORDER.length)%ORDER.length])};
 document.getElementById("prev").onclick=()=>step(-1); document.getElementById("next").onclick=()=>step(1);
 
-pic(document.getElementById("band"),"L2","서른날");
 /* ===== 네 사람 ===== */
 const who4=document.getElementById("who4");
 ORDER.forEach((id,i)=>{const d=P[id];const b=document.createElement("button");b.type="button";b.className="rv";b.style.setProperty("--c",d.c);b.style.transitionDelay=(i*.08)+"s";
   b.innerHTML=`<span class="pic" style="--c:${d.c}"></span><span class="cap"><b>${d.name}</b><span>${d.meta}</span><q>${d.line.replace(/[“”]/g,"")}</q></span>`;
-  pic(b.querySelector(".pic"),d.lv[1][1],d.name); b.onclick=()=>openSheet(id); who4.appendChild(b);});
+  pic(b.querySelector(".pic"),CARDIMG[id],d.name); b.onclick=()=>openSheet(id); who4.appendChild(b);});
 const taoPic=document.getElementById("taoPic"); pic(taoPic,TAO.img,TAO.name); taoPic.onclick=()=>openSheet("to");
 
 /* ===== 합의서 4조 ===== */
@@ -596,8 +559,7 @@ document.getElementById("flip").onclick=e=>{rsv.classList.add("flip");e.currentT
 document.getElementById("enter").onclick=()=>{gate.classList.add("gone");document.body.classList.remove("locked");placeBubs();
   if(matchMedia("(prefers-reduced-motion:reduce)").matches)go(STEPS.length-1);else play();};
 go(0); placeBubs();
-function centerPlan(){const sc=document.getElementById("pscroll");sc.scrollLeft=(sc.scrollWidth-sc.clientWidth)*.45;}
-centerPlan();
+
 
 /* ===== 나타나기 ===== */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.15});
