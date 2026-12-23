@@ -430,10 +430,10 @@ addEventListener("resize",placeBubs);
 /* ===== 인물 패널 ===== */
 const sheet=document.getElementById("sheet"),pPic=document.getElementById("pPic"),lv=document.getElementById("lv"),lvtxt=document.getElementById("lvtxt");
 let curP=null,lastFocus=null;
-const LVN=["남남","곁을 맴돎","맞섬","다가감","숨기지 않음"];
+const LVN={yw:["남남","곁을 맴돎","맞섬","되찾으러 감","숨기지 않음"],yj:["지켜봄","슬쩍 떠봄","대놓고 유혹","밀고 당김","온통 당신"],sy:["예의 바른 거리","연습 상대","승부","진심","어리광"],ny:["무심한 동거인","툭툭 챙김","곁을 차지함","돌직구","당신에게만 웃음"]};
 function setLv(d,i){
   [...lv.children].forEach((b,j)=>b.setAttribute("aria-pressed",j===i));
-  lvtxt.innerHTML=`<small>${i+1}단계 · ${LVN[i]}</small>${d.lv[i][2]}`; pic(pPic,d.lv[i][1],d.name);
+  lvtxt.innerHTML=`<small>${i+1}단계 · ${LVN[curP][i]}</small>${d.lv[i][2]}`; pic(pPic,d.lv[i][1],d.name);
 }
 function openSheet(id){
   lastFocus=document.activeElement; curP=id; const d=id==="to"?TAO:P[id];
