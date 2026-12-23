@@ -186,6 +186,36 @@ img{display:block;max-width:100%}
 .adm .memo span{font-family:var(--pen);font-size:19px;color:#555}
 .adm .post{position:absolute;right:-8px;bottom:-14px;background:#bfe7df;padding:8px 12px;font-family:var(--pen);font-size:18px;transform:rotate(4deg);box-shadow:0 8px 14px -8px rgba(0,0,0,.4)}
 
+
+/* 스타일 섞기 */
+.maphd{align-items:flex-end}
+.maphd .eb{display:block;font-size:12px;color:var(--mute);margin-bottom:2px}
+.maphd b{font-size:clamp(24px,2.4vw,32px);letter-spacing:-.02em}
+.stat{display:flex;gap:18px;margin:0}
+.stat div{text-align:right}
+.stat dt{font-size:11.5px;color:var(--mute)}
+.stat dd{margin:0;font-family:var(--serif);font-weight:700;font-size:clamp(34px,3.4vw,46px);line-height:1;font-variant-numeric:tabular-nums}
+.stat .w dd{color:var(--red);transition:transform .4s var(--ease)}
+.stat .w dd.bump{transform:scale(1.25)}
+.plan .sl{fill:none;stroke:var(--c);stroke-width:1.6;stroke-dasharray:3 5;opacity:.8;animation:march 1.2s linear infinite}
+@keyframes march{to{stroke-dashoffset:-16}}
+.plan .tb.main{fill:#fff4f3;stroke:var(--red);stroke-width:1.8}
+.pcard .pic{border-radius:3px;transition:transform .4s var(--ease),box-shadow .4s}
+.pcard .pic::after{background:linear-gradient(180deg,transparent 55%,rgba(20,12,16,.78))}
+.pcard .no{position:absolute;right:10px;top:6px;z-index:2;font-family:var(--serif);font-style:italic;font-weight:700;font-size:30px;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.4);line-height:1}
+.pcard .nmov{position:absolute;left:12px;bottom:10px;z-index:2;font-family:var(--serif);font-weight:700;font-size:clamp(20px,1.8vw,26px);color:#fff;letter-spacing:-.01em;text-shadow:0 2px 12px rgba(0,0,0,.5)}
+.pcard .imgw{position:relative;display:block}
+.pcard b{display:none}
+.pcard q{font-family:var(--serif);font-size:13.5px;margin-top:10px;padding-left:10px;border-left:2px solid var(--c)}
+.pcard.cur .pic{box-shadow:7px 7px 0 var(--c);transform:translate(-3px,-3px)}
+.pcard .bar{white-space:nowrap;border-radius:2px;background:var(--ink);color:#fff;top:auto;bottom:44px;left:12px}
+.pcard .bar i{background:var(--c)}
+.now{background:var(--red);border-radius:3px;position:relative;overflow:hidden}
+.now::before{content:"";position:absolute;right:-30px;top:-30px;width:120px;height:120px;border-radius:50%;border:18px solid rgba(255,255,255,.12)}
+.now .t{color:#fff;font-size:clamp(36px,3.6vw,52px)}
+.now .cap{color:#ffe9e6}
+.board{background:#fff;background-image:linear-gradient(90deg,var(--red) 0 6px,transparent 6px)}
+
 /* 2. 네 사람 */
 .cast{padding:clamp(90px,12vw,160px) 0 0}
 .cast .h2{margin-bottom:clamp(40px,6vw,70px)}
@@ -305,7 +335,8 @@ footer p{margin:0 0 4px}
   </div>
   <div class="board" id="board">
     <div class="mapcol">
-      <div class="maphd"><b>레스토랑 서른날</b><span>토요일 저녁 · 예약 2인 · 테이블 4</span></div>
+      <div class="maphd"><div><span class="eb">레스토랑 서른날 · 토요일 저녁</span><b>테이블 4의 밤</b></div>
+        <dl class="stat"><div><dt>예약</dt><dd>2</dd></div><div class="w"><dt>지켜보는 사람</dt><dd id="watch">0</dd></div></dl></div>
       <svg class="plan" id="plan" viewBox="0 0 600 520" role="img" aria-label="레스토랑 서른날 좌석 배치도">
         <defs>
           <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#e4dedb"/></pattern>
@@ -326,6 +357,7 @@ footer p{margin:0 0 4px}
         <circle class="tb" cx="430" cy="250" r="34"/><text class="tn" x="430" y="250">5</text>
         <circle class="tb" cx="280" cy="410" r="30"/><text class="tn" x="280" y="410">6</text>
         <circle class="tb" cx="480" cy="360" r="30"/><text class="tn" x="480" y="360">7</text>
+        <g id="sight"></g>
         <g id="toks"></g>
       </svg>
       <p class="key"><span><i class="k1"></i>도착한 사람</span><span><i class="k2"></i>빈 테이블</span><span><i class="k3"></i>오늘 예약한 자리</span></p>
@@ -454,7 +486,7 @@ const STEPS=[
  {t:"21:30",show:["me","sy","yw","ny","yj","to"],say:{yw:"간섭한 거 아니야. 우연이야.",sy:"재밌네요. 다음에도 연습해요, 우리."},cap:"계산서는 한 장으로 나왔다. 2인분을 예약했는데, 네 사람이 오늘 밤 같은 식당에 있었다."},
 ];
 const SEAT={me:[330,250],sy:[230,250],yw:[386,250],ny:[150,130],yj:[485,106],to:[110,455]};
-const WHERE={sy:"테이블 4 · 소개팅 상대",yw:"테이블 5 · 혼자",ny:"창가 1 · 볼캡",yj:"바 · 와인",to:"입구"};
+const WHERE={sy:"테이블 4",yw:"테이블 5",ny:"창가 1",yj:"바",to:"입구"};
 const ARR=["sy","yw","ny","yj","to"];
 const toks=document.getElementById("toks"),NS="http://www.w3.org/2000/svg",TK={},CARD={};
 function mkTok(id){
@@ -472,7 +504,7 @@ Object.keys(SEAT).forEach(mkTok);
 const cardsEl=document.getElementById("cards"),nowEl=cardsEl.querySelector(".now");
 ARR.forEach(id=>{const d=id==="to"?TAO:P[id],st=STEPS.find(s=>s.say[id]),b=document.createElement("button");
   b.type="button";b.className="pcard off";b.style.setProperty("--c",d.c);
-  b.innerHTML=`<span class="pic" style="--c:${d.c}"></span><span class="bar"><i></i>${st.t} · ${WHERE[id]}</span><b>${d.name}</b><q>${st.say[id]}</q>`;
+  b.innerHTML=`<span class="imgw"><span class="pic" style="--c:${d.c}"></span><span class="no">0${ARR.indexOf(id)+1}</span><span class="bar"><i></i>${st.t} · ${WHERE[id]}</span><span class="nmov">${d.name}</span></span><b>${d.name}</b><q>${st.say[id]}</q>`;
   pic(b.querySelector(".pic"),id==="to"?TAO.img:CARDIMG[id],d.name);b.onclick=()=>openSheet(id);
   b.addEventListener("mouseenter",()=>TK[id].classList.add("lit"));b.addEventListener("mouseleave",()=>TK[id].classList.remove("lit"));
   cardsEl.insertBefore(b,nowEl);CARD[id]=b;});
@@ -483,6 +515,9 @@ function go(i){const s=STEPS[i];tEl.textContent=s.t;cap.textContent=s.cap;range.
   [...stepsEl.children].forEach((b,j)=>b.setAttribute("aria-current",j===i));
   for(const id in TK){const on=s.show.includes(id),was=TK[id].classList.contains("on");TK[id].classList.toggle("on",on);TK[id].classList.toggle("new",on&&!was&&i>cur);}
   for(const id in CARD){CARD[id].classList.toggle("off",!s.show.includes(id));CARD[id].classList.toggle("cur",!!s.say[id]);}
+  const W=["yw","ny","yj","to"].filter(id=>s.show.includes(id));
+  document.getElementById("sight").innerHTML=W.map(id=>{const [x,y]=SEAT[id],c=(id==="to"?TAO:P[id]).c,tx=id==="to"?386:280,ty=250,mx=(x+tx)/2,my=(y+ty)/2-30;return `<path class="sl" style="--c:${c}" d="M${x} ${y}Q${mx} ${my} ${tx} ${ty}"/>`}).join("");
+  const wd=document.getElementById("watch");if(wd.textContent!=String(W.length)){wd.textContent=W.length;wd.classList.add("bump");setTimeout(()=>wd.classList.remove("bump"),400);}
   cur=i;}
 range.addEventListener("input",()=>{stop();go(+range.value)});
 let timer=null;
