@@ -216,6 +216,15 @@ img{display:block;max-width:100%}
 .now .cap{color:#ffe9e6}
 .board{background:#fff;background-image:linear-gradient(90deg,var(--red) 0 6px,transparent 6px)}
 
+.bgm{position:fixed;z-index:120;top:clamp(12px,2vw,22px);right:clamp(12px,2vw,22px);width:46px;height:46px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(35,27,37,.15);background:rgba(255,255,255,.85);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:var(--ink);padding:0}
+.bgm[hidden]{display:none}
+.bgm i{display:flex;gap:3px;align-items:flex-end;height:16px}
+.bgm i b{width:3px;background:var(--red);border-radius:2px;height:30%;animation:eq 1s ease-in-out infinite}
+.bgm i b:nth-child(2){animation-delay:.2s}.bgm i b:nth-child(3){animation-delay:.4s}
+@keyframes eq{50%{height:100%}}
+.bgm .mute{display:none;width:22px;height:22px}
+.bgm.off i{display:none}.bgm.off .mute{display:block}
+.gate .snd{display:block;margin-top:6px;color:var(--red)}
 /* 2. 네 사람 */
 .cast{padding:clamp(90px,12vw,160px) 0 0}
 .cast .h2{margin-bottom:clamp(40px,6vw,70px)}
@@ -322,7 +331,7 @@ footer p{margin:0 0 4px}
     </div>
     <button class="go" id="flip" type="button">예약 카드 뒤집기</button>
     <button class="go" id="enter" type="button" hidden>자리에 앉기</button>
-    <p class="fine"><b>19세 이상</b> · 등장인물은 모두 성인이며 이야기는 허구입니다<span id="guestG"></span></p>
+    <p class="fine"><b>19세 이상</b> · 등장인물은 모두 성인이며 이야기는 허구입니다<span id="guestG"></span><span class="snd" id="sndNote" hidden>♪ 자리에 앉으면 배경음악이 흘러요</span></p>
   </div>
 </div>
 
@@ -428,6 +437,8 @@ footer p{margin:0 0 4px}
   <p>이 페이지의 인물·장소·단체는 모두 허구이며 실제와 관계없습니다. 이미지 무단 저장·사용을 금합니다.</p>
 </div></footer>
 
+<button class="bgm" id="bgm" type="button" hidden aria-pressed="true" aria-label="배경음악 끄기" title="배경음악 끄기"><i aria-hidden="true"><b></b><b></b><b></b></i><svg class="mute" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+<audio id="bgmAudio" loop preload="none"></audio>
 <!-- 인물 패널 -->
 <div class="sheet" id="sheet" aria-hidden="true">
   <div class="pane" role="dialog" aria-modal="true" aria-labelledby="pName">
@@ -452,6 +463,8 @@ footer p{margin:0 0 4px}
 const REPO = "14";                    // 이미지 저장소
 const CRACK_URL = "";                 // 크랙 작품 주소(비어 있으면 버튼이 '곧 열려요')
 const COUNT_KEY = "hapaegi_site_thirty_guest";
+const BGM_LOCAL = "";                 // 곡을 고르면 같은 폴더의 bgm.mp3
+const BGM = "";                       // 고른 곡의 Pixabay 주소(파일이 없을 때 대신)
 const IMG = c => `https://raw.githubusercontent.com/hapaegi-code/${REPO}/refs/heads/main/${c}.webp`;
 
 /* ===== 인물 ===== */
@@ -588,10 +601,18 @@ document.getElementById("sticky").onclick=e=>{e.currentTarget.classList.add("pee
 const cta=document.getElementById("cta");
 if(CRACK_URL){cta.href=CRACK_URL}else{cta.setAttribute("aria-disabled","true");cta.textContent="곧 문을 엽니다";cta.addEventListener("click",e=>e.preventDefault())}
 
+/* ===== 배경음악 ===== */
+const bgm=document.getElementById("bgm"),au=document.getElementById("bgmAudio");
+if(BGM_LOCAL||BGM)document.getElementById("sndNote").hidden=false;
+function bgmSet(on){bgm.classList.toggle("off",!on);bgm.setAttribute("aria-pressed",on);const t=on?"배경음악 끄기":"배경음악 켜기";bgm.setAttribute("aria-label",t);bgm.title=t;}
+function bgmStart(){const srcs=[BGM_LOCAL,BGM].filter(Boolean);if(!srcs.length)return;au.volume=.5;bgm.hidden=false;let k=0;
+  const next=()=>{if(k>=srcs.length){bgm.hidden=true;return}au.src=srcs[k++];au.play().then(()=>bgmSet(true)).catch(e=>{if(e&&e.name==="NotAllowedError")bgmSet(false)})};
+  au.onerror=next;next();}
+bgm.addEventListener("click",()=>{if(au.paused){au.play().then(()=>bgmSet(true)).catch(()=>{})}else{au.pause();bgmSet(false)}});
 /* ===== 입장 ===== */
 const gate=document.getElementById("gate"),rsv=document.getElementById("rsv");
 document.getElementById("flip").onclick=e=>{rsv.classList.add("flip");e.currentTarget.hidden=true;const en=document.getElementById("enter");en.hidden=false;en.focus();};
-document.getElementById("enter").onclick=()=>{gate.classList.add("gone");document.body.classList.remove("locked");placeBubs();
+document.getElementById("enter").onclick=()=>{gate.classList.add("gone");document.body.classList.remove("locked");placeBubs();bgmStart();
   if(matchMedia("(prefers-reduced-motion:reduce)").matches)go(STEPS.length-1);else play();};
 go(0); placeBubs();
 
