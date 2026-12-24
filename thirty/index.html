@@ -132,7 +132,7 @@ img{display:block;max-width:100%}
 .lv{display:flex;gap:6px;margin-bottom:12px}
 .lv button{flex:1;height:44px;border:1px solid var(--line);background:#fff;border-radius:8px;font-weight:600;font-variant-numeric:tabular-nums}
 .lv button[aria-pressed="true"]{background:var(--c);border-color:var(--c);color:#fff}
-.lvtxt{margin:0;min-height:3.4em;font-size:16.5px}
+.lvtxt{margin:0 0 26px;min-height:3.4em;font-size:16.5px}
 .lvtxt small{display:block;color:var(--mute);font-size:13px;margin-bottom:2px}
 .sheet .np{display:flex;justify-content:space-between;margin-top:28px;gap:10px}
 .sheet .np button{border:0;background:none;color:var(--mute);font-size:14px;padding:10px 0}
@@ -142,7 +142,7 @@ img{display:block;max-width:100%}
 .sheet .pane{background:linear-gradient(180deg,var(--tint,#f6f0ee),#f6f0ee 70%)}
 .sheet .portrait::after{background:linear-gradient(180deg,transparent 60%,rgba(0,0,0,.35))}
 .pname{font-family:var(--serif);font-size:clamp(34px,4vw,44px);margin:-62px 0 18px;position:relative;z-index:2;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.45);letter-spacing:-.01em}
-.lvh{margin:26px 0 10px;font-size:13px;color:var(--mute)}
+.lvh{margin:0 0 10px;font-size:13px;color:var(--mute)}
 .idobj{margin:6px 0 8px}
 .idobj .pic{display:block}
 /* 연우: 명함 */
@@ -541,12 +541,12 @@ footer p{margin:0 0 4px}
     </div>
     <div class="inner">
       <h3 class="pname" id="pName"></h3>
-      <div class="idobj" id="idobj"></div>
-      <div class="story" id="story"></div>
-      <p class="line" id="pLine"></p>
       <p class="lvh">가까워질수록</p>
       <div class="lv" id="lv" role="group" aria-label="가까워진 정도"></div>
       <p class="lvtxt" id="lvtxt"></p>
+      <div class="idobj" id="idobj"></div>
+      <div class="story" id="story"></div>
+      <p class="line" id="pLine"></p>
       <div class="np"><button id="prev" type="button">‹ 이전 사람</button><button id="next" type="button">다음 사람 ›</button></div>
     </div>
   </div>
@@ -706,6 +706,7 @@ let curP=null,lastFocus=null;
 const LVN={yw:["남남","곁을 맴돎","맞섬","되찾으러 감","숨기지 않음"],yj:["지켜봄","슬쩍 떠봄","대놓고 유혹","밀고 당김","온통 당신"],sy:["예의 바른 거리","연습 상대","승부","진심","어리광"],ny:["무심한 동거인","툭툭 챙김","곁을 차지함","돌직구","당신에게만 웃음"]};
 function setLv(d,i){
   [...lv.children].forEach((b,j)=>b.setAttribute("aria-pressed",j===i));
+  const pn=sheet.querySelector(".pane");if(pn.scrollTop>40)pn.scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});
   lvtxt.innerHTML=`<small>${i+1}단계 · ${LVN[curP][i]}</small>${d.lv[i][2]}`; pic(pPic,d.lv[i][1],d.name);
 }
 function openSheet(id){
