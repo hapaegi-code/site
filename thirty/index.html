@@ -356,7 +356,11 @@ img{display:block;max-width:100%}
 .rcpt .pen{display:block;text-align:center;margin-top:18px;font-size:23px}
 .end h2{margin-bottom:22px}
 .end p{color:var(--mute);max-width:34ch;margin:0 0 28px}
-.cta{display:inline-flex;align-items:center;gap:10px;border:0;background:var(--ink);color:#fff;text-decoration:none;padding:17px 30px;border-radius:999px;font-weight:700;font-size:16px}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.cta{display:inline-flex;align-items:center;gap:10px;border:2px solid var(--ink);background:var(--ink);color:#fff;text-decoration:none;padding:14px 28px;border-radius:999px;font-weight:700;font-size:16px;line-height:1.3}
+.cta small{display:block;font-size:12px;font-weight:600;opacity:.75}
+.cta.alt{background:#fff;color:var(--ink)}
+.cta:first-child small{color:#ffb3b3;opacity:1}
 .cta[aria-disabled="true"]{background:#9a8f96;cursor:not-allowed}
 .guest{display:block;margin-top:14px;font-size:13px;color:var(--mute)}
 footer{padding:28px 0 46px;border-top:1px solid var(--line);font-size:12.5px;color:var(--mute)}
@@ -519,14 +523,17 @@ footer p{margin:0 0 4px}
     <p class="kick">오늘의 계산서</p>
     <h2 class="h2">2인분을 예약했는데<br>네 사람이 왔다</h2>
     <p>계산은 한 번. 같이 나갈 사람도 한 명. 서른 날 뒤, 법원 앞에 누구와 서 있을지는 당신이 정한다.</p>
-    <a class="cta" id="cta" href="#" target="_blank" rel="noopener">크랙에서 자리에 앉기</a>
+    <div class="ctas">
+      <a class="cta" id="ctaU" href="#" target="_blank" rel="noopener"><span><small>19세 이상 · 언세이프티</small>크랙에서 자리에 앉기</span></a>
+      <a class="cta alt" id="ctaS" href="#" target="_blank" rel="noopener"><span><small>전체이용가 · 세이프티</small>크랙에서 자리에 앉기</span></a>
+    </div>
     <span class="guest" id="guestE"></span>
   </div>
 </div></section>
 </main>
 
 <footer><div class="wrap">
-  <p>「이혼 중인데 아내가 소개팅에 따라 나온다」 · 크랙 스토리챗 · 19세 이상</p>
+  <p>「이혼 중인데 아내가 소개팅에 따라 나온다」 · 크랙 스토리챗 · 언세이프티(19세 이상)·세이프티(전체이용가)</p>
   <p>이 페이지의 인물·장소·단체는 모두 허구이며 실제와 관계없습니다. 이미지 무단 저장·사용을 금합니다.</p>
 </div></footer>
 
@@ -555,7 +562,8 @@ footer p{margin:0 0 4px}
 <script>
 /* ===== 설정 ===== */
 const REPO = "14";                    // 이미지 저장소
-const CRACK_URL = "";                 // 크랙 작품 주소(비어 있으면 버튼이 '곧 열려요')
+const CRACK_URL = "";                 // 언세이프티(19세) 작품 주소
+const CRACK_URL_SAFE = "";            // 세이프티(전체이용가) 작품 주소
 const COUNT_KEY = "hapaegi_site_thirty_guest";
 const BGM_LOCAL = "bgm.mp3";          // 같은 폴더에 올린 곡 파일(있으면 이걸 먼저)
 const BGM = "https://cdn.pixabay.com/audio/2026/10/04/audio_1d2a6e3b85.mp3"; // Romantic Jazz (Waveloom, Pixabay AI 생성곡)
@@ -742,8 +750,7 @@ const taoPic=document.getElementById("taoPic"); pic(taoPic,TAO.img,TAO.name); ta
 document.getElementById("sticky").onclick=e=>{e.currentTarget.classList.add("peel");document.getElementById("cl4").classList.remove("hide");};
 
 /* ===== 크랙 버튼 ===== */
-const cta=document.getElementById("cta");
-if(CRACK_URL){cta.href=CRACK_URL}else{cta.setAttribute("aria-disabled","true");cta.textContent="곧 문을 엽니다";cta.addEventListener("click",e=>e.preventDefault())}
+[["ctaU",CRACK_URL],["ctaS",CRACK_URL_SAFE]].forEach(([id,u])=>{const c=document.getElementById(id);if(u){c.href=u}else{c.setAttribute("aria-disabled","true");c.querySelector("span").lastChild.textContent="곧 문을 엽니다";c.addEventListener("click",e=>e.preventDefault())}});
 
 /* ===== 배경음악 ===== */
 const bgm=document.getElementById("bgm"),au=document.getElementById("bgmAudio");
