@@ -216,7 +216,7 @@ img{display:block;max-width:100%}
 .now .cap{color:#ffe9e6}
 .board{background:#fff;background-image:linear-gradient(90deg,var(--red) 0 6px,transparent 6px)}
 
-.bgm{position:fixed;z-index:120;top:clamp(12px,2vw,22px);right:clamp(12px,2vw,22px);width:46px;height:46px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(35,27,37,.15);background:rgba(255,255,255,.85);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:var(--ink);padding:0}
+.bgm{position:fixed;z-index:120;bottom:clamp(12px,2vw,22px);right:clamp(12px,2vw,22px);width:46px;height:46px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(35,27,37,.15);background:rgba(255,255,255,.85);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:var(--ink);padding:0}
 .bgm[hidden]{display:none}
 .bgm i{display:flex;gap:3px;align-items:flex-end;height:16px}
 .bgm i b{width:3px;background:var(--red);border-radius:2px;height:30%;animation:eq 1s ease-in-out infinite}
@@ -254,6 +254,52 @@ img{display:block;max-width:100%}
   .tl .tli{width:100%;max-width:220px;margin-top:8px}
   .cells i{height:16px}.dlab span:nth-child(2){display:none}
 }
+
+
+/* 인물 서사: 인물마다 다른 문서 */
+.story{margin:22px 0 6px}
+.story .sh{font-size:12.5px;color:var(--mute);margin:0 0 8px}
+/* 연우: 사건 기록 */
+.case{position:relative;background:#fff;padding:20px 22px 18px;border:1px solid #d9dde6;box-shadow:0 14px 26px -22px rgba(20,30,60,.5);font-family:var(--serif)}
+.case h4{margin:0 0 2px;font-size:17px;letter-spacing:.08em}
+.case .no{font-family:var(--sans);font-size:11.5px;color:var(--mute);margin-bottom:12px}
+.case ol{margin:0;padding-left:20px;font-size:14.5px;line-height:1.7}
+.case ol li{margin-bottom:6px}
+.case .pend{margin-top:10px;padding-top:10px;border-top:1px dashed #cfd5e0;font-size:14px}
+.case .pend b{font-family:var(--sans);font-size:12px;color:var(--yw);margin-right:6px}
+.case .stamp{position:absolute;right:14px;top:14px;border:2px solid var(--red);color:var(--red);font-family:var(--sans);font-weight:700;font-size:12px;padding:3px 8px;transform:rotate(8deg);opacity:.85;letter-spacing:.1em}
+/* 연지: 하이라이트 */
+.hl{display:flex;gap:12px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:none}.hl::-webkit-scrollbar{display:none}
+.hl button{flex:none;width:68px;border:0;background:none;padding:0;text-align:center;font-size:11.5px;color:var(--ink)}
+.hl button i{display:grid;place-items:center;width:62px;height:62px;margin:0 auto 4px;border-radius:50%;background:#fff;border:2px solid #e3c9c6;font-style:normal;font-family:var(--serif);font-weight:700;font-size:15px;color:var(--yj)}
+.hl button[aria-pressed="true"] i{border-color:var(--yj);box-shadow:0 0 0 3px #fff,0 0 0 5px var(--yj)}
+.hlbody{background:#fff;border-radius:14px;padding:14px 16px;font-size:14.5px;line-height:1.65;min-height:5.5em;box-shadow:0 14px 26px -22px rgba(120,20,20,.5)}
+.hlbody small{display:block;color:var(--mute);font-size:12px;margin-bottom:4px}
+/* 소율: 비행 기록부 */
+.log2{background:#fbf7f2;border:1px solid #e4d6c8;border-radius:6px;overflow:hidden;font-size:13.5px}
+.log2 .lh{display:flex;justify-content:space-between;background:var(--sy);color:#f5e6d6;padding:8px 14px;font-size:12px;letter-spacing:.12em}
+.log2 table{width:100%;border-collapse:collapse}
+.log2 td{padding:9px 12px;border-top:1px solid #eadfd3;vertical-align:top;line-height:1.55}
+.log2 td:first-child{width:76px;color:var(--sy);font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.log2 tr.xr td:last-child{color:var(--mute)}
+.log2 .rmk{padding:10px 14px;border-top:2px solid var(--sy);font-family:var(--pen);font-size:19px;color:var(--sy)}
+/* 나윤: 자기소개서 초안 + 가족 관계 */
+.essay{position:relative;background:#fff;padding:18px 20px 20px;border:1px solid #cfd8d6;box-shadow:0 14px 26px -22px rgba(0,60,60,.5);background-image:repeating-linear-gradient(transparent 0 29px,#eef3f2 29px 30px)}
+.essay h4{margin:0 0 10px;font-size:15px;color:var(--ny)}
+.essay .q{font-size:12.5px;font-weight:700;color:var(--mute);margin:12px 0 2px}
+.essay p{margin:0;font-size:14.5px;line-height:30px}
+.essay s{color:#9aa}
+.essay .pen{font-size:19px;color:var(--ny);display:block;margin-top:4px;transform:rotate(-1deg)}
+.fam{margin-top:14px;background:#fff;border:1px solid #cfd8d6;padding:14px 12px 10px}
+.fam svg{display:block;width:100%;height:auto}
+.fam .fn{font:600 13px var(--sans);fill:var(--ink);text-anchor:middle}
+.fam .fs{font:500 11px var(--sans);fill:var(--mute);text-anchor:middle}
+.fam .me{fill:var(--ink)}.fam .ny{fill:var(--ny)}
+.fam p{margin:6px 0 0;font-size:12.5px;color:var(--mute);text-align:center}
+/* 태오: 로펌 소개 */
+.prof{background:#1e1e24;color:#e7e7ee;padding:18px 20px;font-size:14px;line-height:1.7}
+.prof h4{margin:0 0 8px;font-family:var(--serif);font-size:16px;color:#fff}
+.prof p{margin:0 0 6px}.prof em{font-style:normal;color:#b9b9c4}
 
 /* 2. 네 사람 */
 .cast{padding:clamp(90px,12vw,160px) 0 0}
@@ -496,6 +542,7 @@ footer p{margin:0 0 4px}
     <div class="inner">
       <h3 class="pname" id="pName"></h3>
       <div class="idobj" id="idobj"></div>
+      <div class="story" id="story"></div>
       <p class="line" id="pLine"></p>
       <p class="lvh">가까워질수록</p>
       <div class="lv" id="lv" role="group" aria-label="가까워진 정도"></div>
@@ -605,6 +652,51 @@ const ID={
  to:()=>`<div class="bcard dark"><div class="firm"><i>正</i>법무법인 정언</div><p class="nm">윤태오<small>파트너 변호사</small></p><div class="rl"></div>
    <dl><dt>나이</dt><dd>34</dd><dt>MBTI</dt><dd>ENFJ</dd><dt>키</dt><dd>185cm</dd></dl></div>`
 };
+
+/* 인물 서사 */
+const YJHL=[["열세 살","마지막","부모님이 이혼한다는 걸 가족 중 제일 늦게 알았어요. 다들 알고 있었더라고요. 그 뒤로 비밀은 제가 먼저 쥐어야 마음이 놓여요."],
+ ["스물하나","처음","사진 한 장이 퍼진 날, 처음으로 '연우 동생' 말고 제 이름으로 불렸어요. 그날 계정 이름을 바꿨어요."],
+ ["친구","시험","제일 친한 친구가 제 사생활을 팔았어요. 계정을 잃을 뻔했죠. 그 뒤로는 웃으면서 사람을 시험해요. 다들 통과하는 줄 알지만."],
+ ["3년 전","부케","언니 결혼식. 부케 받고 웃었는데, 사진 속 제 눈은 안 웃고 있더라고요. 신랑 쪽을 보느라."],
+ ["요즘","비밀","언니의 그날 밤 얘기, 저만 알아요. 형부는 몰라요. 이건 언니가 돌아갈 길이라 그냥 쥐고만 있어요. …아직은."]];
+const STORY={
+ yw:()=>`<p class="sh">서랍 맨 아래 칸의 사건 기록</p><div class="case"><span class="stamp">비공개</span><h4>사건 기록</h4><div class="no">당사자 차연우 · 작성자 본인</div>
+  <ol><li>스무 살 무렵, 부모의 이혼 소송이 3년을 끎. 양쪽에서 번갈아 “엄마 편 들어 줘”, “아빠 편 들어 줘”라는 부탁을 받음.</li>
+  <li>감정은 번복되고 기록만 남는다는 걸 그때 배움. 이혼 전문 변호사가 된 이유.</li>
+  <li>동생 연지에게는 끝까지 “괜찮다”고만 함.</li>
+  <li>첫 의뢰인이 이기고도 법정 복도에서 우는 걸 봄. 이후 승소한 날엔 사무실에 늦게까지 혼자 남음.</li></ol>
+  <p class="pend"><b>미결</b>지난가을 회식 날 밤의 일. 당사자는 변명하지 않기로 함.</p></div>`,
+ yj:()=>`<p class="sh">하이라이트 · 친한 친구만</p><div class="hl" role="group" aria-label="연지의 하이라이트">${YJHL.map((h,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===0}"><i>${h[1]}</i>${h[0]}</button>`).join("")}</div><div class="hlbody" id="hlbody"></div>`,
+ sy:()=>`<p class="sh">개인 비행 기록부</p><div class="log2"><div class="lh"><span>PERSONAL LOG · OH SOYUL</span><span>비공개</span></div><table>
+  <tr><td>어릴 때</td><td>바닷가 소도시, 부모님 식당. 손님 앞에서 웃는 법부터 배움.</td></tr>
+  <tr><td>23세</td><td>첫 비행. 이후 5년, 집안 빚 상환 완료.</td></tr>
+  <tr><td>27세</td><td>3년 만난 사람과 약혼. 비행 때문에 생일과 명절을 여러 번 놓침.</td></tr>
+  <tr class="xr"><td>D-30</td><td>“너는 늘 없는 사람이야.” 식장 취소, 혼자. 그날도 비행. 실수 0건.</td></tr>
+  <tr><td>그 뒤</td><td>연애는 비행처럼 짧게. 출발 전에 착륙 시각부터 정함.</td></tr></table>
+  <p class="rmk">이번엔 '연습'이라고 먼저 말해 뒀다. 그러면 안 진다.</p></div>`,
+ ny:()=>`<p class="sh">책상 위에 엎어 둔 자기소개서 초안</p><div class="essay"><h4>객실승무원 공채 자기소개서 (초안 3)</h4>
+  <p class="q">1. 성장 과정</p><p>초등학생 때 아버지가 집을 나갔습니다. 엄마와 일곱 번 이사했습니다. 그래서 지금도 짐을 다 풀지 않습니다.</p>
+  <p class="q">2. 지원 동기</p><p>공항에서 떠나는 사람보다 돌아오는 사람을 보는 게 좋습니다.</p>
+  <p class="q">3. 가족 소개</p><p>2년 전 엄마가 재혼했습니다. 새아버지와, 그 아들인 오빠가 생겼습니다. 피는 안 섞였습니다. 오빠는 이미 결혼해서 명절에만 봤습니다. 새 가족 안에서 혼자 겉돌 때 <s>오빠만</s> 오빠가 제일 편하게 대해 줬습니다.</p>
+  <span class="pen">지금은 우리 집 2층, 내 방 맞은편에 산다. 이혼 숙려기간이래. ← 이건 지울 것</span></div>
+  <div class="fam"><svg viewBox="0 0 360 150" role="img" aria-label="나윤과 오빠의 가족 관계">
+   <circle cx="90" cy="34" r="22" fill="#e9e4e2"/><text class="fn" x="90" y="38">아버지</text>
+   <circle cx="270" cy="34" r="22" fill="#e9e4e2"/><text class="fn" x="270" y="38">엄마</text>
+   <path d="M112 34H248" stroke="#231b25" stroke-width="2"/><rect x="146" y="22" width="68" height="22" rx="11" fill="#fff" stroke="#231b25"/><text class="fs" x="180" y="37">2년 전 재혼</text>
+   <path d="M90 56V96M270 56V96" stroke="#231b25" stroke-width="2"/>
+   <circle class="me" cx="90" cy="118" r="22"/><text x="90" y="122" fill="#fff" class="fn" style="fill:#fff">당신</text>
+   <circle class="ny" cx="270" cy="118" r="22"/><text x="270" y="122" class="fn" style="fill:#fff">나윤</text>
+   <path d="M112 118H248" stroke="#227c78" stroke-width="2" stroke-dasharray="4 5"/><text class="fs" x="180" y="112">의붓남매</text><text class="fs" x="180" y="134">피는 섞이지 않음</text>
+  </svg><p>아버지의 아들과 엄마의 딸. 각자 성인이 된 뒤에 가족이 됐다.</p></div>`,
+ to:()=>`<p class="sh">로펌 홈페이지 · 구성원 소개</p><div class="prof"><h4>윤태오 파트너 변호사</h4>
+  <p>지방에서 올라와 말투와 옷차림부터 고쳤고, 동기 중 가장 먼저 파트너가 되었습니다.</p>
+  <p>체면 때문에 헤어지지 못하는 부모를 보고 자랐습니다. <em>“서류뿐인 결혼이라면 깨는 편이 낫습니다.”</em></p>
+  <p>진 사건 상대의 이름은 전부 기억합니다.</p></div>`
+};
+function fillStory(id){const box=document.getElementById("story");box.innerHTML=STORY[id]();
+  if(id==="yj"){const body=document.getElementById("hlbody"),bs=box.querySelectorAll(".hl button");
+    const show=i=>{bs.forEach((b,j)=>b.setAttribute("aria-pressed",j===i));const h=YJHL[i];body.innerHTML=`<small>${h[0]} · ${h[1]}</small>${h[2]}`};
+    bs.forEach((b,i)=>b.onclick=()=>show(i));show(0);}}
 const TINT={yw:"#e4ebf6",yj:"#f6e2df",sy:"#f1e1e3",ny:"#dff0ed",to:"#e7e6ea"};
 function fillId(id){const box=document.getElementById("idobj");box.innerHTML=ID[id]();const d=id==="to"?TAO:P[id];box.querySelectorAll("[data-c]").forEach(el=>{el.style.setProperty("--c",d.c);pic(el,el.dataset.c,d.name)});}
 
@@ -619,7 +711,7 @@ function setLv(d,i){
 function openSheet(id){
   lastFocus=document.activeElement; curP=id; const d=id==="to"?TAO:P[id];
   sheet.querySelector(".pane").style.setProperty("--c",d.c); pPic.style.setProperty("--c",d.c);
-  document.getElementById("pName").textContent=d.name; document.getElementById("pLine").textContent=d.line; fillId(id); sheet.querySelector(".pane").style.setProperty("--tint",TINT[id]);
+  document.getElementById("pName").textContent=d.name; document.getElementById("pLine").textContent=d.line; fillId(id); fillStory(id); sheet.querySelector(".pane").style.setProperty("--tint",TINT[id]);
   lv.innerHTML="";
   if(d.lv){ d.lv.forEach((x,i)=>{const b=document.createElement("button");b.type="button";b.textContent=x[0];b.setAttribute("aria-label",(i+1)+"단계");b.onclick=()=>setLv(d,i);lv.appendChild(b)}); setLv(d,0); lv.hidden=false; lvtxt.hidden=false; }
   else { lv.hidden=true; lvtxt.hidden=true; pic(pPic,d.img,d.name); }
