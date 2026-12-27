@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>XXX 매칭 회사 · RAPPORT</title>
+<meta name="description" content="몸이 맞는 사람은 따로 있다. 성향 조사서 한 장으로 매칭률을 산출해 드립니다.">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@300;500;700&display=swap">
+<style>
+:root{
+  --bg:#eceef1; --glass:rgba(255,255,255,.62); --ink:#15171c; --mute:#6a6f7a; --line:#d4d8de;
+  --hot:#e0335f; --hot2:#ff6b8b; --dark:#101216;
+  --serif:"Hahmlet",serif; --sans:"Pretendard Variable",Pretendard,system-ui,sans-serif;
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);word-break:keep-all;-webkit-font-smoothing:antialiased;overflow-x:clip;line-height:1.6}
+body.locked{overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer}
+img{display:block;max-width:100%}
+:focus-visible{outline:2px solid var(--hot);outline-offset:3px}
+.wrap{width:min(1180px,92vw);margin:0 auto}
+.h2{font-family:var(--serif);font-weight:500;font-size:clamp(30px,4.2vw,56px);line-height:1.2;letter-spacing:-.02em;margin:0;text-wrap:balance}
+.kick{font-size:13.5px;color:var(--mute);margin:0 0 12px}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .9s var(--ease),transform 1s var(--ease)}
+.rv.in{opacity:1;transform:none}
+
+/* 그림(없으면 이름 글자) */
+.pic{position:relative;display:block;overflow:hidden;background:var(--c,#999);-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.pic img{width:100%;height:100%;object-fit:cover;object-position:50% 16%;pointer-events:none;-webkit-user-drag:none}
+.pic .mono{position:absolute;inset:0;display:grid;place-items:center;color:rgba(255,255,255,.9);font-family:var(--serif);font-weight:700;font-size:clamp(34px,6vw,80px)}
+.pic.ok .mono{display:none}
+.pic::after{content:"";position:absolute;inset:0}
+
+/* 0. 입장: 유리문 */
+.gate{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:#0d0f13;overflow:hidden;transition:background .9s .3s}
+.gate.open{background:transparent}.gate .glow{transition:opacity .9s}.gate.open .glow{opacity:0}
+.gate.gone{visibility:hidden}
+.gate .door{position:absolute;top:0;bottom:0;width:50%;background:linear-gradient(115deg,rgba(255,255,255,.12),rgba(255,255,255,.04) 40%,rgba(255,255,255,.1));backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.12);transition:transform 1.2s var(--ease)}
+.gate .door.l{left:0}.gate .door.r{right:0}
+.gate .door i{position:absolute;top:72%;width:4px;height:110px;margin-top:-55px;border-radius:2px;background:linear-gradient(#d9dde4,#8c929c)}
+.gate .door.l i{right:22px}.gate .door.r i{left:22px}
+.gate.open .door.l{transform:translateX(-102%)}.gate.open .door.r{transform:translateX(102%)}
+.gate .glow{position:absolute;inset:0;background:radial-gradient(60% 50% at 50% 55%,rgba(224,51,95,.25),transparent 70%)}
+.gate .sign{position:relative;z-index:2;text-align:center;color:#e9ebef;transition:opacity .5s}
+.gate.open .sign{opacity:0}
+.gate .floor{font-size:13px;letter-spacing:.2em;color:#9aa1ad}
+.gate .mark{font-family:var(--serif);font-weight:300;font-size:clamp(46px,10vw,104px);letter-spacing:.32em;margin:10px 0 6px;padding-left:.32em;color:rgba(255,255,255,.88);text-shadow:0 0 30px rgba(255,255,255,.15)}
+.gate .tag{font-size:14px;color:#aeb4bf;margin:0}
+.gate .go{margin-top:30px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);color:#fff;padding:14px 30px;border-radius:999px;font-size:15px;font-weight:600;backdrop-filter:blur(6px)}
+.gate .go:hover{background:rgba(255,255,255,.16)}
+.gate .fine{margin-top:22px;font-size:12.5px;color:#8a909b}
+.gate .fine b{color:#e9ebef;font-weight:600}
+
+/* 1. 로비 */
+.lobby{position:relative;min-height:100svh;padding:clamp(28px,5vw,60px) 0 clamp(60px,8vw,100px);background:
+  radial-gradient(70% 60% at 80% 0%,#fff 0,transparent 60%),radial-gradient(60% 60% at 0% 100%,#e3e6ea 0,transparent 70%),var(--bg)}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:20px;flex-wrap:wrap;margin-bottom:clamp(26px,4vw,50px)}
+.brand{font-family:var(--serif);font-weight:500;letter-spacing:.3em;font-size:15px}
+.brand small{letter-spacing:0;font-family:var(--sans);color:var(--mute);margin-left:10px;font-size:12.5px}
+.lob{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(30px,6vw,90px);align-items:center}
+.title{font-family:var(--serif);font-weight:700;font-size:clamp(40px,6.4vw,88px);line-height:1.05;letter-spacing:-.03em;margin:0}
+.title .x{display:inline-block;background:var(--ink);color:var(--bg);padding:0 .12em;margin-right:.08em;border-radius:4px;letter-spacing:.02em}
+.desk{margin-top:clamp(24px,3vw,36px);display:flex;flex-direction:column;gap:12px;max-width:30em}
+.say{font-size:16.5px;line-height:1.6;padding-left:14px;border-left:2px solid var(--hot)}
+.say b{display:block;font-size:12px;color:var(--mute);font-weight:600}
+.say.pen{border-left-color:var(--ink);color:var(--mute);font-size:15px}
+
+/* 태블릿 */
+.tab{position:relative;background:var(--dark);border-radius:30px;padding:14px;box-shadow:0 60px 100px -50px rgba(16,18,22,.6),0 0 0 1px rgba(0,0,0,.2)}
+.tab::before{content:"";position:absolute;top:6px;left:50%;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:#2a2e36}
+.scr{position:relative;background:#fafbfc;border-radius:18px;min-height:540px;display:flex;flex-direction:column;overflow:hidden}
+.shd{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;border-bottom:1px solid #eceef1;font-size:12.5px;color:var(--mute)}
+.shd b{font-family:var(--serif);color:var(--ink);font-size:14px;font-weight:500}
+.prog{height:3px;background:#eceef1}.prog i{display:block;height:100%;width:0;background:var(--hot);transition:width .5s var(--ease)}
+.qa{flex:1;padding:clamp(20px,3vw,32px);display:flex;flex-direction:column}
+.qn{font-size:12.5px;color:var(--hot);font-weight:700;font-variant-numeric:tabular-nums}
+.qt{font-family:var(--serif);font-weight:500;font-size:clamp(22px,2.4vw,30px);margin:4px 0 4px;line-height:1.3}
+.qh{font-size:13px;color:var(--mute);margin:0 0 16px;min-height:1.2em}
+.opts{display:grid;gap:8px}
+.opt{display:grid;grid-template-columns:30px 1fr;gap:12px;align-items:center;text-align:left;border:1px solid var(--line);background:#fff;border-radius:12px;padding:12px 14px;font-size:15.5px;transition:border-color .2s,background .2s}
+.opt i{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:13px;background:#f0f2f5;color:var(--mute)}
+.opt[aria-pressed="true"]{border-color:var(--hot);background:#fff3f6}
+.opt[aria-pressed="true"] i{background:var(--hot);color:#fff}
+.opt:hover{border-color:#b9bec7}
+.free{width:100%;min-height:110px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font:inherit;font-size:15px;resize:vertical;background:#fff}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:auto;padding-top:20px}
+.nav button{border:0;border-radius:999px;padding:12px 22px;font-weight:600;font-size:14.5px}
+.nav .back{background:#eef0f3}
+.nav .next{background:var(--ink);color:#fff}
+.nav .next:disabled{background:#c5c9d0;cursor:not-allowed}
+/* 결과 */
+.res{flex:1;padding:clamp(20px,3vw,30px);display:none;flex-direction:column}
+.scr.done .qa{display:none}.scr.done .res{display:flex}
+.type{font-size:12.5px;color:var(--mute)}
+.type b{display:block;font-family:var(--serif);font-size:clamp(26px,3vw,36px);color:var(--ink);font-weight:700;margin-top:2px}
+.bars{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:7px}
+.bars li{display:grid;grid-template-columns:22px 34px 70px 1fr 44px;gap:10px;align-items:center;font-size:14px}
+.bars .rk{font-variant-numeric:tabular-nums;color:var(--mute);font-size:12px}
+.bars .av{width:34px;height:34px;border-radius:50%}
+.bars .av .mono{font-size:15px}
+.bars .bar{height:10px;border-radius:5px;background:#eceef1;overflow:hidden}
+.bars .bar i{display:block;height:100%;width:0;background:var(--c);transition:width 1.2s var(--ease)}
+.bars .pc{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.bars li:first-child .pc{color:var(--hot)}
+.bars li:first-child{font-weight:700}
+.rec{margin-top:18px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding-top:16px;border-top:1px solid #eceef1}
+.rec span{font-size:14px}.rec b{color:var(--hot)}
+.rec button{border:0;border-radius:999px;padding:12px 20px;background:var(--hot);color:#fff;font-weight:700}
+.redo{border:0;background:none;color:var(--mute);font-size:13px;padding:6px 0;margin-top:10px;align-self:flex-start;text-decoration:underline;text-underline-offset:3px}
+
+/* 2. 매칭방 */
+.room{position:relative;background:var(--dark);color:#eef0f3;overflow:hidden;display:none}
+.room.on{display:block}
+.room .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,5vw,80px);align-items:center;padding:clamp(60px,9vw,120px) 0}
+.room .art{position:relative;aspect-ratio:4/5;border-radius:6px;overflow:hidden;box-shadow:0 50px 90px -40px rgba(0,0,0,.8)}
+.room .art .pic{position:absolute;inset:0}
+.room .art::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,rgba(16,18,22,.7))}
+.room .badge{position:absolute;left:18px;bottom:16px;z-index:2;font-family:var(--serif);font-size:clamp(48px,6vw,80px);font-weight:700;line-height:1;color:#fff}
+.room .badge small{display:block;font-family:var(--sans);font-size:12.5px;font-weight:500;color:#cfd3da;margin-bottom:4px}
+.room .rn{font-size:13px;color:#9aa1ad;margin:0}
+.room h3{font-family:var(--serif);font-weight:700;font-size:clamp(38px,4.6vw,62px);margin:6px 0 4px;letter-spacing:-.02em}
+.room .meta{color:#aeb4bf;font-size:14.5px;margin:0 0 22px}
+.room .hello{font-family:var(--serif);font-size:clamp(20px,2.2vw,26px);line-height:1.55;margin:0 0 22px;padding-left:16px;border-left:3px solid var(--c)}
+.room .band{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:14px;color:#cfd3da;padding:14px 16px;border-radius:10px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08)}
+.room .band b{color:#fff}
+.room .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;border:1px solid transparent;border-radius:999px;padding:14px 24px;font-weight:700;font-size:15px;text-decoration:none}
+.btn.hot{background:var(--hot);color:#fff}
+.btn.ghost{border-color:rgba(255,255,255,.3);color:#fff;background:none}
+.btn[aria-disabled="true"]{opacity:.55;cursor:not-allowed}
+
+/* 3. 직원 명부 */
+.staff{padding:clamp(90px,12vw,150px) 0 0}
+.staff .head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:clamp(30px,4vw,50px)}
+.staff .head p{max-width:28em;color:var(--mute);margin:0}
+.grid8{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.6vw,20px)}
+.sc{position:relative;border:0;padding:0;background:none;text-align:left}
+.sc .pic{aspect-ratio:3/4;border-radius:6px;transition:transform .45s var(--ease)}
+.sc:hover .pic{transform:translateY(-5px)}
+.sc .pct{position:absolute;top:10px;right:10px;z-index:2;padding:4px 10px;border-radius:999px;background:rgba(16,18,22,.78);color:#fff;font-weight:700;font-size:13px;font-variant-numeric:tabular-nums;display:none}
+.sc .pct.on{display:block}
+.sc .pct.top{background:var(--hot)}
+.sc .cap{display:block;padding:12px 2px 0}
+.sc .cap b{font-family:var(--serif);font-size:21px;font-weight:700}
+.sc .cap em{font-style:normal;font-size:12.5px;color:var(--mute);margin-left:8px}
+.sc .cap span{display:block;font-size:13.5px;color:var(--mute);margin-top:2px}
+.sc .dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--c);margin-right:7px;vertical-align:2px}
+
+/* 직원 패널 */
+.sheet{position:fixed;inset:0;z-index:80;display:grid;grid-template-columns:minmax(0,1fr) min(560px,100vw);background:rgba(16,18,22,.5);opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s}
+.sheet.open{opacity:1;visibility:visible}
+.pane{grid-column:2;height:100dvh;overflow:auto;background:#fafbfc;transform:translateX(30px);transition:transform .5s var(--ease);overscroll-behavior:contain}
+.sheet.open .pane{transform:none}
+.pane .x{position:absolute;top:14px;right:14px;z-index:3;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.92);font-size:22px;line-height:1}
+.pane .big{height:min(62vh,640px)}
+.pane .big::after{background:linear-gradient(180deg,transparent 62%,rgba(16,18,22,.55))}
+.pane .inner{padding:0 clamp(20px,3vw,32px) 40px}
+.pane h3{position:relative;z-index:2;margin:-64px 0 16px;font-family:var(--serif);font-size:clamp(36px,4vw,46px);color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.4)}
+.fit{display:flex;gap:6px;margin-bottom:20px}
+.fit button{flex:1;height:44px;border:1px solid var(--line);border-radius:10px;background:#fff;font-weight:600;font-size:14px}
+.fit button[aria-pressed="true"]{background:var(--c);border-color:var(--c);color:#fff}
+.hr{background:#fff;border:1px solid #e3e6ea;border-radius:10px;overflow:hidden}
+.hr .hh{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;background:#f3f4f6;font-size:12px;color:var(--mute)}
+.hr .hh b{font-family:var(--serif);font-weight:500;letter-spacing:.2em;color:var(--ink)}
+.hr dl{display:grid;grid-template-columns:76px 1fr;gap:0;margin:0;font-size:14px}
+.hr dt,.hr dd{padding:9px 16px;border-top:1px solid #eef0f3;margin:0}
+.hr dt{color:var(--mute);background:#fbfbfc}
+.pmatch{margin:18px 0 0;padding:14px 16px;border-radius:10px;background:#fff3f6;border:1px solid #ffd3de;font-size:14px;display:none}
+.pmatch.on{display:block}
+.pmatch b{font-family:var(--serif);font-size:26px;color:var(--hot);margin-right:6px}
+.pline{font-family:var(--serif);font-size:19px;line-height:1.6;margin:20px 0 0;padding-left:14px;border-left:3px solid var(--c)}
+.np{display:flex;justify-content:space-between;margin-top:26px}
+.np button{border:0;background:none;color:var(--mute);font-size:14px;padding:10px 0}
+
+/* 4. 내규 */
+.rules{padding:clamp(100px,13vw,170px) 0}
+.rules .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(30px,6vw,90px);align-items:start}
+.plate{background:var(--dark);color:#e9ebef;border-radius:8px;padding:clamp(24px,3.4vw,40px);box-shadow:0 40px 70px -40px rgba(16,18,22,.6)}
+.plate h3{margin:0 0 18px;font-family:var(--serif);font-weight:500;font-size:20px;letter-spacing:.06em}
+.plate ol{margin:0;padding:0;list-style:none;counter-reset:r}
+.plate li{counter-increment:r;display:grid;grid-template-columns:34px 1fr;gap:10px;padding:13px 0;border-top:1px solid rgba(255,255,255,.1);font-size:15px}
+.plate li::before{content:counter(r,decimal-leading-zero);font-family:var(--serif);color:var(--hot2);font-size:14px;padding-top:1px}
+.plate li small{display:block;color:#9aa1ad;font-size:13px;margin-top:2px}
+
+/* 5. 끝 */
+.end{padding:0 0 clamp(90px,12vw,140px)}
+.starts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:clamp(30px,4vw,44px) 0}
+.st{background:#fff;border-radius:12px;padding:20px 20px 22px;border:1px solid #e3e6ea}
+.st i{font-style:normal;font-family:var(--serif);color:var(--hot);font-size:14px}
+.st b{display:block;font-family:var(--serif);font-size:20px;margin:4px 0 6px}
+.st p{margin:0;font-size:14px;color:var(--mute)}
+.guest{display:block;margin-top:14px;font-size:13px;color:var(--mute)}
+footer{padding:28px 0 46px;border-top:1px solid var(--line);font-size:12.5px;color:var(--mute)}
+footer p{margin:0 0 4px}
+
+@media (max-width:980px){
+  .lob,.room .wrap,.rules .wrap{grid-template-columns:minmax(0,1fr)}
+  .grid8{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .starts{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:700px){
+  .tab{padding:8px;border-radius:22px}
+  .scr{min-height:520px}
+  .bars li{grid-template-columns:18px 30px 58px 1fr 40px;gap:8px;font-size:13px}
+  .bars .av{width:30px;height:30px}
+  .sheet{grid-template-columns:minmax(0,1fr);align-items:end}
+  .pane{grid-column:1;height:92dvh;border-radius:16px 16px 0 0;transform:translateY(40px)}
+  .pane .big{height:50vh}
+}
+</style>
+</head>
+<body class="locked">
+
+<!-- 0. 입장 -->
+<div class="gate" id="gate" role="dialog" aria-modal="true" aria-label="입장">
+  <div class="glow"></div>
+  <div class="door l"><i></i></div><div class="door r"><i></i></div>
+  <div class="sign">
+    <div class="floor">강남 · 17F</div>
+    <div class="mark">RAPPORT</div>
+    <p class="tag">회원제 · 성향 매칭</p>
+    <button class="go" id="enter" type="button">문 열고 들어가기</button>
+    <p class="fine"><b>19세 이상</b> · 등장인물은 모두 성인이며 이야기는 허구입니다<span id="guestG"></span></p>
+  </div>
+</div>
+
+<main>
+<!-- 1. 로비 -->
+<section class="lobby"><div class="wrap">
+  <div class="top"><span class="brand">RAPPORT<small>라포르 · 17층 로비 라운지</small></span><span class="kick" style="margin:0">금요일 밤 10시</span></div>
+  <div class="lob">
+    <div>
+      <h1 class="title"><span class="x">XXX</span><br>매칭 회사</h1>
+      <div class="desk">
+        <p class="say"><b>안내원</b>첫 방문이시죠. 저희는 '매칭률'로 직원을 배정해요. 몸이 맞는 사람은 따로 있거든요.</p>
+        <p class="say"><b>안내원</b>솔직할수록 매칭률이 올라가요. 거짓말하면… 직원이 제일 먼저 알아요.</p>
+        <p class="say pen">그녀가 태블릿을 내밀었다. 여덟 번째 문항에서 펜 끝이 잠깐 멈췄다.</p>
+      </div>
+    </div>
+    <div class="tab rv" id="tab">
+      <div class="scr" id="scr">
+        <div class="shd"><b>매칭률 산출용 성향 조사서</b><span id="qc">1 / 10</span></div>
+        <div class="prog"><i id="prog"></i></div>
+        <div class="qa" id="qa">
+          <div class="qn" id="qn"></div>
+          <h2 class="qt" id="qt"></h2>
+          <p class="qh" id="qh"></p>
+          <div class="opts" id="opts" role="group"></div>
+          <div class="nav"><button class="back" id="back" type="button">이전</button><button class="next" id="next" type="button">다음</button></div>
+        </div>
+        <div class="res" id="res" aria-live="polite">
+          <div class="type">📊 분석 결과 · 당신의 유형<b id="type"></b></div>
+          <ol class="bars" id="bars"></ol>
+          <div class="rec"><span>추천 배정 · <b id="recName"></b></span><button type="button" id="goRoom">매칭방으로</button></div>
+          <button class="redo" id="redo" type="button">조사서 다시 쓰기</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<!-- 2. 매칭방 -->
+<section class="room" id="room" aria-live="polite"><div class="wrap">
+  <div class="art" id="roomArt"><span class="pic" id="roomPic"></span><div class="badge"><small>매칭률</small><span id="roomPct">0</span>%</div></div>
+  <div>
+    <p class="rn" id="roomNo">매칭방 · 문이 닫혔다</p>
+    <h3 id="roomName"></h3>
+    <p class="meta" id="roomMeta"></p>
+    <p class="hello" id="roomHello"></p>
+    <div class="band"><b id="bandT"></b><span id="bandD"></span></div>
+    <div class="acts"><a class="btn hot" id="ctaRoom" href="#" target="_blank" rel="noopener">크랙에서 이어서</a><button class="btn ghost" type="button" id="toStaff">다른 직원 지명하기</button></div>
+  </div>
+</div></section>
+
+<!-- 3. 직원 명부 -->
+<section class="staff" id="staff"><div class="wrap">
+  <div class="head rv"><div><p class="kick">직원 명부</p><h2 class="h2">여덟 명,<br>여덟 개의 성향표</h2></div><p>조사서를 쓰면 카드마다 매칭률이 붙어요. 추천 대신 원하는 직원을 지명할 수도 있어요.</p></div>
+  <div class="grid8" id="grid8"></div>
+</div></section>
+
+<!-- 4. 내규 -->
+<section class="rules"><div class="wrap">
+  <div class="rv"><p class="kick">이용 안내</p><h2 class="h2">라포르는<br>회사입니다</h2><p style="color:var(--mute);max-width:26em;margin-top:16px">직원은 정장을 입고 출근하는 회사원처럼 일합니다. 매칭방은 회사 곳곳에 여러 개, 구조와 가구는 모두 같습니다.</p></div>
+  <div class="plate rv"><h3>회원 이용 내규</h3><ol>
+    <li><span>조사서는 첫 방문 때 한 번만 받습니다.<small>다음 방문부터는 추천을 받거나 직원을 지명합니다.</small></span></li>
+    <li><span>배정되면 매칭방에서 1:1로 만납니다.<small>교육·신입 참관이 있을 땐 미리 양해를 구합니다.</small></span></li>
+    <li><span>조사서의 '절대 싫은 것'은 하지 않습니다.<small>직원도 싫은 행위는 거절할 수 있습니다.</small></span></li>
+    <li><span>피임은 철저히 지킵니다.<small>교육자료에 실려 있습니다. 작성자: 서은재 과장.</small></span></li>
+    <li><span>고객과 직원의 사적 만남은 금지입니다.<small>업무 밖에서 먼저 연락이 와도, 그건 직원의 내규 위반입니다.</small></span></li>
+    <li><span>매칭률은 출발점일 뿐입니다.<small>몸이 새로 맞으면 오르고, 거짓 답이 드러나면 내려갑니다.</small></span></li>
+  </ol></div>
+</div></section>
+
+<!-- 5. 끝 -->
+<section class="end"><div class="wrap">
+  <div class="rv"><p class="kick">시작 설정</p><h2 class="h2">어느 문으로 들어올지<br>고르세요</h2></div>
+  <div class="starts rv">
+    <div class="st"><i>①</i><b>첫 방문</b><p>금요일 밤 로비. 이 페이지에서 쓴 조사서를 그대로 내면 돼요.</p></div>
+    <div class="st"><i>②</i><b>매칭 분석팀 신입</b><p>월요일 아침 실장실. 직원 여덟 명의 성향표가 맞는지, 직접 확인하는 일.</p></div>
+    <div class="st"><i>③</i><b>자유 설정</b><p>고객도 직원도 아니어도 돼요. 누구로 시작할지 첫 입력으로 정해요.</p></div>
+  </div>
+  <a class="btn hot" id="cta" href="#" target="_blank" rel="noopener" style="background:var(--ink)">크랙에서 시작하기</a>
+  <span class="guest" id="guestE"></span>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <p>「XXX 매칭 회사」 · 크랙 스토리챗 · 19세 이상</p>
+  <p>라포르와 이 페이지의 인물·단체는 모두 허구이며 실제와 관계없습니다. 이미지 무단 저장·사용을 금합니다.</p>
+</div></footer>
+
+<!-- 직원 패널 -->
+<div class="sheet" id="sheet" aria-hidden="true">
+  <div class="pane" role="dialog" aria-modal="true" aria-labelledby="sName">
+    <div style="position:relative"><button class="x" id="sx" type="button" aria-label="닫기">×</button><span class="pic big" id="sPic"></span></div>
+    <div class="inner">
+      <h3 id="sName"></h3>
+      <div class="fit" id="fit" role="group" aria-label="차림"></div>
+      <div class="hr"><div class="hh"><b>RAPPORT</b><span>인사 기록 카드</span></div><dl id="sDl"></dl></div>
+      <div class="pmatch" id="sMatch"></div>
+      <p class="pline" id="sLine"></p>
+      <div class="np"><button id="prev" type="button">‹ 이전 직원</button><button id="nextS" type="button">다음 직원 ›</button></div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ===== 설정 ===== */
+const REPO = "15";
+const CRACK_URL = "";   // 크랙 작품 주소(비어 있으면 '곧 문을 엽니다')
+const COUNT_KEY = "hapaegi_site_rapport_guest";
+const IMG = c => `https://raw.githubusercontent.com/hapaegi-code/${REPO}/refs/heads/main/${c}.webp`;
+
+/* ===== 설문(프롬프트와 같음) ===== */
+const Q=[
+ {t:"침대 위 당신은?",o:["지배하는 쪽","지배당하는 쪽","그날 상대에 따라","아직 모르겠다"]},
+ {t:"가장 끌리는 플레이는?",m:1,o:["느리고 집요한 애무","거칠고 빠른","말로 몰아붙이기","가벼운 구속·눈가리개","봉사받기","봉사하기"]},
+ {t:"선호 체위는?",m:1,o:["정상위","후배위","기승위","서서","상관없다"]},
+ {t:"상대의 반응은?",o:["소리를 참지 못하는","이를 악물고 참는","계속 말을 거는","먼저 조르는"]},
+ {t:"끌리는 장소는?",o:["호텔","사무실·회의실","차 안","그녀의 집","들킬 것 같은 곳"]},
+ {t:"하룻밤 몇 번?",o:["한 번이면 충분","두세 번","아침까지"]},
+ {t:"경험은?",o:["거의 없다","평범하다","많다"]},
+ {t:"본인의 크기는?",h:"자기 신고 · 매칭률에 반영",o:["평균보다 작은 편","평균","큰 편","아주 크다"]},
+ {t:"그녀의 차림은?",o:["출근한 그대로 정장","퇴근 후 사복","그녀만의 코스튬","상관없다"]},
+ {t:"꼭 하고 싶은 것 / 절대 싫은 것",free:1,h:"선택 · 점수가 아니라 금지 목록으로만 쓰여요"}
+];
+const W=[20,20,7,8,5,5,10,15,10];
+const L="ABCDEF";
+
+/* ===== 직원(프롬프트의 맞는 답 그대로) ===== */
+const S=[
+ {k:"A",n:"한서진",r:"실장",a:34,m:"ENTJ",h:176,cos:"검은 가죽 코르셋 드레스",c:"#26262e",ans:"B/CD/AC/B/AB/B/A/C/A",
+  one:"표정이 무너지지 않는 실장. 조사서를 직접 설계했다.",hist:"대기업 인사팀 최연소 팀장 출신 · 라포르 창립 멤버",
+  hi:"앉으세요. 조사서대로라면, 오늘은 제가 정합니다."},
+ {k:"B",n:"윤하람",r:"사원",a:27,m:"ISFJ",h:163,cos:"메이드복",c:"#a8703f",ans:"A/DE/AB/A/AD/C/C/D/C",
+  one:"뭐든 먼저 챙기는 사람. 부탁받는 게 편하다.",hist:"특급 호텔 객실 관리 5년",
+  hi:"오늘 담당 윤하람입니다. 필요하신 건 전부, 말씀만 해 주세요."},
+ {k:"C",n:"차유나",r:"대리",a:29,m:"ESTP",h:170,cos:"레이싱 모델 의상",c:"#c99a1e",ans:"C/BC/CD/C/CE/B/B/B/B",
+  one:"하는 내내 말을 거는 장난꾸러기. 시선을 받을 때 살아난다.",hist:"레이싱 모델 출신",
+  hi:"오, 나야? 매칭률 보고 왔구나. 진짜 맞는지 볼까."},
+ {k:"D",n:"서은재",r:"과장",a:31,m:"ENFJ",h:166,cos:"간호사복",c:"#7a2236",ans:"D/AF/AC/D/AD/A/A/AB/B",
+  one:"다정한 연상. 천천히, 하나씩 알려 준다.",hist:"대학병원 간호사 8년 · 신입 교육 담당",
+  hi:"긴장했죠? 괜찮아요. 천천히, 제가 알려 드릴게요."},
+ {k:"E",n:"강도희",r:"사원",a:26,m:"ESFP",h:168,cos:"테니스웨어",c:"#dd5a24",ans:"A/BE/BD/A/CE/C/C/C/C",
+  one:"체력이 남아도는 운동선수. 소리를 참지 못한다.",hist:"테니스 실업팀 선수 출신",
+  hi:"강도희입니다! 체력은 자신 있어요. 오늘 늦게까지 괜찮으세요?"},
+ {k:"F",n:"민시아",r:"사원",a:24,m:"ISFP",h:165,cos:"승무원 유니폼",c:"#2b3a6b",ans:"D/AF/AB/B/AD/A/B/AB/A",
+  one:"수줍지만 끝까지 참는 막내. 정장을 갑옷처럼 입는다.",hist:"국제선 승무원 1년 · 입사 6개월 차",
+  hi:"미, 민시아입니다… 서툴러도, 끝까지 할게요."},
+ {k:"G",n:"백리안",r:"팀장",a:33,m:"ESFJ",h:170,cos:"바니걸 수트",c:"#8a6fc0",ans:"B/DF/CD/C/AB/C/C/D/C",
+  one:"말 많은 여왕. 위에서 내려다보는 걸 좋아한다.",hist:"청담 회원제 라운지 바 마담 출신 · 라포르 창립 멤버",
+  hi:"네가 오늘 내 손님이구나. 조사서 봤어. 귀엽게 썼던데."},
+ {k:"H",n:"오채원",r:"대리",a:28,m:"ISTP",h:172,cos:"여경 제복",c:"#1f8f8a",ans:"C/BE/BD/D/BE/B/B/C/B",
+  one:"말수 적은 스릴형. 들킬 것 같은 곳에서 먼저 움직인다.",hist:"기동대 순경 출신",
+  hi:"오채원. 문 잠갔어요. 이제 시작할까요."}
+];
+S.forEach(s=>s.ans=s.ans.split("/"));
+
+function pic(el,code,name){
+  el.innerHTML=`<span class="mono">${name.slice(-2,-1)}</span>`;el.classList.remove("ok");
+  const im=new Image();im.alt="";im.decoding="async";im.draggable=false;
+  im.onload=()=>{if(el.dataset.want!==code)return;el.querySelector("img")?.remove();el.prepend(im);el.classList.add("ok")};
+  el.dataset.want=code;im.src=IMG(code);
+}
+
+/* ===== 설문 진행 ===== */
+const A=Q.map(()=>[]);let qi=0,free="";
+const qn=document.getElementById("qn"),qt=document.getElementById("qt"),qh=document.getElementById("qh"),opts=document.getElementById("opts"),
+ back=document.getElementById("back"),next=document.getElementById("next"),prog=document.getElementById("prog"),qc=document.getElementById("qc");
+function draw(){
+  const q=Q[qi];qn.textContent=`Q${qi+1}`;qt.textContent=q.t;qh.textContent=q.h||(q.m?"복수 선택":"");
+  qc.textContent=`${qi+1} / ${Q.length}`;prog.style.width=(qi/Q.length*100)+"%";
+  if(q.free){opts.innerHTML=`<textarea class="free" id="free" placeholder="자유롭게 (비워 둬도 돼요)">${free}</textarea>`;document.getElementById("free").oninput=e=>free=e.target.value;}
+  else{opts.innerHTML=q.o.map((t,i)=>`<button type="button" class="opt" aria-pressed="${A[qi].includes(L[i])}" data-v="${L[i]}"><i>${L[i]}</i>${t}</button>`).join("");
+    opts.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{const v=b.dataset.v;
+      if(q.m){A[qi]=A[qi].includes(v)?A[qi].filter(x=>x!==v):[...A[qi],v];}else{A[qi]=[v];}
+      opts.querySelectorAll(".opt").forEach(x=>x.setAttribute("aria-pressed",A[qi].includes(x.dataset.v)));
+      next.disabled=false; if(!q.m)setTimeout(()=>{if(qi<Q.length-1){qi++;draw()}},260);});}
+  back.style.visibility=qi?"visible":"hidden";
+  next.textContent=qi===Q.length-1?"매칭률 산출":"다음";
+  next.disabled=!q.free&&!A[qi].length;
+}
+back.onclick=()=>{if(qi){qi--;draw()}};
+next.onclick=()=>{if(qi<Q.length-1){qi++;draw()}else finish();};
+
+/* ===== 매칭률 계산(프롬프트 식) ===== */
+function score(s){let sum=0;for(let i=0;i<9;i++){const c=A[i];if(!c.length)continue;
+  if(c.some(v=>s.ans[i].includes(v)))sum+=W[i];else if((i===2&&c.includes("E"))||(i===8&&c.includes("D")))sum+=W[i]/2;}
+  return Math.round(30+sum*.7);}
+const TY1={A:"지배형",B:"복종형",C:"스위치형",D:"탐색형"},TY2={A:"집요한",B:"거친",C:"말로 모는",D:"묶는",E:"받는",F:"바치는"};
+let R=null;
+function finish(){
+  prog.style.width="100%";
+  const list=S.map(s=>({s,p:score(s)})).sort((a,b)=>b.p-a.p);R=list;
+  document.getElementById("type").textContent=`${TY2[A[1][0]]||"솔직한"} ${TY1[A[0][0]]||"탐색형"}`;
+  const bars=document.getElementById("bars");
+  bars.innerHTML=list.map((x,i)=>`<li style="--c:${x.s.c}"><span class="rk">${i+1}</span><span class="pic av" style="--c:${x.s.c}" data-k="${x.s.k}"></span><span>${x.s.n}</span><span class="bar"><i></i></span><span class="pc">${x.p}%</span></li>`).join("");
+  bars.querySelectorAll(".av").forEach(el=>{const s=S.find(t=>t.k===el.dataset.k);pic(el,s.k+"S2",s.n)});
+  document.getElementById("recName").textContent=list[0].s.n;
+  document.getElementById("scr").classList.add("done");
+  requestAnimationFrame(()=>setTimeout(()=>bars.querySelectorAll(".bar i").forEach((b,i)=>b.style.width=list[i].p+"%"),60));
+  document.querySelectorAll(".sc").forEach(c=>{const x=list.find(y=>y.s.k===c.dataset.k),el=c.querySelector(".pct");el.textContent=x.p+"%";el.classList.add("on");el.classList.toggle("top",x===list[0]);});
+  /* 명부를 매칭률 순으로 */
+  const g=document.getElementById("grid8");list.forEach(x=>g.appendChild(g.querySelector(`[data-k="${x.s.k}"]`)));
+  room(list[0].s);
+}
+document.getElementById("redo").onclick=()=>{A.forEach(a=>a.length=0);free="";qi=0;document.getElementById("scr").classList.remove("done");draw();};
+document.getElementById("goRoom").onclick=()=>document.getElementById("room").scrollIntoView({behavior:"smooth"});
+
+/* ===== 매칭방 ===== */
+const FIT={A:"S",B:"P",C:"C"};
+const BAND=[[90,"처음 겪는 맞음","통제가 안 되고, 끝나면 다시 찾게 돼요."],[70,"몸이 먼저 반응해요","예상보다 빨리 무너지고, 직업적인 선이 흔들려요."],[40,"무난하게 맞아요","좋은 순간이 섞여요."],[0,"아직은 낯설어요","몸이 따로 놀고, 직업적인 연기가 섞여요."]];
+function pctOf(s){return R?R.find(x=>x.s===s).p:null}
+function room(s){
+  const p=pctOf(s);let q9=A[8][0];if(q9==="D"||!q9)q9=s.ans[8][0];const f=FIT[q9]||"S";
+  const el=document.getElementById("room");el.classList.add("on");el.style.setProperty("--c",s.c);
+  pic(document.getElementById("roomPic"),s.k+f+"12",s.n);
+  document.getElementById("roomPct").textContent=p??"--";
+  document.getElementById("roomNo").textContent=`매칭방 ${3+S.indexOf(s)}호 · ${f==="S"?"정장":f==="P"?"사복":s.cos}`;
+  document.getElementById("roomName").textContent=s.n;
+  document.getElementById("roomMeta").textContent=`${s.r} · ${s.a} · ${s.m}`;
+  document.getElementById("roomHello").textContent=`“${s.hi}”`;
+  const b=BAND.find(x=>(p??50)>=x[0]);document.getElementById("bandT").textContent=b[1];document.getElementById("bandD").textContent=b[2];
+}
+document.getElementById("toStaff").onclick=()=>document.getElementById("staff").scrollIntoView({behavior:"smooth"});
+
+/* ===== 직원 명부 ===== */
+const g8=document.getElementById("grid8");
+S.forEach((s,i)=>{const b=document.createElement("button");b.type="button";b.className="sc rv";b.dataset.k=s.k;b.style.setProperty("--c",s.c);b.style.transitionDelay=(i%4*.06)+"s";
+  b.innerHTML=`<span class="pic" style="--c:${s.c}"></span><span class="pct"></span><span class="cap"><b><span class="dot"></span>${s.n}</b><em>${s.r} · ${s.m}</em><span>${s.one}</span></span>`;
+  pic(b.querySelector(".pic"),s.k+"S2",s.n);b.onclick=()=>openS(s);g8.appendChild(b);});
+
+/* ===== 직원 패널 ===== */
+const sheet=document.getElementById("sheet"),sPic=document.getElementById("sPic"),fit=document.getElementById("fit");let cur=null,lastF=null;
+function setFit(s,f){[...fit.children].forEach(b=>b.setAttribute("aria-pressed",b.dataset.f===f));pic(sPic,s.k+f+"2",s.n);
+  const pn=sheet.querySelector(".pane");if(pn.scrollTop>40)pn.scrollTo({top:0,behavior:"smooth"});}
+function openS(s){
+  lastF=document.activeElement;cur=s;const pn=sheet.querySelector(".pane");pn.style.setProperty("--c",s.c);sPic.style.setProperty("--c",s.c);
+  document.getElementById("sName").textContent=s.n;
+  fit.innerHTML=[["S","정장"],["P","사복"],["C",s.cos]].map(([f,t])=>`<button type="button" data-f="${f}">${t}</button>`).join("");
+  fit.querySelectorAll("button").forEach(b=>b.onclick=()=>setFit(s,b.dataset.f));setFit(s,"S");
+  document.getElementById("sDl").innerHTML=`<dt>직급</dt><dd>${s.r}</dd><dt>나이</dt><dd>${s.a}</dd><dt>MBTI</dt><dd>${s.m}</dd><dt>키</dt><dd>${s.h}cm</dd><dt>이력</dt><dd>${s.hist}</dd><dt>코스튬</dt><dd>${s.cos}</dd>`;
+  const p=pctOf(s),m=document.getElementById("sMatch");
+  if(p!=null){const b=BAND.find(x=>p>=x[0]);m.innerHTML=`<b>${p}%</b>당신과의 매칭률 · ${b[1]}`;m.classList.add("on")}else{m.innerHTML="";m.classList.remove("on")}
+  document.getElementById("sLine").textContent=`“${s.hi}”`;
+  sheet.classList.add("open");sheet.setAttribute("aria-hidden","false");document.body.style.overflow="hidden";pn.scrollTop=0;document.getElementById("sx").focus();
+}
+function closeS(){sheet.classList.remove("open");sheet.setAttribute("aria-hidden","true");document.body.style.overflow="";lastF&&lastF.focus();}
+document.getElementById("sx").onclick=closeS;sheet.addEventListener("click",e=>{if(e.target===sheet)closeS()});
+addEventListener("keydown",e=>{if(e.key==="Escape"&&sheet.classList.contains("open"))closeS()});
+const stepS=n=>openS(S[(S.indexOf(cur)+n+S.length)%S.length]);
+document.getElementById("prev").onclick=()=>stepS(-1);document.getElementById("nextS").onclick=()=>stepS(1);
+
+/* ===== 크랙 버튼 ===== */
+["cta","ctaRoom"].forEach(id=>{const c=document.getElementById(id);if(CRACK_URL){c.href=CRACK_URL}else{c.setAttribute("aria-disabled","true");c.textContent="곧 문을 엽니다";c.addEventListener("click",e=>e.preventDefault())}});
+
+/* ===== 입장 ===== */
+const gate=document.getElementById("gate");
+document.getElementById("enter").onclick=()=>{gate.classList.add("open");setTimeout(()=>{gate.classList.add("gone");document.body.classList.remove("locked");},matchMedia("(prefers-reduced-motion:reduce)").matches?0:1100);};
+draw();
+
+/* ===== 나타나기 ===== */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll(".rv").forEach(el=>io.observe(el));
+
+/* ===== 다녀간 손님(열 때마다 +1) ===== */
+fetch(`https://countapi.mileshilliard.com/api/v1/hit/${COUNT_KEY}`).then(r=>r.json()).then(j=>{const n=Number(j.value);if(!n)return;const s=n.toLocaleString("ko-KR");
+  document.getElementById("guestG").textContent=` · 다녀간 손님 ${s}`;document.getElementById("guestE").textContent=`다녀간 손님 ${s}`;}).catch(()=>{});
+
+/* ===== 그림 저장 막기 ===== */
+document.addEventListener("contextmenu",e=>{if(e.target.closest(".pic"))e.preventDefault()});
+document.addEventListener("dragstart",e=>{if(e.target.closest(".pic"))e.preventDefault()});
+</script>
+</body>
+</html>
