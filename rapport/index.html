@@ -182,7 +182,11 @@ img{display:block;max-width:100%}
 .hr{background:#fff;border:1px solid #e3e6ea;border-radius:10px;overflow:hidden}
 .hr .hh{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;background:#f3f4f6;font-size:12px;color:var(--mute)}
 .hr .hh b{font-family:var(--serif);font-weight:500;letter-spacing:.2em;color:var(--ink)}
+.hrb{display:grid;grid-template-columns:110px minmax(0,1fr)}
+.hrb .idp{margin:12px 0 12px 14px;width:96px;aspect-ratio:3/4;border-radius:4px;border:1px solid #e3e6ea;align-self:start}
+.hrb .idp .mono{font-size:28px}
 .hr dl{display:grid;grid-template-columns:76px 1fr;gap:0;margin:0;font-size:14px}
+@media (max-width:420px){.hrb{grid-template-columns:minmax(0,1fr)}.hrb .idp{margin:12px 14px 0}}
 .hr dt,.hr dd{padding:9px 16px;border-top:1px solid #eef0f3;margin:0}
 .hr dt{color:var(--mute);background:#fbfbfc}
 .pmatch{margin:18px 0 0;padding:14px 16px;border-radius:10px;background:#fff3f6;border:1px solid #ffd3de;font-size:14px;display:none}
@@ -313,7 +317,7 @@ footer p{margin:0 0 4px}
     <p class="meta" id="roomMeta"></p>
     <p class="hello" id="roomHello"></p>
     <div class="band"><b id="bandT"></b><span id="bandD"></span></div>
-    <div class="acts"><a class="btn hot" id="ctaRoom" href="#" target="_blank" rel="noopener">크랙에서 이어서</a><button class="btn ghost" type="button" id="toStaff">다른 직원 지명하기</button></div>
+    <div class="acts"><a class="btn hot" id="ctaRoom" href="#" target="_blank" rel="noopener">크랙에서 이어서</a><button class="btn ghost" type="button" id="fitBtn">차림 보기</button><button class="btn ghost" type="button" id="toStaff">다른 직원 지명하기</button></div>
   </div>
 </div></section>
 
@@ -377,7 +381,7 @@ footer p{margin:0 0 4px}
     <div class="inner">
       <h3 id="sName"></h3>
       <div class="fit" id="fit" role="group" aria-label="차림"></div>
-      <div class="hr"><div class="hh"><b>RAPPORT</b><span>인사 기록 카드</span></div><dl id="sDl"></dl></div>
+      <div class="hr"><div class="hh"><b>RAPPORT</b><span>인사 기록 카드</span></div><div class="hrb"><span class="pic idp" id="sId"></span><dl id="sDl"></dl></div></div>
       <div class="pmatch" id="sMatch"></div>
       <div class="blk"><h4>성격</h4><p id="sPer"></p></div>
       <div class="blk"><h4>성향 <small>BDSM</small></h4><ul class="bd" id="sBd"></ul></div>
@@ -456,11 +460,15 @@ const X={
 const QL=["주도권","플레이","체위","반응","장소","횟수","경험","크기","차림"];
 function likes(s){return s.ans.map((a,i)=>`<li><span>${QL[i]}</span><b>${a.split("").map(v=>Q[i].o[L.indexOf(v)]).join(" · ")}</b></li>`).join("");}
 
-function pic(el,code,name){
-  el.innerHTML=`<span class="mono">${name.slice(-2,-1)}</span>`;el.classList.remove("ok");
+const PROF=k=>`img/${k}.webp`;   // 사이트 전용 프로필 사진(rapport/img/A~H.webp)
+function pic(el,code,name,prof){
+  el.innerHTML=`<span class="mono">${name.slice(-2,-1)}</span>`;el.classList.remove("ok");el.classList.remove("pf");
+  const want=(prof||"")+"|"+code;el.dataset.want=want;
+  const srcs=[prof,IMG(code)].filter(Boolean);let i=0;
   const im=new Image();im.alt="";im.decoding="async";im.draggable=false;
-  im.onload=()=>{if(el.dataset.want!==code)return;el.querySelector("img")?.remove();el.prepend(im);el.classList.add("ok")};
-  el.dataset.want=code;im.src=IMG(code);
+  im.onload=()=>{if(el.dataset.want!==want)return;el.querySelector("img")?.remove();el.prepend(im);el.classList.add("ok");el.classList.toggle("pf",!!prof&&i===1)};
+  im.onerror=()=>{if(el.dataset.want===want&&i<srcs.length)im.src=srcs[i++]};
+  im.src=srcs[i++];
 }
 
 /* ===== 설문 진행 ===== */
@@ -495,7 +503,7 @@ function finish(){
   document.getElementById("type").textContent=`${TY2[A[1][0]]||"솔직한"} ${TY1[A[0][0]]||"탐색형"}`;
   const bars=document.getElementById("bars");
   bars.innerHTML=list.map((x,i)=>`<li style="--c:${x.s.c}"><span class="rk">${i+1}</span><span class="pic av" style="--c:${x.s.c}" data-k="${x.s.k}"></span><span>${x.s.n}</span><span class="bar"><i></i></span><span class="pc">${x.p}%</span></li>`).join("");
-  bars.querySelectorAll(".av").forEach(el=>{const s=S.find(t=>t.k===el.dataset.k);pic(el,s.k+"S2",s.n)});
+  bars.querySelectorAll(".av").forEach(el=>{const s=S.find(t=>t.k===el.dataset.k);pic(el,s.k+"S2",s.n,PROF(s.k))});
   document.getElementById("recName").textContent=list[0].s.n;
   document.getElementById("scr").classList.add("done");
   requestAnimationFrame(()=>setTimeout(()=>bars.querySelectorAll(".bar i").forEach((b,i)=>b.style.width=list[i].p+"%"),60));
@@ -514,7 +522,8 @@ function pctOf(s){return R?R.find(x=>x.s===s).p:null}
 function room(s){
   const p=pctOf(s);let q9=A[8][0];if(q9==="D"||!q9)q9=s.ans[8][0];const f=FIT[q9]||"S";
   const el=document.getElementById("room");el.classList.add("on");el.style.setProperty("--c",s.c);
-  pic(document.getElementById("roomPic"),s.k+f+"12",s.n);
+  const rp=document.getElementById("roomPic");pic(rp,s.k+f+"12",s.n,PROF(s.k));
+  const fb=document.getElementById("fitBtn");fb.textContent=`${f==="S"?"정장":f==="P"?"사복":s.cos} 차림 보기`;fb.onclick=()=>pic(rp,s.k+f+"12",s.n);
   document.getElementById("roomPct").textContent=p??"--";
   document.getElementById("roomNo").textContent=`매칭방 ${3+S.indexOf(s)}호 · ${f==="S"?"정장":f==="P"?"사복":s.cos}`;
   document.getElementById("roomName").textContent=s.n;
@@ -528,7 +537,7 @@ document.getElementById("toStaff").onclick=()=>document.getElementById("staff").
 const g8=document.getElementById("grid8");
 S.forEach((s,i)=>{const b=document.createElement("button");b.type="button";b.className="sc rv";b.dataset.k=s.k;b.style.setProperty("--c",s.c);b.style.transitionDelay=(i%4*.06)+"s";
   b.innerHTML=`<span class="pic" style="--c:${s.c}"></span><span class="pct"></span><span class="cap"><b><span class="dot"></span>${s.n}</b><em>${s.r} · ${s.m}</em><span>${X[s.k].per.split(",")[0]}</span></span>`;
-  pic(b.querySelector(".pic"),s.k+"S2",s.n);b.onclick=()=>openS(s);g8.appendChild(b);});
+  pic(b.querySelector(".pic"),s.k+"S2",s.n,PROF(s.k));b.onclick=()=>openS(s);g8.appendChild(b);});
 
 /* ===== 직원 패널 ===== */
 const sheet=document.getElementById("sheet"),sPic=document.getElementById("sPic"),fit=document.getElementById("fit");let cur=null,lastF=null;
@@ -539,7 +548,7 @@ function openS(s){
   document.getElementById("sName").textContent=s.n;
   fit.innerHTML=[["S","정장"],["P","사복"],["C",s.cos]].map(([f,t])=>`<button type="button" data-f="${f}">${t}</button>`).join("");
   fit.querySelectorAll("button").forEach(b=>b.onclick=()=>setFit(s,b.dataset.f));setFit(s,"S");
-  const x=X[s.k];
+  const x=X[s.k];const idp=document.getElementById("sId");idp.style.setProperty("--c",s.c);pic(idp,s.k+"S1",s.n,PROF(s.k));
   document.getElementById("sDl").innerHTML=`<dt>직급</dt><dd>${s.r}</dd><dt>나이</dt><dd>${s.a}</dd><dt>MBTI</dt><dd>${s.m}</dd><dt>외형</dt><dd>${x.look.replace(/,/g,", ")}</dd><dt>체형</dt><dd>${x.body} · ${s.h}cm</dd><dt>코스튬</dt><dd>${s.cos}</dd><dt>말씨</dt><dd>${x.tone}</dd>`;
   document.getElementById("sPer").textContent=x.per.replace(/,/g,", ")+".";
   document.getElementById("sBd").innerHTML=x.bd.map(([n,v])=>`<li><span>${n}</span><i><b style="width:${v}%"></b></i><em>${v}%</em></li>`).join("");
@@ -562,7 +571,7 @@ document.getElementById("prev").onclick=()=>stepS(-1);document.getElementById("n
 document.getElementById("wt").innerHTML=QL.map((n,i)=>`<li><span>Q${i+1}</span><span>${n}</span><i><b style="width:${W[i]*5}%"></b></i><em>${W[i]}</em></li>`).join("");
 (function(){const rows=[["A","G"],["D"],["C","H"],["B","E","F"]],lab={A:"실장",G:"팀장",D:"과장",C:"대리",H:"대리",B:"사원",E:"사원",F:"사원"};
  const org=document.getElementById("org");org.innerHTML=rows.map(r=>`<div class="row">${r.map(k=>{const s=S.find(t=>t.k===k);return `<button type="button" data-k="${k}" style="--c:${s.c}"><span class="pic" style="--c:${s.c}"></span>${s.n}<small>${lab[k]}</small></button>`}).join("")}</div>`).join("");
- org.querySelectorAll("button").forEach(b=>{const s=S.find(t=>t.k===b.dataset.k);pic(b.querySelector(".pic"),s.k+"S1",s.n);b.onclick=()=>openS(s);});})();
+ org.querySelectorAll("button").forEach(b=>{const s=S.find(t=>t.k===b.dataset.k);pic(b.querySelector(".pic"),s.k+"S1",s.n,PROF(s.k));b.onclick=()=>openS(s);});})();
 /* ===== 크랙 버튼 ===== */
 ["cta","ctaRoom"].forEach(id=>{const c=document.getElementById(id);if(CRACK_URL){c.href=CRACK_URL}else{c.setAttribute("aria-disabled","true");c.textContent="곧 문을 엽니다";c.addEventListener("click",e=>e.preventDefault())}});
 
