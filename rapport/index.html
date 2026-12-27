@@ -135,6 +135,20 @@ img{display:block;max-width:100%}
 .btn.ghost{border-color:rgba(255,255,255,.3);color:#fff;background:none}
 .btn[aria-disabled="true"]{opacity:.55;cursor:not-allowed}
 
+
+.blk{margin-top:22px}
+.blk h4{margin:0 0 8px;font-family:var(--serif);font-weight:500;font-size:17px}
+.blk h4 small{font-family:var(--sans);font-size:12px;color:var(--mute);margin-left:6px}
+.blk p{margin:0;font-size:15px;line-height:1.7}
+.bd{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.bd li{display:grid;grid-template-columns:120px 1fr 42px;gap:10px;align-items:center;font-size:13.5px}
+.bd i{display:block;height:8px;border-radius:4px;background:#eceef1;overflow:hidden}.bd i b{display:block;height:100%;background:var(--c)}
+.bd em{font-style:normal;text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.lk{list-style:none;margin:0;padding:0;border:1px solid #e3e6ea;border-radius:10px;overflow:hidden;background:#fff}
+.lk li{display:grid;grid-template-columns:70px 1fr;gap:10px;padding:9px 14px;border-top:1px solid #eef0f3;font-size:14px}
+.lk li:first-child{border-top:0}
+.lk span{color:var(--mute)}.lk b{font-weight:600}
+
 /* 3. 직원 명부 */
 .staff{padding:clamp(90px,12vw,150px) 0 0}
 .staff .head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:clamp(30px,4vw,50px)}
@@ -177,6 +191,31 @@ img{display:block;max-width:100%}
 .pline{font-family:var(--serif);font-size:19px;line-height:1.6;margin:20px 0 0;padding-left:14px;border-left:3px solid var(--c)}
 .np{display:flex;justify-content:space-between;margin-top:26px}
 .np button{border:0;background:none;color:var(--mute);font-size:14px;padding:10px 0}
+
+
+.co{padding:clamp(100px,13vw,170px) 0 0}
+.cohd p:last-child{color:var(--mute);max-width:40em;margin:18px 0 0}
+.cogrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:clamp(30px,4vw,50px)}
+.card{background:#fff;border:1px solid #e3e6ea;border-radius:14px;padding:clamp(20px,2.6vw,30px)}
+.card h3{margin:0 0 16px;font-family:var(--serif);font-weight:500;font-size:20px}
+.wt{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+.wt li{display:grid;grid-template-columns:30px 70px 1fr 30px;gap:10px;align-items:center;font-size:13.5px}
+.wt li span:first-child{color:var(--hot);font-weight:700}
+.wt i{display:block;height:10px;border-radius:5px;background:#eceef1;overflow:hidden}.wt i b{display:block;height:100%;background:var(--ink)}
+.wt em{font-style:normal;text-align:right;font-weight:700}
+.fx{margin:16px 0 0;font-size:13.5px;color:var(--mute);line-height:1.7}.fx b{color:var(--ink)}
+.bands{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.bands li{display:grid;grid-template-columns:88px 1fr;gap:12px;font-size:14.5px;padding-bottom:10px;border-bottom:1px solid #eef0f3}
+.bands b{font-family:var(--serif);color:var(--hot)}
+.org{margin-top:16px}
+.ot{display:grid;gap:14px}
+.ot .row{display:flex;justify-content:center;gap:clamp(10px,2vw,22px);flex-wrap:wrap;position:relative}
+.ot .row+.row::before{content:"";position:absolute;top:-10px;left:15%;right:15%;border-top:1px dashed #cfd3da}
+.ot button{border:0;background:none;padding:0;display:flex;flex-direction:column;align-items:center;gap:6px;width:88px;font-size:13px}
+.ot .pic{width:64px;height:64px;border-radius:50%;box-shadow:0 0 0 3px #fff,0 0 0 5px var(--c)}
+.ot .pic .mono{font-size:22px}
+.ot small{color:var(--mute);font-size:11.5px}
+@media (max-width:980px){.cogrid{grid-template-columns:minmax(0,1fr)}}
 
 /* 4. 내규 */
 .rules{padding:clamp(100px,13vw,170px) 0}
@@ -284,6 +323,22 @@ footer p{margin:0 0 4px}
   <div class="grid8" id="grid8"></div>
 </div></section>
 
+<!-- 3-1. 회사 -->
+<section class="co"><div class="wrap">
+  <div class="rv cohd"><p class="kick">회사 소개</p><h2 class="h2">몸을 맞춰 주는 회사가<br>당연한 세상</h2>
+    <p>라포르는 강남 오피스텔 17층의 간판 없는 회원제 회사입니다. 고객의 성향을 조사서로 조사해 매칭률이 높은 직원을 배정하고, 몸을 맞춰 드립니다. 경쟁업체도, 비슷한 일을 하는 여러 기업도 있습니다. 직원은 계약과 자기 뜻으로 일하며, 고객을 고를 수는 없지만 싫은 행위는 거절할 수 있습니다.</p></div>
+  <div class="cogrid">
+    <div class="card rv"><h3>매칭률 산출 방식</h3>
+      <ul class="wt" id="wt"></ul>
+      <p class="fx">고객의 답이 직원의 성향표와 하나라도 겹치면 그 문항 점수 전부 · 체위 '상관없다'와 차림 '상관없다'는 절반<br><b>표시 매칭률 = 30 + 합계 × 0.7</b></p></div>
+    <div class="card rv"><h3>매칭률에 따른 반응</h3>
+      <ol class="bands"><li><b>90~100%</b>처음 겪는 맞음. 통제가 안 되고, 끝나면 다시 찾는다.</li><li><b>70~89%</b>몸이 먼저 반응하고 빨리 무너진다. 직업적인 선이 흔들린다.</li><li><b>40~69%</b>무난하게 맞고, 좋은 순간이 섞인다.</li><li><b>0~39%</b>몸이 따로 놀고, 직업적인 연기가 섞인다.</li></ol>
+      <p class="fx">매칭률은 출발점일 뿐 · 몸이 새로 맞으면 +1~5 · 조사서에 없던 합을 찾으면 +5~10 · 거짓 답이 드러나면 −5~−15</p></div>
+  </div>
+  <div class="card org rv"><h3>조직도</h3>
+    <div class="ot" id="org"></div>
+    <p class="fx">한서진↔백리안: 함께 회사를 세운 라이벌 · 서은재: 신입 교육, 윤하람·민시아의 멘토 · 차유나↔오채원: 입사 동기 단짝 · 윤하람↔강도희: 룸메이트 · 민시아는 한서진을 동경 · 백리안은 윤하람을 가장 아낌</p></div>
+</div></section>
 <!-- 4. 내규 -->
 <section class="rules"><div class="wrap">
   <div class="rv"><p class="kick">이용 안내</p><h2 class="h2">라포르는<br>회사입니다</h2><p style="color:var(--mute);max-width:26em;margin-top:16px">직원은 정장을 입고 출근하는 회사원처럼 일합니다. 매칭방은 회사 곳곳에 여러 개, 구조와 가구는 모두 같습니다.</p></div>
@@ -291,7 +346,7 @@ footer p{margin:0 0 4px}
     <li><span>조사서는 첫 방문 때 한 번만 받습니다.<small>다음 방문부터는 추천을 받거나 직원을 지명합니다.</small></span></li>
     <li><span>배정되면 매칭방에서 1:1로 만납니다.<small>교육·신입 참관이 있을 땐 미리 양해를 구합니다.</small></span></li>
     <li><span>조사서의 '절대 싫은 것'은 하지 않습니다.<small>직원도 싫은 행위는 거절할 수 있습니다.</small></span></li>
-    <li><span>피임은 철저히 지킵니다.<small>교육자료에 실려 있습니다. 작성자: 서은재 과장.</small></span></li>
+    <li><span>피임은 철저히 지킵니다.<small>직원 피임약 복용 · 콘돔 기본 · 정기 검사(교육자료 작성: 서은재 과장). 다만 호감과 매칭률이 높은 상대에겐 직원이 스스로 피임을 내려놓을 수 있으며, 임신하면 사무직으로 전환합니다.</small></span></li>
     <li><span>고객과 직원의 사적 만남은 금지입니다.<small>업무 밖에서 먼저 연락이 와도, 그건 직원의 내규 위반입니다.</small></span></li>
     <li><span>매칭률은 출발점일 뿐입니다.<small>몸이 새로 맞으면 오르고, 거짓 답이 드러나면 내려갑니다.</small></span></li>
   </ol></div>
@@ -324,6 +379,11 @@ footer p{margin:0 0 4px}
       <div class="fit" id="fit" role="group" aria-label="차림"></div>
       <div class="hr"><div class="hh"><b>RAPPORT</b><span>인사 기록 카드</span></div><dl id="sDl"></dl></div>
       <div class="pmatch" id="sMatch"></div>
+      <div class="blk"><h4>성격</h4><p id="sPer"></p></div>
+      <div class="blk"><h4>성향 <small>BDSM</small></h4><ul class="bd" id="sBd"></ul></div>
+      <div class="blk"><h4>성향표 <small>이렇게 답한 고객과 맞아요</small></h4><ul class="lk" id="sLk"></ul></div>
+      <div class="blk"><h4>이력</h4><p id="sStory"></p></div>
+      <div class="blk"><h4>사내 관계</h4><p id="sRel"></p></div>
       <p class="pline" id="sLine"></p>
       <div class="np"><button id="prev" type="button">‹ 이전 직원</button><button id="nextS" type="button">다음 직원 ›</button></div>
     </div>
@@ -382,6 +442,20 @@ const S=[
 ];
 S.forEach(s=>s.ans=s.ans.split("/"));
 
+
+const X={
+ A:{per:"표정이 무너지지 않는 냉정한 지배형,말과 구속으로 몰아붙이고 경험 없는 고객을 길들이는 걸 즐김",look:"흑발 일자 앞머리 단발,회색 눈,창백한 피부",body:"마름 · B컵 · 80-58-88",bd:[["Dominant",95],["Degrader",88],["Rigger",84],["Brat tamer",72]],story:"대기업 인사팀 최연소 팀장 출신. 서른에 약혼자가 \"안 맞는다\"며 떠난 뒤, 맞음을 숫자로 증명하려고 매칭 설문을 직접 설계했다. 라포르 창립 멤버.",rel:"백리안과 함께 회사를 세운 라이벌, 고객을 두고 경쟁함 · 민시아가 동경함 · 모두를 이름으로 부름",tone:"짧고 차가운 존댓말"},
+ B:{per:"봉사와 묶이는 걸 좋아하는 헌신 순종형,소리를 못 참고 아침까지 감",look:"앞머리 있는 갈색 웨이브,갈색 눈",body:"글래머 · H컵 · 98-60-94",bd:[["Submissive",96],["Slave",90],["Rope bunny",86],["Masochist",70]],story:"대가족 장녀로 동생들을 챙기며 자랐다. 특급 호텔 객실 관리 5년 동안, 남을 돌볼 때만 쓸모 있다고 느껴 왔다.",rel:"강도희와 입사 동기 룸메이트 · 서은재가 멘토 · 백리안이 가장 아낌",tone:"공손한 존댓말"},
+ C:{per:"장난스러운 도발,하는 내내 말을 걸고 들킬 것 같은 곳을 좋아함",look:"앞머리 있는 금발 생머리,호박색 눈,눈 밑 점,태닝",body:"글래머 · F컵 · 92-58-92",bd:[["Exhibitionist",93],["Switch",90],["Brat",85],["Experimentalist",74]],story:"레이싱 모델 출신. 카메라와 시선을 받을 때 살아 있다고 느끼지만, 무대가 줄어 라포르로 왔다.",rel:"오채원과 입사 동기 단짝",tone:"반말 섞인 장난"},
+ D:{per:"다정한 연상 리드,느린 애무와 해 주는 법을 가르치고 한 번을 길게 함",look:"와인색 머리를 옆으로 낮게 묶음,초록 눈,눈 밑 점",body:"글래머 · G컵 · 95-62-96",bd:[["Mommy",92],["Brat tamer",78],["Vanilla",72],["Dominant",68]],story:"대학병원 간호사 8년 차에 번아웃으로 그만뒀다. 라포르의 신입 교육과 피임 내규 교육자료를 직접 썼다.",rel:"신입 교육 담당 · 윤하람과 민시아의 멘토",tone:"부드러운 존댓말"},
+ E:{per:"체력파 운동형,거칠고 빠르게 서서·뒤에서,소리를 못 참음",look:"주황빛 붉은 하이 포니테일,갈색 눈,구릿빛 피부",body:"근육질 · D컵 · 86-60-92",bd:[["Primal(prey)",93],["Masochist",84],["Submissive",80],["Exhibitionist",66]],story:"테니스 실업팀 선수였으나 어깨 부상으로 은퇴했다. 코트에서 쓰던 체력이 남아돌아 갈 곳을 찾았다.",rel:"윤하람과 입사 동기 룸메이트",tone:"씩씩한 존댓말"},
+ F:{per:"수줍지만 끝까지 참는 성숙한 성인,정장을 갑옷처럼 안 벗으려 하고 받는 쪽",look:"앞머리 없는 남색 긴 생머리,파란 눈",body:"마름 · C컵 · 84-57-86",bd:[["Submissive",86],["Vanilla",78],["Masochist",64],["Pet",60]],story:"국제선 승무원 1년 만에 웃는 얼굴을 강요받는 데 지쳐 그만뒀다. 한서진이 직접 뽑은 입사 6개월 차 막내.",rel:"한서진을 동경함 · 서은재가 멘토",tone:"작은 존댓말"},
+ G:{per:"말 많은 여왕형,구속하고 고객의 봉사를 받으며 위에서 내려다봄",look:"백금발 굵은 웨이브,보라 눈,눈 밑 점",body:"글래머 · I컵 · 100-62-98",bd:[["Owner",94],["Dominant",90],["Sadist",82],["Degrader",76]],story:"청담 회원제 라운지 바의 마담 출신. VIP 고객을 쥐락펴락해 온 솜씨로 한서진과 함께 라포르를 세웠다.",rel:"한서진과 라이벌 창립 멤버 · 윤하람을 가장 아낌",tone:"하대 섞인 반말"},
+ H:{per:"쿨한 스릴형,거칠게 먼저 해 주고 먼저 조르며 사무실·들킬 곳을 좋아함",look:"청록 이너컬러 흑발 중단발,올리브색 눈,눈 밑 점",body:"근육질 · E컵 · 90-61-93",bd:[["Switch",88],["Primal(hunter)",86],["Exhibitionist",80],["Brat",72]],story:"기동대 순경 출신. 규칙대로만 사는 하루가 지루해 사직했다. 코스튬은 예전 근무복을 본뜬 것.",rel:"차유나와 입사 동기 단짝",tone:"툭툭 끊는 존댓말"}
+};
+const QL=["주도권","플레이","체위","반응","장소","횟수","경험","크기","차림"];
+function likes(s){return s.ans.map((a,i)=>`<li><span>${QL[i]}</span><b>${a.split("").map(v=>Q[i].o[L.indexOf(v)]).join(" · ")}</b></li>`).join("");}
+
 function pic(el,code,name){
   el.innerHTML=`<span class="mono">${name.slice(-2,-1)}</span>`;el.classList.remove("ok");
   const im=new Image();im.alt="";im.decoding="async";im.draggable=false;
@@ -435,7 +509,7 @@ document.getElementById("goRoom").onclick=()=>document.getElementById("room").sc
 
 /* ===== 매칭방 ===== */
 const FIT={A:"S",B:"P",C:"C"};
-const BAND=[[90,"처음 겪는 맞음","통제가 안 되고, 끝나면 다시 찾게 돼요."],[70,"몸이 먼저 반응해요","예상보다 빨리 무너지고, 직업적인 선이 흔들려요."],[40,"무난하게 맞아요","좋은 순간이 섞여요."],[0,"아직은 낯설어요","몸이 따로 놀고, 직업적인 연기가 섞여요."]];
+const BAND=[[90,"90~100%","처음 겪는 맞음. 통제가 안 되고 끝나면 다시 찾음"],[70,"70~89%","몸이 먼저 반응하고 빨리 무너지며 직업적 선이 흔들림"],[40,"40~69%","무난하게 맞고 좋은 순간이 섞임"],[0,"0~39%","몸이 따로 놀고 직업적인 연기가 섞임"]];
 function pctOf(s){return R?R.find(x=>x.s===s).p:null}
 function room(s){
   const p=pctOf(s);let q9=A[8][0];if(q9==="D"||!q9)q9=s.ans[8][0];const f=FIT[q9]||"S";
@@ -453,7 +527,7 @@ document.getElementById("toStaff").onclick=()=>document.getElementById("staff").
 /* ===== 직원 명부 ===== */
 const g8=document.getElementById("grid8");
 S.forEach((s,i)=>{const b=document.createElement("button");b.type="button";b.className="sc rv";b.dataset.k=s.k;b.style.setProperty("--c",s.c);b.style.transitionDelay=(i%4*.06)+"s";
-  b.innerHTML=`<span class="pic" style="--c:${s.c}"></span><span class="pct"></span><span class="cap"><b><span class="dot"></span>${s.n}</b><em>${s.r} · ${s.m}</em><span>${s.one}</span></span>`;
+  b.innerHTML=`<span class="pic" style="--c:${s.c}"></span><span class="pct"></span><span class="cap"><b><span class="dot"></span>${s.n}</b><em>${s.r} · ${s.m}</em><span>${X[s.k].per.split(",")[0]}</span></span>`;
   pic(b.querySelector(".pic"),s.k+"S2",s.n);b.onclick=()=>openS(s);g8.appendChild(b);});
 
 /* ===== 직원 패널 ===== */
@@ -465,9 +539,15 @@ function openS(s){
   document.getElementById("sName").textContent=s.n;
   fit.innerHTML=[["S","정장"],["P","사복"],["C",s.cos]].map(([f,t])=>`<button type="button" data-f="${f}">${t}</button>`).join("");
   fit.querySelectorAll("button").forEach(b=>b.onclick=()=>setFit(s,b.dataset.f));setFit(s,"S");
-  document.getElementById("sDl").innerHTML=`<dt>직급</dt><dd>${s.r}</dd><dt>나이</dt><dd>${s.a}</dd><dt>MBTI</dt><dd>${s.m}</dd><dt>키</dt><dd>${s.h}cm</dd><dt>이력</dt><dd>${s.hist}</dd><dt>코스튬</dt><dd>${s.cos}</dd>`;
+  const x=X[s.k];
+  document.getElementById("sDl").innerHTML=`<dt>직급</dt><dd>${s.r}</dd><dt>나이</dt><dd>${s.a}</dd><dt>MBTI</dt><dd>${s.m}</dd><dt>외형</dt><dd>${x.look.replace(/,/g,", ")}</dd><dt>체형</dt><dd>${x.body} · ${s.h}cm</dd><dt>코스튬</dt><dd>${s.cos}</dd><dt>말씨</dt><dd>${x.tone}</dd>`;
+  document.getElementById("sPer").textContent=x.per.replace(/,/g,", ")+".";
+  document.getElementById("sBd").innerHTML=x.bd.map(([n,v])=>`<li><span>${n}</span><i><b style="width:${v}%"></b></i><em>${v}%</em></li>`).join("");
+  document.getElementById("sLk").innerHTML=likes(s);
+  document.getElementById("sStory").textContent=x.story;
+  document.getElementById("sRel").textContent=x.rel;
   const p=pctOf(s),m=document.getElementById("sMatch");
-  if(p!=null){const b=BAND.find(x=>p>=x[0]);m.innerHTML=`<b>${p}%</b>당신과의 매칭률 · ${b[1]}`;m.classList.add("on")}else{m.innerHTML="";m.classList.remove("on")}
+  if(p!=null){const b=BAND.find(x=>p>=x[0]);m.innerHTML=`<b>${p}%</b>당신과의 매칭률 · ${b[2]}`;m.classList.add("on")}else{m.innerHTML="";m.classList.remove("on")}
   document.getElementById("sLine").textContent=`“${s.hi}”`;
   sheet.classList.add("open");sheet.setAttribute("aria-hidden","false");document.body.style.overflow="hidden";pn.scrollTop=0;document.getElementById("sx").focus();
 }
@@ -477,6 +557,12 @@ addEventListener("keydown",e=>{if(e.key==="Escape"&&sheet.classList.contains("op
 const stepS=n=>openS(S[(S.indexOf(cur)+n+S.length)%S.length]);
 document.getElementById("prev").onclick=()=>stepS(-1);document.getElementById("nextS").onclick=()=>stepS(1);
 
+
+/* ===== 회사: 비중·조직도 ===== */
+document.getElementById("wt").innerHTML=QL.map((n,i)=>`<li><span>Q${i+1}</span><span>${n}</span><i><b style="width:${W[i]*5}%"></b></i><em>${W[i]}</em></li>`).join("");
+(function(){const rows=[["A","G"],["D"],["C","H"],["B","E","F"]],lab={A:"실장",G:"팀장",D:"과장",C:"대리",H:"대리",B:"사원",E:"사원",F:"사원"};
+ const org=document.getElementById("org");org.innerHTML=rows.map(r=>`<div class="row">${r.map(k=>{const s=S.find(t=>t.k===k);return `<button type="button" data-k="${k}" style="--c:${s.c}"><span class="pic" style="--c:${s.c}"></span>${s.n}<small>${lab[k]}</small></button>`}).join("")}</div>`).join("");
+ org.querySelectorAll("button").forEach(b=>{const s=S.find(t=>t.k===b.dataset.k);pic(b.querySelector(".pic"),s.k+"S1",s.n);b.onclick=()=>openS(s);});})();
 /* ===== 크랙 버튼 ===== */
 ["cta","ctaRoom"].forEach(id=>{const c=document.getElementById(id);if(CRACK_URL){c.href=CRACK_URL}else{c.setAttribute("aria-disabled","true");c.textContent="곧 문을 엽니다";c.addEventListener("click",e=>e.preventDefault())}});
 
