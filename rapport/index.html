@@ -340,6 +340,15 @@ footer p{margin:0 0 4px}
   .wb{padding-bottom:28px}
   .flow li{grid-template-columns:72px minmax(0,1fr)}
 }
+.bgm{position:fixed;z-index:120;bottom:clamp(12px,2vw,22px);right:clamp(12px,2vw,22px);width:46px;height:46px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(21,23,28,.15);background:rgba(255,255,255,.85);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:var(--ink);padding:0}
+.bgm[hidden]{display:none}
+.bgm i{display:flex;gap:3px;align-items:flex-end;height:16px}
+.bgm i b{width:3px;background:var(--hot);border-radius:2px;height:30%;animation:eq 1s ease-in-out infinite}
+.bgm i b:nth-child(2){animation-delay:.2s}.bgm i b:nth-child(3){animation-delay:.4s}
+@keyframes eq{50%{height:100%}}
+.bgm .mute{display:none;width:22px;height:22px}
+.bgm.off i{display:none}.bgm.off .mute{display:block}
+.snd{display:block;margin-top:6px}
 </style>
 </head>
 <body class="locked">
@@ -353,7 +362,7 @@ footer p{margin:0 0 4px}
     <div class="mark">RAPPORT</div>
     <p class="tag">회원제 · 성향 매칭</p>
     <button class="go" id="enter" type="button">문 열고 들어가기</button>
-    <p class="fine"><b>19세 이상</b> · 등장인물은 모두 성인이며 이야기는 허구입니다<span id="guestG"></span></p>
+    <p class="fine"><b>19세 이상</b> · 등장인물은 모두 성인이며 이야기는 허구입니다<span id="guestG"></span><span class="snd" id="sndNote" hidden>♪ 문이 열리면 배경음악이 흘러요</span></p>
   </div>
 </div>
 
@@ -519,6 +528,9 @@ footer p{margin:0 0 4px}
   <p>라포르와 이 페이지의 인물·단체는 모두 허구이며 실제와 관계없습니다. 이미지 무단 저장·사용을 금합니다.</p>
 </div></footer>
 
+<button class="bgm" id="bgm" type="button" hidden aria-pressed="true" aria-label="배경음악 끄기" title="배경음악 끄기"><i aria-hidden="true"><b></b><b></b><b></b></i><svg class="mute" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+<audio id="bgmAudio" loop preload="none"></audio>
+
 <!-- 직원 패널 -->
 <div class="sheet" id="sheet" aria-hidden="true">
   <div class="pane" role="dialog" aria-modal="true" aria-labelledby="sName">
@@ -544,6 +556,8 @@ footer p{margin:0 0 4px}
 /* ===== 설정 ===== */
 const REPO = "15";
 const CRACK_URL = "";   // 크랙 작품 주소(비어 있으면 '곧 문을 엽니다')
+const BGM_LOCAL = "";          // 같은 폴더에 곡 파일을 올리면 "bgm.mp3"처럼 적기(있으면 이걸 먼저)
+const BGM = "https://cdn.pixabay.com/audio/2026/11/05/audio_66530fb98b.mp3"; // Sensual Lounge (StudioKolomna, Pixabay) — 후보는 bgm.html
 const COUNT_KEY = "hapaegi_site_rapport_guest";
 const IMG = c => `https://raw.githubusercontent.com/hapaegi-code/${REPO}/refs/heads/main/${c}.webp`;
 
@@ -728,9 +742,17 @@ document.getElementById("wt").innerHTML=QL.map((n,i)=>`<li><span>Q${i+1}</span><
 /* ===== 크랙 버튼 ===== */
 ["cta","ctaRoom"].forEach(id=>{const c=document.getElementById(id);if(CRACK_URL){c.href=CRACK_URL}else{c.setAttribute("aria-disabled","true");c.textContent="곧 문을 엽니다";c.addEventListener("click",e=>e.preventDefault())}});
 
+/* ===== 배경음악 ===== */
+const bgm=document.getElementById("bgm"),au=document.getElementById("bgmAudio");
+if(BGM_LOCAL||BGM)document.getElementById("sndNote").hidden=false;
+function bgmSet(on){bgm.classList.toggle("off",!on);bgm.setAttribute("aria-pressed",on);const t=on?"배경음악 끄기":"배경음악 켜기";bgm.setAttribute("aria-label",t);bgm.title=t;}
+function bgmStart(){const srcs=[BGM_LOCAL,BGM].filter(Boolean);if(!srcs.length)return;au.volume=.45;bgm.hidden=false;let k=0;
+  const next=()=>{if(k>=srcs.length){bgm.hidden=true;return}au.src=srcs[k++];au.play().then(()=>bgmSet(true)).catch(e=>{if(e&&e.name==="NotAllowedError")bgmSet(false)})};
+  au.onerror=next;next();}
+bgm.addEventListener("click",()=>{if(au.paused){au.play().then(()=>bgmSet(true)).catch(()=>{})}else{au.pause();bgmSet(false)}});
 /* ===== 입장 ===== */
 const gate=document.getElementById("gate");
-document.getElementById("enter").onclick=()=>{gate.classList.add("open");setTimeout(()=>{gate.classList.add("gone");document.body.classList.remove("locked");},matchMedia("(prefers-reduced-motion:reduce)").matches?0:1100);};
+document.getElementById("enter").onclick=()=>{gate.classList.add("open");bgmStart();setTimeout(()=>{gate.classList.add("gone");document.body.classList.remove("locked");},matchMedia("(prefers-reduced-motion:reduce)").matches?0:1100);};
 draw();
 
 /* ===== 나타나기 ===== */
