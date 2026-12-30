@@ -791,7 +791,12 @@ document.getElementById("wt").innerHTML=QL.map((n,i)=>`<li><span>Q${i+1}</span><
  org.querySelectorAll("button").forEach(b=>{const s=S.find(t=>t.k===b.dataset.k);pic(b.querySelector(".pic"),s.k+"S1",s.n,PROF(s.k));b.onclick=()=>openS(s);});})();
 (function(){const f=document.getElementById("faces");S.forEach(s=>{const e=document.createElement("span");e.className="pic av";e.style.setProperty("--c",s.c);e.title=s.n;f.appendChild(e);pic(e,s.k+"S2",s.n,PROF(s.k));});})();
 /* ===== 크랙 버튼 ===== */
-["cta","ctaRoom"].forEach(id=>{const c=document.getElementById(id);if(CRACK_URL){c.href=CRACK_URL}else{c.setAttribute("aria-disabled","true");c.textContent="곧 문을 엽니다";c.addEventListener("click",e=>e.preventDefault())}});
+const OPEN_AT=Date.parse("2026-12-30T18:00:00+09:00");   // 이 시각(한국 시간)부터 크랙 버튼이 열림
+["cta","ctaRoom"].forEach(id=>{const c=document.getElementById(id),label=c.textContent;
+  const lock=t=>{c.removeAttribute("href");c.setAttribute("aria-disabled","true");c.textContent=t};
+  const set=()=>{if(!CRACK_URL)return lock("곧 문을 엽니다");if(Date.now()<OPEN_AT){lock("오늘 18:00 문을 엽니다");return setTimeout(set,Math.min(OPEN_AT-Date.now()+500,60000))}
+    c.href=CRACK_URL;c.removeAttribute("aria-disabled");c.textContent=label;};
+  c.addEventListener("click",e=>{if(c.getAttribute("aria-disabled")==="true")e.preventDefault()});set();});
 
 /* ===== 배경음악 ===== */
 const bgm=document.getElementById("bgm"),au=document.getElementById("bgmAudio");
