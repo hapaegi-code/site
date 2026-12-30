@@ -273,13 +273,40 @@ footer p{margin:0 0 4px}
 
 /* 업계 속 라포르 */
 .mkt{margin-top:22px}
-.mk3{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) minmax(0,1fr);gap:12px;align-items:stretch}
-.firm{border:1px solid #e3e6ea;border-radius:12px;padding:18px 18px 16px;background:#f7f8fa}
-.firm b{display:block;font-family:var(--serif);font-weight:700;font-size:21px}
-.firm em{display:block;font-style:normal;font-size:12px;color:var(--mute);margin:2px 0 10px}
-.firm p{margin:0;font-size:14px;line-height:1.65}
-.firm.me{background:var(--ink);color:#eef0f3;border-color:var(--ink);transform:translateY(-6px);box-shadow:0 30px 50px -30px rgba(16,18,22,.55)}
-.firm.me em{color:#9aa1ad}.firm.me q{display:block;margin-top:12px;font-family:var(--serif);color:var(--hot2);quotes:"‘" "’"}
+.mk3{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) minmax(0,1fr);gap:16px;align-items:center}
+.firm{position:relative;border-radius:12px;padding:18px;overflow:hidden}
+.firm .txt{margin:12px 0 0;font-size:13.5px;line-height:1.6}.firm .txt strong{display:block;font-size:14.5px}
+/* 에덴: 싸구려 광고 전단 */
+.eden{background:#ffe23d;color:#1a1300;border:3px solid #e3141b;font-family:var(--sans)}
+.eden .ad{position:absolute;top:10px;right:10px;font-size:10px;font-weight:800;background:#1a1300;color:#ffe23d;padding:1px 5px;border-radius:3px}
+.eden .logo{display:block;font-weight:900;font-size:30px;letter-spacing:-.04em;color:#e3141b;line-height:1;font-style:italic}
+.eden .logo i{font-size:13px;color:#1a1300;margin-left:6px;font-style:normal;letter-spacing:0}
+.eden .slog{margin:6px 0 10px;font-weight:900;font-size:17px}
+.eden .cat{display:grid;grid-template-columns:repeat(6,1fr);gap:3px}
+.eden .cat span{aspect-ratio:3/4;background:linear-gradient(#d8d2b0,#bdb48a);font-size:7px;font-weight:700;color:#5b5326;display:flex;align-items:flex-end;justify-content:center;padding-bottom:2px}
+.eden .tag{display:inline-block;margin-top:10px;background:#e3141b;color:#fff;font-weight:900;font-size:13px;padding:3px 10px;transform:rotate(-4deg);border-radius:3px}
+/* 라포르: 검은 유리, 얼굴 */
+.firm.me{background:linear-gradient(160deg,#1b1d23,#0c0d10);color:#eef0f3;padding:30px 28px;box-shadow:0 40px 70px -34px rgba(16,18,22,.75),inset 0 1px 0 rgba(255,255,255,.08);transform:scale(1.03)}
+.me .logo{display:block;font-family:var(--serif);font-weight:500;font-size:clamp(26px,2.6vw,34px);letter-spacing:.32em}
+.me em{display:block;font-style:normal;font-size:12px;color:#8d94a0;margin:6px 0 18px}
+.faces{display:flex;flex-wrap:wrap;gap:6px}
+.faces .pic{width:44px;height:44px;border-radius:50%;box-shadow:0 0 0 2px var(--c)}
+.me .txt{font-size:15px}.me .txt strong{display:inline;color:#fff;font-size:inherit}
+.kpi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:16px 0 0}
+.kpi div{border:1px solid rgba(255,255,255,.12);border-radius:8px;padding:10px 8px}
+.kpi dt{font-size:11px;color:#8d94a0}.kpi dd{margin:2px 0 0;font-family:var(--serif);font-size:16px}
+.kpi .hot{border-color:var(--hot);background:rgba(224,51,95,.12)}.kpi .hot dd{color:var(--hot2);font-weight:700}
+.me q{display:block;margin-top:16px;font-family:var(--serif);font-size:17px;color:var(--hot2);quotes:"‘" "’"}
+/* 핏매치: 흔한 앱 */
+.fm{background:#f3f0ff;border:1px solid #ddd4ff;color:#2b2350}
+.phone{background:linear-gradient(150deg,#7b5cff,#33d1b4);border-radius:18px;padding:12px;color:#fff}
+.phone .pb{display:flex;justify-content:space-between;align-items:center;font-size:10px;opacity:.95}
+.fm .logo{font-family:system-ui,sans-serif;font-weight:800;font-size:18px;letter-spacing:-.03em;text-transform:lowercase}
+.phone .qq{margin:12px 0 10px;background:#fff;color:#2b2350;border-radius:12px;padding:10px;font-weight:700;font-size:13px}
+.phone .sw{display:flex;justify-content:space-between;font-size:11.5px;font-weight:700}
+.phone .sw span{background:rgba(255,255,255,.22);border-radius:99px;padding:4px 10px}
+.phone .ld{margin:10px 0 0;font-size:11px;text-align:center;opacity:.9}
+.fm .warn{margin:10px 0 0;font-size:12.5px;color:#b0244a;background:#fff;border-left:3px solid #b0244a;padding:6px 8px;line-height:1.5}
 .pos{margin:22px 0 0;padding:0;list-style:none;display:grid;gap:12px}
 .pos li{display:grid;grid-template-columns:70px minmax(0,1fr);gap:14px;align-items:center;font-size:13px}
 .pos li>span{color:var(--mute)}
@@ -334,7 +361,7 @@ footer p{margin:0 0 4px}
 .pens li span{color:#555b66}
 @media (max-width:860px){
   .mk3,.lg,.vs,.wb .grid2,.pens{grid-template-columns:minmax(0,1fr)}
-  .firm.me{transform:none}
+  .firm.me{transform:none;order:-1}
   .wb .cols{grid-template-columns:repeat(2,minmax(0,1fr))}
   .memo{width:auto;margin-left:0}
   .wb{padding-bottom:28px}
@@ -435,9 +462,32 @@ footer p{margin:0 0 4px}
   <div class="card mkt rv"><h3>업계 속 라포르</h3>
     <p class="fx" style="margin:-6px 0 18px">강남·청담에만 같은 업종 회사가 수십 곳. 업계에선 라포르를 이렇게 불러요.</p>
     <div class="mk3">
-      <div class="firm"><b>에덴</b><em>업계 1위 대형 체인</em><p>직원 수십 명을 사진 카탈로그로 고르게 해요. 광고가 많고, 싸고, 빨라요.</p></div>
-      <div class="firm me"><b>라포르</b><em>직원 8명 · 오피스텔 한 층</em><p>사진 대신 조사서로 고릅니다. 매출은 5위권 밖, 가격은 최상위, 재지명률은 업계 1위.</p><q>작은데, 한 번 가면 못 끊는 곳</q></div>
-      <div class="firm"><b>핏매치</b><em>앱 기반 신생 업체</em><p>라포르의 조사서를 흉내 냈어요. 설문을 빼내려고 고객인 척 사람을 보낸다는 말이 돌아요.</p></div>
+      <div class="firm eden">
+        <span class="ad">AD</span>
+        <b class="logo">EDEN<i>에덴</i></b>
+        <p class="slog">오늘 밤 바로 매칭!</p>
+        <div class="cat" aria-hidden="true"><span>No.01</span><span>No.02</span><span>No.03</span><span>No.04</span><span>No.05</span><span>No.06</span><span>No.07</span><span>No.08</span><span>No.09</span><span>No.10</span><span>No.11</span><span>No.12</span></div>
+        <p class="txt"><strong>업계 1위 대형 체인</strong>직원 수십 명을 사진 카탈로그로 골라요. 광고가 많고, 싸고, 빨라요.</p>
+        <span class="tag">최저가</span>
+      </div>
+      <div class="firm me">
+        <b class="logo">RAPPORT</b>
+        <em>간판 없음 · 강남 오피스텔 17층 · 직원 8명</em>
+        <div class="faces" id="faces"></div>
+        <p class="txt">사진 대신 <strong>조사서</strong>로 고릅니다.</p>
+        <dl class="kpi"><div><dt>매출</dt><dd>5위권 밖</dd></div><div><dt>가격</dt><dd>최상위</dd></div><div class="hot"><dt>재지명률</dt><dd>업계 1위</dd></div></dl>
+        <q>작은데, 한 번 가면 못 끊는 곳</q>
+      </div>
+      <div class="firm fm">
+        <div class="phone">
+          <div class="pb"><b class="logo">fitmatch</b><span>●●○</span></div>
+          <p class="qq">Q1. 침대 위 당신은? 🔥</p>
+          <div class="sw"><span>👈 아니요</span><span>예 👉</span></div>
+          <p class="ld">3분이면 끝! 성향 매칭</p>
+        </div>
+        <p class="txt"><strong>앱 기반 신생 업체</strong>라포르의 조사서를 흉내 냈어요.</p>
+        <p class="warn">설문을 빼내려고 고객인 척 사람을 보낸다는 말이 돌아요.</p>
+      </div>
     </div>
     <ul class="pos" aria-label="업계 안의 위치">
       <li><span>규모</span><div class="track"><small class="lo">작음</small><small class="hi">큼</small><i class="me" style="left:9%">라포르</i><i style="left:32%">핏매치</i><i style="left:91%">에덴</i></div></li>
@@ -739,6 +789,7 @@ document.getElementById("wt").innerHTML=QL.map((n,i)=>`<li><span>Q${i+1}</span><
 (function(){const rows=[["A","G"],["D"],["C","H"],["B","E","F"]],lab={A:"실장",G:"팀장",D:"과장",C:"대리",H:"대리",B:"사원",E:"사원",F:"사원"};
  const org=document.getElementById("org");org.innerHTML=rows.map(r=>`<div class="row">${r.map(k=>{const s=S.find(t=>t.k===k);return `<button type="button" data-k="${k}" style="--c:${s.c}"><span class="pic" style="--c:${s.c}"></span>${s.n}<small>${lab[k]}</small></button>`}).join("")}</div>`).join("");
  org.querySelectorAll("button").forEach(b=>{const s=S.find(t=>t.k===b.dataset.k);pic(b.querySelector(".pic"),s.k+"S1",s.n,PROF(s.k));b.onclick=()=>openS(s);});})();
+(function(){const f=document.getElementById("faces");S.forEach(s=>{const e=document.createElement("span");e.className="pic av";e.style.setProperty("--c",s.c);e.title=s.n;f.appendChild(e);pic(e,s.k+"S2",s.n,PROF(s.k));});})();
 /* ===== 크랙 버튼 ===== */
 ["cta","ctaRoom"].forEach(id=>{const c=document.getElementById(id);if(CRACK_URL){c.href=CRACK_URL}else{c.setAttribute("aria-disabled","true");c.textContent="곧 문을 엽니다";c.addEventListener("click",e=>e.preventDefault())}});
 
