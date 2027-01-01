@@ -42,6 +42,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 .ph.ok>img:not(.back){opacity:1}
 .ph .mono{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--disp);font-size:clamp(48px,7vw,96px);color:rgba(255,255,255,.35)}
 .ph.ok .mono{display:none}
+.ph.opt{display:none}.ph.opt.ok{display:block}
 
 /* ───────── 입장: 봉투 ───────── */
 #gate{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:20px;background:radial-gradient(120% 90% at 50% 15%,#fffdf7,#e8e0cf);transition:opacity .9s,visibility .9s}
@@ -192,6 +193,7 @@ body.under .top,body.dropping .top{transform:translateY(-110%)}
 /* 제단 */
 .altar{min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;background:linear-gradient(var(--paper),#fffdf8 40%);padding:80px 18px}
 body.sealed #fall,body.sealed #nest,body.sealed footer{display:none}
+.altar{position:relative;isolation:isolate}.altbg{position:absolute!important;inset:0;z-index:-1;--pos:50% 60%}.altbg::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(247,243,234,.55),rgba(255,253,248,.9) 70%)}
 .altar .h2{margin-bottom:12px}
 .altar .lead{max-width:28em;color:#524a3f}
 .vow{margin-top:18px;min-height:58px;padding:0 40px;border:0;background:var(--ink);color:#fff;font-size:18px;border-radius:2px;letter-spacing:.04em}
@@ -298,6 +300,7 @@ body.landed .fall{animation:sh .45s}
 .relics .head{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:end;margin-bottom:26px}
 .crime{font-size:14px;padding:10px 14px;border:1px solid #3a2a2a;background:#1a1214;color:#e7c9c9}
 .crime b{color:#ff9a9a}
+.relicpic{aspect-ratio:21/9;margin-bottom:16px;border:1px solid var(--cline);--pos:50% 50%}
 .letters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .lt{border:0;text-align:left;padding:0;border-radius:2px;min-height:270px;display:flex;flex-direction:column;font-family:var(--body);color:#3a3024;background:#efe6d2;transition:transform .3s var(--ease)}
 .lt:hover{transform:translateY(-3px) rotate(-.4deg)}
@@ -340,6 +343,7 @@ body.landed .fall{animation:sh .45s}
 .start .head{text-align:center;margin-bottom:34px}
 .doors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .door{background:var(--cave2);border:1px solid #2a3a52;padding:26px;display:flex;flex-direction:column;gap:12px}
+.dpic{aspect-ratio:16/9;margin:-26px -26px 6px;--pos:50% 50%}
 .door .when{font-size:13px;color:var(--beam)}
 .door h3{font-size:28px}
 .door blockquote{margin:0;font-family:var(--body);font-size:17px;line-height:1.85;color:#e6e9ef;border-left:2px solid #3a4a62;padding-left:14px}
@@ -417,7 +421,7 @@ footer a{color:#c3ccd9}
 <section class="cover" id="cover"><div class="wrap">
   <div class="rv" style="position:relative">
     <svg class="vine a" viewBox="0 0 150 150" aria-hidden="true"><path d="M10 140 C30 90 60 60 140 14" stroke="#8e9b84" stroke-width="1.4" fill="none"/><g fill="#fff" stroke="#d9cdb2" stroke-width=".8"><circle cx="40" cy="96" r="7"/><circle cx="70" cy="66" r="9"/><circle cx="104" cy="38" r="7"/><circle cx="58" cy="80" r="4"/></g><g fill="#e6cd8c"><circle cx="40" cy="96" r="2"/><circle cx="70" cy="66" r="2.6"/><circle cx="104" cy="38" r="2"/></g><path d="M50 88c-8-2-14 2-16 8 8 2 14-2 16-8zM86 52c-8-2-14 2-16 8 8 2 14-2 16-8z" fill="#a9b59f"/></svg>
-    <div class="frame"><div class="ph" id="coverPic" data-img="DS2" data-local="img/cover.webp" style="--pos:50% 20%"><span class="mono">셀린</span></div><p class="cap">셀린, 헤일벤의 봄</p></div>
+    <div class="frame"><div class="ph" id="coverPic" data-img="W1,DS2" style="--pos:50% 20%"><span class="mono">셀린</span></div><p class="cap">셀린, 헤일벤의 봄</p></div>
     <svg class="vine b" viewBox="0 0 150 150" aria-hidden="true"><path d="M10 140 C30 90 60 60 140 14" stroke="#8e9b84" stroke-width="1.4" fill="none"/><g fill="#fff" stroke="#d9cdb2" stroke-width=".8"><circle cx="40" cy="96" r="7"/><circle cx="70" cy="66" r="9"/><circle cx="104" cy="38" r="7"/></g><g fill="#e6cd8c"><circle cx="40" cy="96" r="2"/><circle cx="70" cy="66" r="2.6"/><circle cx="104" cy="38" r="2"/></g></svg>
   </div>
   <div class="rv">
@@ -460,8 +464,8 @@ footer a{color:#c3ccd9}
 
 <section class="sec bride" id="bride"><div class="wrap">
   <div class="veilbox rv" id="veilbox">
-    <div class="ph" data-img="DS2" style="--pos:50% 20%"><span class="mono">셀린</span></div>
-    <div class="ph cold" data-img="DS19" style="--pos:50% 20%"><span class="mono">셀린</span></div>
+    <div class="ph" data-img="W2,DS2" style="--pos:50% 20%"><span class="mono">셀린</span></div>
+    <div class="ph cold" data-img="W3,DS19" style="--pos:50% 20%"><span class="mono">셀린</span></div>
     <span class="edge"></span>
   </div>
   <div class="rv">
@@ -545,7 +549,7 @@ footer a{color:#c3ccd9}
   </div>
 </div></section>
 
-<section class="altar" id="altar">
+<section class="altar" id="altar"><div class="ph opt altbg" data-img="W4" aria-hidden="true"></div>
   <p class="kicker">참석</p>
   <h2 class="h2">산 정상, 제단 앞</h2>
   <p class="lead">흰 꽃길 끝, 절벽을 등진 낡은 제단. 셀린이 <span data-n>당신</span>의 손을 꼭 쥐고 있습니다.</p>
@@ -639,6 +643,7 @@ footer a{color:#c3ccd9}
 <section class="sec relics" id="relics"><div class="wrap">
   <div class="head rv"><div><p class="kicker">카엘라의 유품 상자</p><h2 class="h2">살리지 못한 이들</h2><p class="muted" style="margin:12px 0 0;font-family:var(--body)">반지, 편지, 일기. 카엘라는 사람마다 따로 묶어 상자에 넣어 두었다. 편지를 눌러 펼쳐 보세요.</p></div>
     <div class="crime" id="crime" aria-live="polite">📜 밝혀진 죄 · <b>없음</b></div></div>
+  <div class="ph opt relicpic rv" data-img="W6" aria-hidden="true"></div>
   <div class="letters rv" id="letters">
     <button class="lt" type="button"><div class="e"><span class="to">사랑하는 셀린에게</span><span>봉투 모서리가 물에 번졌다</span><span class="ring">함께 묶인 것 · 은반지 하나</span></div><div class="o">셀린, 내일이면 당신 고향의 산에 오르는군요. 항구에서 처음 만난 날, 당신이 내 손등을 엄지로 쓸어 주던 게 아직도 기억나요. 짐은 마을 분들이 맡아 주신대요. 이 편지는 맹세가 끝나면 당신에게 주려고 써요.<p class="sig">오웬</p></div></button>
     <button class="lt" type="button"><div class="e"><span class="to">나의 셀린에게</span><span>글씨가 반듯하고 단정하다</span><span class="ring">함께 묶인 것 · 낡은 일기장</span></div><div class="o">혼례 전날 밤, 사당 앞을 지나다 당신과 무녀님이 속삭이는 걸 봤어요. 무슨 얘기였는지 묻지 않을게요. 당신이 나를 보고 웃었으니까. 내일 산 위에서, 당신 손을 꼭 잡고 있을게요.<p class="sig">라일</p></div></button>
@@ -677,10 +682,10 @@ footer a{color:#c3ccd9}
 <section class="sec start" id="start"><div class="wrap">
   <div class="head rv"><p class="kicker">이야기 시작</p><h2 class="h2">어디서 시작할까</h2><p class="muted" style="margin-top:10px">두 개의 프롤로그. 같은 산, 같은 4월 12일.</p></div>
   <div class="doors">
-    <article class="door rv"><span class="when">프롤로그 ② · 첫해 4월 12일</span><h3>밀쳐지는 순간</h3>
+    <article class="door rv"><div class="ph opt dpic" data-img="W7" aria-hidden="true"></div><span class="when">프롤로그 ② · 첫해 4월 12일</span><h3>밀쳐지는 순간</h3>
       <blockquote>“고마워요. 여기까지 와 줘서.”<br>셀린이 손을 꼭 쥐었다. 그리고, 놓았다.</blockquote>
       <p>지하 호수에 떨어져 살아남은 직후, 물가에서 시작한다. 어둠 속 숨소리의 주인을 누구부터 어떻게 만날지는 당신의 움직임에 달렸다. 정해진 목표는 없다.</p></article>
-    <article class="door rv"><span class="when">프롤로그 ① · 이듬해 4월 12일</span><h3>1년 뒤, 새 신랑</h3>
+    <article class="door rv"><div class="ph opt dpic" data-img="W8" aria-hidden="true"></div><span class="when">프롤로그 ① · 이듬해 4월 12일</span><h3>1년 뒤, 새 신랑</h3>
       <blockquote>행렬의 맨 앞은 흰 베일의 무녀. 그 뒤로 베일을 쓴 신부가 낯선 남자의 팔짱을 끼고 올라왔다.</blockquote>
       <p>이미 용의 가족이 된 당신이 제단 뒤 바위 그늘에서 본다. 신랑을 구할지, 셀린 앞에 나설지, 지켜볼지는 당신이 정한다.</p></article>
   </div>
@@ -712,7 +717,7 @@ const WEDDING = "2027-04-12T11:00:00+09:00";
 const IMG = c => `https://raw.githubusercontent.com/hapaegi-code/${REPO}/refs/heads/main/${c}.webp`;
 const pad = c => c.replace(/^([A-Z]+)(\d)$/, "$10$2"); // AP1 → AP01 도 시도
 function setPic(el, code, local) {
-  const srcs = [local, IMG(code), pad(code) !== code ? IMG(pad(code)) : ""].filter(Boolean);
+  const srcs = [local, ...code.split(",").map(c => IMG(c.trim()))].filter(Boolean);
   const want = srcs.join("|"); el.dataset.want = want; el.classList.remove("ok");
   let im = el.querySelector(":scope>img:not(.back)"); if (!im) { im = new Image(); im.alt = ""; im.draggable = false; el.prepend(im); }
   let i = 0; const next = () => { if (el.dataset.want !== want) return; if (i < srcs.length) im.src = srcs[i++]; };
@@ -724,7 +729,7 @@ document.querySelectorAll("img.back[data-img2]").forEach(im => {
   const c = im.dataset.img2, s = [IMG(c), IMG(pad(c))]; let i = 0;
   im.onload = () => im.classList.add("ok"); im.onerror = () => { if (i < s.length) im.src = s[i++]; }; im.src = s[i++]; im.draggable = false;
 });
-(() => { const im = document.getElementById("caveImg"); im.onload = () => document.getElementById("caveBg").classList.add("ok"); im.src = "img/nest.webp"; })();
+(() => { const im = document.getElementById("caveImg"); im.onload = () => document.getElementById("caveBg").classList.add("ok"); const s2 = ["img/nest.webp", IMG("W5")]; let k = 0; im.onerror = () => { if (k < s2.length) im.src = s2[k++]; }; im.src = s2[k++]; })();
 document.addEventListener("contextmenu", e => { if (e.target.closest(".ph,.bg")) e.preventDefault(); });
 document.addEventListener("dragstart", e => { if (e.target.tagName === "IMG") e.preventDefault(); });
 
