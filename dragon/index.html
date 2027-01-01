@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>셀린 · 혼례에 초대합니다 — 헤일벤</title>
+<meta name="description" content="헤일벤 마을의 봄 혼례제 안내. 산 정상 제단에서 맹세를 올립니다. (크랙 스토리 「용의 제물」 세계관 소개 페이지)">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Song+Myung&family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* 마을: 종이·금박·흰 꽃의 모바일 청첩장 / 둥지: 빛기둥·물빛·용의 눈 */
+:root{
+  --paper:#f7f3ea;--paper2:#efe8da;--card:#fffdf8;--ink:#2b2721;--soft:#6e665a;--line:#e3dac6;
+  --gold:#b98d3e;--gold2:#e6cd8c;--sage:#8e9b84;--blush:#e9c9c0;--celine:#c79a3c;--isolde:#d98aa0;
+  --night:#070a10;--cave:#0f1520;--cave2:#162031;--cline:#223049;--beam:#f3d38a;--moss:#7fd8f0;--cink:#e6e9ef;--cdim:#93a0b4;
+  --kae:#e9b44c;--lis:#d9485a;--eld:#e08a3a;
+  --disp:"Song Myung","Gowun Batang",serif;--body:"Gowun Batang","Noto Serif KR",serif;--ui:"IBM Plex Sans KR","Apple SD Gothic Neo",sans-serif;
+  --ease:cubic-bezier(.22,.8,.2,1)
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.75 var(--body);word-break:keep-all;overflow-wrap:break-word;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--disp);font-weight:400;line-height:1.2;margin:0;letter-spacing:-.01em;text-wrap:balance}
+p{margin:0 0 .9em}
+img{display:block;max-width:100%;-webkit-user-drag:none;user-select:none}
+button{font:inherit;cursor:pointer;color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.wrap{width:min(1120px,100% - 2*max(5vw,18px));margin:0 auto}
+.narrow{width:min(640px,100% - 2*max(5vw,18px));margin:0 auto}
+.sec{padding:clamp(72px,10vw,130px) 0}
+.kicker{font:500 13px/1 var(--ui);letter-spacing:.08em;color:var(--gold);margin:0 0 14px}
+.h2{font-size:clamp(30px,4.4vw,48px)}
+.muted{color:var(--soft)}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.rv{opacity:1;transform:none}}
+
+/* 그림 자리: 저장소 그림이 있으면 뜨고, 없으면 색과 이름 */
+.ph{position:relative;overflow:hidden;background:var(--phbg,#e9e1cf)}
+.ph>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--pos,50% 18%);opacity:0;transition:opacity .6s}
+.ph.ok>img:not(.back){opacity:1}
+.ph .mono{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--disp);font-size:clamp(48px,7vw,96px);color:rgba(255,255,255,.35)}
+.ph.ok .mono{display:none}
+
+/* ───────── 입장: 봉투 ───────── */
+#gate{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:20px;background:radial-gradient(120% 90% at 50% 15%,#fffdf7,#e8e0cf);transition:opacity .9s,visibility .9s}
+#gate.gone{opacity:0;visibility:hidden}
+.env{position:relative;width:min(420px,100%);aspect-ratio:1.45;perspective:1200px}
+.env .back{position:absolute;inset:0;background:#efe3c9;border-radius:4px;box-shadow:0 30px 60px -28px rgba(90,70,30,.45)}
+.env .letter{position:absolute;left:6%;right:6%;top:8%;max-height:86%;overflow:hidden;background:var(--card);border:1px solid var(--line);border-radius:2px;padding:22px 22px 18px;text-align:center;transition:transform 1s var(--ease) .35s;z-index:1;display:flex;flex-direction:column;justify-content:flex-start}
+.env .front{position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(to top right,#eadcbc 50%,transparent 50.2%) left/50.1% 100% no-repeat,linear-gradient(to top left,#e4d5b2 50%,transparent 50.2%) right/50.1% 100% no-repeat;border-radius:4px}
+.env .flap{position:absolute;left:0;right:0;top:0;height:58%;z-index:3;transform-origin:top;transition:transform .7s var(--ease),z-index 0s .35s;background:linear-gradient(to bottom,#e7d8b6,#dcc9a0);clip-path:polygon(0 0,100% 0,50% 100%);border-radius:4px 4px 0 0}
+.wax{position:absolute;left:50%;top:50%;width:68px;height:68px;margin:-34px 0 0 -34px;z-index:4;border:0;border-radius:50%;background:radial-gradient(circle at 35% 30%,#d9b35f,#a87a2c 70%);box-shadow:0 4px 10px rgba(80,50,10,.35),inset 0 -3px 6px rgba(0,0,0,.2);display:grid;place-items:center;transition:transform .5s var(--ease),opacity .4s}
+.wax svg{width:38px;height:38px}
+.wax:hover{transform:scale(1.06)}
+.env.open .flap{transform:rotateX(180deg);z-index:0}
+.env.open .wax{opacity:0;transform:scale(.6);pointer-events:none}
+.env.open .letter{transform:translateY(-34%);z-index:5;max-height:none;overflow:visible;box-shadow:0 30px 60px -30px rgba(90,70,30,.4)}
+.gate-hint{position:absolute;left:0;right:0;bottom:calc(-1 * clamp(70px,10vh,96px));text-align:center;font:14px var(--ui);color:var(--soft)}
+.env.open .gate-hint{opacity:0}
+.letter h1{font-size:24px;margin-bottom:4px}
+.letter .sub{font-size:14px;color:var(--soft);margin-bottom:12px;line-height:1.6}
+.letter input{width:100%;font:16px var(--body);padding:10px 12px;border:1px solid var(--line);background:var(--paper);text-align:center;border-radius:2px}
+.letter .go{margin-top:10px;width:100%;min-height:46px;border:0;background:var(--ink);color:#fff;border-radius:2px;font-size:15px}
+.letter .skip{background:none;border:0;color:var(--soft);font:13px var(--ui);text-decoration:underline;min-height:40px}
+.gate-fine{position:fixed;left:0;right:0;bottom:16px;text-align:center;font:12px/1.6 var(--ui);color:#9a8f7e;padding:0 16px}
+.gate-fine b{display:inline-block;border:1px solid #b9ad97;border-radius:3px;padding:0 5px;margin-right:6px;color:#7a6f5e;font-weight:600}
+
+/* ───────── 마을 ───────── */
+.top{position:sticky;top:0;z-index:30;background:rgba(247,243,234,.9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);transition:transform .35s}
+body.under .top,body.dropping .top{transform:translateY(-110%)}
+.top .wrap{display:flex;align-items:center;gap:18px;height:58px}
+.brand{font-family:var(--disp);font-size:20px;text-decoration:none;color:var(--ink);display:flex;gap:8px;align-items:center;flex:none}
+.brand i{font-style:normal;font:12px var(--ui);color:var(--soft)}
+.nav{margin-left:auto;display:flex;gap:18px;font:14px var(--ui);overflow-x:auto;scrollbar-width:none}
+.nav a{color:var(--soft);text-decoration:none;white-space:nowrap;flex:none}
+.nav a:hover{color:var(--ink)}
+.nav a.alt{color:var(--gold)}
+
+/* 표지 */
+.cover{position:relative;padding:clamp(34px,6vw,70px) 0 clamp(60px,8vw,100px);overflow:hidden}
+.cover .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,6vw,80px);align-items:center}
+.frame{position:relative;padding:14px;background:var(--card);border:1px solid var(--line);box-shadow:0 40px 80px -50px rgba(90,70,30,.55)}
+.frame::after{content:"";position:absolute;inset:6px;border:1px solid #efe4cc;pointer-events:none}
+.frame .ph{aspect-ratio:4/5;--phbg:linear-gradient(160deg,#f4e8cc,#dcc59a)}
+.frame .cap{font:13px var(--ui);color:var(--soft);text-align:center;margin:12px 0 2px}
+.vine{position:absolute;width:150px;opacity:.9;pointer-events:none}
+.vine.a{left:-44px;top:-38px}.vine.b{right:-44px;bottom:-40px;transform:rotate(180deg)}
+.names{font-family:var(--disp);font-size:clamp(40px,6vw,76px);line-height:1.08}
+.names .amp{display:block;font-size:.42em;color:var(--gold);margin:.25em 0 .2em;font-family:var(--body)}
+.when{margin:26px 0 0;padding:18px 0;border-block:1px solid var(--line);display:grid;grid-template-columns:auto 1fr;gap:6px 22px;font-size:16px}
+.when dt{font:13px var(--ui);color:var(--soft);padding-top:3px}
+.when dd{margin:0}
+.dday{display:flex;gap:10px;margin-top:22px}
+.dday div{background:var(--card);border:1px solid var(--line);padding:10px 12px;min-width:66px;text-align:center}
+.dday b{display:block;font-family:var(--disp);font-size:28px;line-height:1.1;font-variant-numeric:tabular-nums}
+.dday span{font:12px var(--ui);color:var(--soft)}
+.dday-note{font:13px var(--ui);color:var(--soft);margin-top:10px}
+
+/* 초대의 글 */
+.invite{background:var(--paper2)}
+.invite .narrow{text-align:center}
+.poem{font-size:clamp(18px,2vw,21px);line-height:2.05;margin:26px 0 30px}
+.host{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line);background:var(--card);text-align:center}
+.host div{padding:18px 10px}
+.host div+div{border-left:1px solid var(--line)}
+.host span{display:block;font:12px var(--ui);color:var(--soft);margin-bottom:4px}
+.host b{font-weight:400;font-family:var(--disp);font-size:20px}
+.hagen{margin-top:34px;text-align:left;background:var(--card);border:1px solid var(--line);padding:26px clamp(20px,4vw,34px)}
+.hagen h3{font-size:20px;margin-bottom:10px}
+.hagen p{font-size:16px;color:#4d463c}
+.hagen .sig{font-family:var(--disp);font-size:18px;text-align:right;margin:0;color:var(--ink)}
+
+/* 예식 순서 */
+.order{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,6vw,80px)}
+.tl{list-style:none;margin:0;padding:0;position:relative}
+.tl::before{content:"";position:absolute;left:7px;top:10px;bottom:10px;width:1px;background:var(--line)}
+.tl li{position:relative;padding:0 0 30px 38px}
+.tl li::before{content:"";position:absolute;left:0;top:8px;width:15px;height:15px;border-radius:50%;background:var(--paper);border:1px solid var(--gold)}
+.tl li.key::before{background:var(--gold)}
+.tl time{font:600 13px var(--ui);color:var(--gold);letter-spacing:.04em}
+.tl h3{font-size:22px;margin:2px 0 4px}
+.tl p{margin:0;color:#524a3f;font-size:16px}
+
+/* 신부 */
+.bride{background:var(--card);border-block:1px solid var(--line)}
+.bride .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,6vw,80px);align-items:center}
+.veilbox{position:relative;aspect-ratio:4/5;max-height:82vh;border:1px solid var(--line);--phbg:linear-gradient(160deg,#f6ecd4,#e1c999)}
+.veilbox .ph{position:absolute;inset:0}
+.veilbox .cold{clip-path:inset(0 calc(100% - var(--v,0%)) 0 0);transition:clip-path .08s linear}
+.veilbox .cold.ph{--phbg:linear-gradient(160deg,#3a3c45,#15171d)}
+.veilbox .edge{position:absolute;top:0;bottom:0;left:var(--v,0%);width:2px;background:rgba(255,255,255,.75);box-shadow:0 0 12px rgba(255,255,255,.7);pointer-events:none;opacity:var(--eo,0)}
+.bq{font-family:var(--disp);font-size:clamp(22px,2.6vw,30px);line-height:1.55;margin:20px 0 24px;min-height:3.1em}
+.bq .b{display:none;color:#9b2c2c}
+.bride.mask .bq .a{display:none}.bride.mask .bq .b{display:inline}
+.prof{display:grid;grid-template-columns:auto 1fr;gap:8px 20px;font-size:16px;margin:0}
+.prof dt{font:13px var(--ui);color:var(--soft);padding-top:4px}.prof dd{margin:0}
+.slide{display:flex;align-items:center;gap:14px;margin-top:26px;font:14px var(--ui);color:var(--soft)}
+.slide input{flex:1;accent-color:var(--gold);height:44px}
+
+/* 방명록 = 지난 혼례 */
+.book .head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:30px}
+.book .head p{max-width:26em;margin:0}
+.notes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.gn{background:var(--card);border:1px solid var(--line);padding:20px 18px 16px;position:relative;display:flex;flex-direction:column;gap:6px;transform:rotate(var(--r,0deg))}
+.gn::before{content:"";position:absolute;top:-8px;left:50%;width:56px;height:16px;transform:translateX(-50%) rotate(-3deg);background:rgba(233,201,192,.55)}
+.gn .gy{font:600 12px var(--ui);color:var(--gold);letter-spacing:.05em}
+.gn b{font-family:var(--disp);font-weight:400;font-size:21px}
+.gn p{margin:0;font-size:15px;color:#524a3f;line-height:1.65}
+.gn .now{margin-top:auto;padding-top:10px;border-top:1px dashed var(--line);font:13px var(--ui);color:var(--soft)}
+.gn.me{background:#fff8e6;border-color:#eed9a6}
+.gn mark{background:none;color:var(--celine);font-weight:700}
+.book .foot{font:13px var(--ui);color:var(--soft);margin-top:18px}
+
+/* 무녀 */
+.bless .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,6vw,80px);align-items:center}
+.bless .ph{aspect-ratio:4/5;--phbg:linear-gradient(160deg,#f3e3e6,#d8b2bb);border:1px solid var(--line)}
+.prayer{background:var(--card);border:1px solid var(--line);padding:clamp(22px,4vw,38px);transition:box-shadow 1s}
+.prayer h3{font:500 13px var(--ui);color:var(--soft);letter-spacing:.06em;margin-bottom:14px}
+.prayer blockquote{margin:0;font-size:clamp(18px,2vw,21px);line-height:1.95}
+.pnames{margin-top:22px;padding-top:16px;border-top:1px dashed var(--line);font-size:15px;line-height:2;color:transparent;text-shadow:0 0 0 rgba(106,75,42,.08);transition:text-shadow 1.4s,color 1.4s}
+.prayer.lit{box-shadow:0 0 0 1px #f1d79a,0 24px 70px -24px rgba(214,150,40,.5)}
+.prayer.lit .pnames{color:#6a4b2a;text-shadow:0 0 14px rgba(240,190,90,.55)}
+.candle{margin-top:18px;min-height:44px;padding:0 18px;border:1px solid #d6c9ad;background:var(--paper);border-radius:2px;font:14px var(--ui)}
+
+/* 오시는 길 */
+.way{background:var(--paper2)}
+.way .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,5vw,64px);align-items:start}
+.route{background:var(--card);border:1px solid var(--line);padding:10px}
+.route svg{display:block;width:100%;height:auto}
+.route .legend{display:flex;gap:16px;flex-wrap:wrap;font:13px var(--ui);color:var(--soft);padding:8px 8px 4px}
+.faq details{border-top:1px solid var(--line)}
+.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;padding:16px 0;font-size:17px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--gold);font-family:var(--disp)}
+.faq details[open] summary::after{content:"−"}
+.faq details p{color:#524a3f;font-size:16px;margin:0 0 16px}
+
+/* 마음 전하실 곳 */
+.gift .narrow{text-align:center}
+.acct{margin-top:26px;text-align:left;border:1px solid var(--line);background:var(--card)}
+.acct div{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;padding:16px 18px}
+.acct div+div{border-top:1px solid var(--line)}
+.acct span{display:block;font:12px var(--ui);color:var(--soft)}
+.acct b{font-weight:400}
+.acct button{border:1px solid var(--line);background:var(--paper);min-height:38px;padding:0 14px;border-radius:2px;font:13px var(--ui)}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:var(--ink);color:#fff;font:14px var(--ui);padding:12px 18px;border-radius:4px;opacity:0;transition:.35s;z-index:70;pointer-events:none;max-width:calc(100% - 32px);text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* 제단 */
+.altar{min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;background:linear-gradient(var(--paper),#fffdf8 40%);padding:80px 18px}
+body.sealed #fall,body.sealed #nest,body.sealed footer{display:none}
+.altar .h2{margin-bottom:12px}
+.altar .lead{max-width:28em;color:#524a3f}
+.vow{margin-top:18px;min-height:58px;padding:0 40px;border:0;background:var(--ink);color:#fff;font-size:18px;border-radius:2px;letter-spacing:.04em}
+.vow:disabled{background:#8d857a}
+.lines{width:min(520px,100%);min-height:170px;margin:30px auto 0;text-align:left;font-size:18px}
+.lines p{opacity:0;transform:translateY(6px);transition:.6s;margin:0 0 10px}
+.lines p.on{opacity:1;transform:none}
+.lines .who{font:600 13px var(--ui);color:var(--gold);margin-right:8px}
+.lines .last{font-family:var(--disp);font-size:34px;text-align:center;margin-top:18px}
+body.shake .altar{animation:sh .5s}
+@keyframes sh{20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+
+/* ───────── 추락 ───────── */
+.fall{height:clamp(900px,180vh,1800px);background:linear-gradient(#fffdf8 0%,#dfe7ec 10%,#7d8fa3 22%,#2b3547 48%,var(--night) 80%);position:relative;overflow:hidden}
+.fall .wind{position:absolute;inset:0;width:100%;height:100%}
+.fall p{position:absolute;left:50%;transform:translateX(-50%);width:min(560px,90%);text-align:center;font-family:var(--disp);font-size:clamp(21px,2.6vw,29px);margin:0}
+.fall .f1{top:14%;color:var(--ink)}.fall .f2{top:40%;color:#eef2f7}.fall .f3{top:62%;color:#c9d3e0;font-size:clamp(16px,2vw,20px)}.fall .f4{bottom:7%;color:#cfeefa;font-size:clamp(27px,3.6vw,42px)}
+.splash{position:absolute;left:50%;bottom:4%;width:min(520px,90%);height:80px;transform:translateX(-50%);pointer-events:none}
+.splash ellipse{fill:none;stroke:#9fdcf2;stroke-width:1.5;opacity:0;transform-origin:50% 50%;transform-box:fill-box}
+body.landed .splash ellipse{animation:rip 1.4s ease-out forwards}
+body.landed .splash ellipse:nth-child(2){animation-delay:.18s}body.landed .splash ellipse:nth-child(3){animation-delay:.36s}
+@keyframes rip{0%{opacity:.9;transform:scale(.15)}100%{opacity:0;transform:scale(1)}}
+.streak{stroke:#fff;stroke-width:1.2;opacity:.35;animation:up 1.4s linear infinite}
+@keyframes up{from{transform:translateY(120px)}to{transform:translateY(-120px)}}
+#drop{position:fixed;inset:0;z-index:40;pointer-events:none;opacity:0;transition:opacity .2s}
+#drop svg{width:100%;height:100%}
+#drop line{stroke:#fff;stroke-width:1.6;opacity:.55;animation:rush .22s linear infinite}
+@keyframes rush{from{transform:translateY(500px)}to{transform:translateY(-500px)}}
+body.dropping #drop{opacity:1}
+body.dropping .fall p{filter:blur(1.5px)}
+#flash{position:fixed;inset:0;z-index:41;pointer-events:none;background:#bfe8f7;opacity:0}
+body.landed #flash{animation:fl .9s ease-out}
+@keyframes fl{0%{opacity:.55}100%{opacity:0}}
+body.landed .fall{animation:sh .45s}
+
+/* ───────── 둥지 ───────── */
+.nest{background:var(--night);color:var(--cink);font-family:var(--ui)}
+.nest h2,.nest h3{color:#fff}
+.nest .kicker{color:var(--beam)}
+.nest .muted{color:var(--cdim)}
+.cavehero{position:relative;min-height:min(100svh,820px);display:flex;align-items:flex-end;overflow:hidden}
+.cavehero .bg{position:absolute;inset:0}
+.cavehero .bg svg,.cavehero .bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cavehero .bg img{opacity:0;transition:opacity .8s}.cavehero .bg.ok img{opacity:1}
+.cavehero::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 45%,rgba(7,10,16,.92))}
+.cavehero .txt{position:relative;z-index:1;padding:0 0 clamp(40px,7vw,90px)}
+.cavehero h2{font-size:clamp(44px,7vw,92px);letter-spacing:.02em}
+.cavehero p{max-width:30em;color:#c3ccd9;font-family:var(--body);font-size:clamp(17px,1.7vw,20px);margin-top:16px}
+.glint{animation:gl 3s ease-in-out infinite}@keyframes gl{50%{opacity:.25}}
+.breath{animation:br 5s ease-in-out infinite}@keyframes br{0%,100%{opacity:.3}50%{opacity:1}}
+
+.nnav{position:sticky;top:0;z-index:29;background:rgba(7,10,16,.9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-block:1px solid var(--cline)}
+.nnav .wrap{display:flex;gap:20px;height:54px;align-items:center;overflow-x:auto;scrollbar-width:none;font-size:14px}
+.nnav a{color:var(--cdim);text-decoration:none;white-space:nowrap;flex:none}
+.nnav a:hover{color:#fff}
+.nnav .play{margin-left:auto;color:var(--night);background:var(--beam);padding:7px 14px;border-radius:2px;font-weight:600}
+
+/* 용의 가족: 인물마다 크게 */
+.fam .intro{max-width:36em;color:#b6c0cf;font-family:var(--body);margin:14px 0 0}
+.drg{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(24px,5vw,70px);align-items:center;margin-top:clamp(56px,8vw,100px)}
+.drg:nth-of-type(even){grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr)}
+.drg:nth-of-type(even) .pic{order:2}
+.drg .pic{position:relative}
+.drg .ph{aspect-ratio:4/5;max-height:86vh;--phbg:radial-gradient(120% 90% at 50% 30%,color-mix(in srgb,var(--c) 38%,#10141c),#07090d);box-shadow:0 50px 90px -50px color-mix(in srgb,var(--c) 70%,transparent)}
+.drg .ph::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 35%,transparent);pointer-events:none}
+.drg .eye{position:absolute;right:-10px;top:-10px;font:600 12px var(--ui);color:var(--night);background:var(--c);padding:5px 10px;border-radius:2px}
+.forms{display:flex;gap:6px;margin-top:12px}
+.forms button{flex:1;min-height:42px;border:1px solid var(--cline);background:var(--cave);color:var(--cdim);border-radius:2px;font-size:13px}
+.forms button[aria-pressed="true"]{border-color:var(--c);color:#fff;background:color-mix(in srgb,var(--c) 22%,var(--cave))}
+.drg .role{font-size:13px;color:var(--c);letter-spacing:.04em;margin:0 0 10px}
+.drg h3{font-size:clamp(40px,5.4vw,68px);line-height:1}
+.drg q{display:block;font-family:var(--body);font-size:clamp(20px,2.2vw,25px);color:#fff;margin:20px 0 22px;quotes:"“" "”"}
+.drg ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--cline)}
+.drg li{padding:12px 0;border-bottom:1px solid var(--cline);color:#c3ccd9;font-size:15px}
+.drg .secret{margin-top:18px;font-family:var(--body);color:var(--cdim);font-size:15px;border-left:2px solid var(--c);padding-left:14px}
+.drg.locked .ph img{filter:saturate(.55) brightness(.75)}
+
+/* 둥지 단계 */
+.bond{background:var(--cave)}
+.bond .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,5vw,64px);align-items:center}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.steps button{min-height:74px;border:1px solid var(--cline);background:#0b1019;color:var(--cdim);border-radius:2px;font-size:13px;line-height:1.3;padding:8px 4px}
+.steps button b{display:block;font-family:var(--disp);font-weight:400;font-size:26px;color:#fff}
+.steps button.on{border-color:var(--beam);color:var(--beam);background:linear-gradient(#2a2416,#15120b)}
+.steps button.on b{color:var(--beam)}
+.sdesc{margin-top:14px;min-height:104px;background:#0b1019;border:1px solid var(--cline);padding:18px 20px;font-family:var(--body);font-size:16px;color:#dfe5ee}
+.sdesc strong{display:block;font-family:var(--ui);font-weight:600;color:#fff;margin-bottom:4px}
+
+/* 동굴 지도 */
+.map .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:stretch}
+.map .fig{position:relative;min-height:540px;background:#0b111b;border:1px solid var(--cline)}
+.map .fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.map text{font:500 14px var(--ui);fill:#e6e9ef;paint-order:stroke;stroke:#0b111b;stroke-width:4px}
+.zone{cursor:pointer}
+.zlist{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0}
+.zlist button{min-height:40px;padding:0 12px;border:1px solid var(--cline);background:var(--cave);color:#c3ccd9;border-radius:2px;font-size:13px}
+.zlist button.on{border-color:var(--beam);color:var(--beam)}
+.zinfo{background:var(--cave);border:1px solid var(--cline);padding:20px}
+.zinfo p{color:#c3ccd9;font-family:var(--body);margin:8px 0}
+.zinfo .who{font-size:13px;color:var(--cdim);font-family:var(--ui)}
+
+/* 유품 상자 */
+.relics{background:#0b0f16}
+.relics .head{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:end;margin-bottom:26px}
+.crime{font-size:14px;padding:10px 14px;border:1px solid #3a2a2a;background:#1a1214;color:#e7c9c9}
+.crime b{color:#ff9a9a}
+.letters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.lt{border:0;text-align:left;padding:0;border-radius:2px;min-height:270px;display:flex;flex-direction:column;font-family:var(--body);color:#3a3024;background:#efe6d2;transition:transform .3s var(--ease)}
+.lt:hover{transform:translateY(-3px) rotate(-.4deg)}
+.lt .e{padding:22px;display:flex;flex-direction:column;gap:8px;flex:1;background:linear-gradient(160deg,#e9dcc0,#d4c29c)}
+.lt .to{font-family:var(--disp);font-size:21px}
+.lt .ring{margin-top:auto;font:13px var(--ui);color:#6b5a40}
+.lt .o{display:none;padding:22px;font-size:16px;line-height:1.8;flex:1}
+.lt .o .sig{margin:10px 0 0;text-align:right;color:#6b5a40}
+.lt.on .e{display:none}.lt.on .o{display:block}
+
+/* 한 해 */
+.months{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));font-size:12px;color:var(--cdim);text-align:center;border-bottom:1px solid var(--cline);padding-bottom:8px}
+.yr{background:#0b111b;border:1px solid var(--cline);padding:18px 16px 16px;margin-top:26px}
+.track{position:relative;height:150px;margin-top:10px}
+.ev{position:absolute;height:34px;border-radius:2px;padding:0 10px;display:flex;align-items:center;font-size:13px;white-space:nowrap}
+.evl{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:12px;margin-top:20px}
+.evl div{background:var(--cave);border:1px solid var(--cline);padding:16px}
+.evl time{font-size:12px;color:var(--beam)}
+.evl b{display:block;color:#fff;margin:2px 0 4px}
+.evl p{margin:0;color:#c3ccd9;font-family:var(--body);font-size:15px}
+
+/* 마을의 가면 */
+.masks{background:#120d10}
+.mk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:30px}
+.mc{background:#1a1317;border:1px solid #35252d;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
+.mc .ph{min-height:360px;--phbg:linear-gradient(160deg,color-mix(in srgb,var(--c) 40%,#1a1317),#0d0a0c)}
+.mc .ph .back{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 18%;opacity:0;transition:opacity .5s}
+.mc.off .ph .back.ok{opacity:1}
+.mc .in{padding:22px;display:flex;flex-direction:column;gap:10px}
+.mc .role{font-size:13px;color:#b9a6ad;margin:0}
+.mc .two{display:grid;gap:8px}
+.mc .two div{padding:10px 12px;background:#120d10;border:1px solid #33242b;font-size:14px;color:#e6dadf}
+.mc .two span{display:block;font-size:12px;color:var(--c);margin-bottom:2px}
+.mc .flip{margin-top:auto;min-height:42px;border:1px solid var(--c);background:transparent;color:#fff;border-radius:2px;font-size:13px}
+.mscale{display:flex;gap:4px;flex-wrap:wrap;font-size:12px;color:#b9a6ad;margin-top:18px}
+.mscale i{font-style:normal;padding:4px 8px;border:1px solid #3a2830}
+
+/* 시작 */
+.start{background:linear-gradient(var(--night),#101827)}
+.start .head{text-align:center;margin-bottom:34px}
+.doors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.door{background:var(--cave2);border:1px solid #2a3a52;padding:26px;display:flex;flex-direction:column;gap:12px}
+.door .when{font-size:13px;color:var(--beam)}
+.door h3{font-size:28px}
+.door blockquote{margin:0;font-family:var(--body);font-size:17px;line-height:1.85;color:#e6e9ef;border-left:2px solid #3a4a62;padding-left:14px}
+.door p{color:#c3ccd9;margin:0;font-size:15px}
+.cta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:26px}
+.cta a{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:68px;border-radius:2px;text-decoration:none;font-weight:600;font-size:16px;gap:2px}
+.cta a small{font-weight:400;font-size:12px;opacity:.8}
+.cta .u{background:var(--beam);color:var(--night)}
+.cta .s{background:transparent;color:#fff;border:1px solid var(--beam)}
+.cta a[aria-disabled="true"]{cursor:default;opacity:.75}
+.adult{text-align:center;margin-top:16px;font-size:13px;color:var(--cdim)}
+
+footer{background:#04060a;color:#7f8a9b;font:13px/1.7 var(--ui);padding:30px 0}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer a{color:#c3ccd9}
+
+/* 배경음악 버튼 */
+.bgm{position:fixed;z-index:55;right:clamp(12px,2vw,22px);bottom:clamp(12px,2vw,22px);width:46px;height:46px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(120,110,90,.3);background:rgba(255,253,248,.88);backdrop-filter:blur(8px);color:var(--ink);padding:0}
+.bgm[hidden]{display:none}
+.bgm i{display:flex;gap:3px;align-items:flex-end;height:16px}
+.bgm i b{width:3px;background:var(--gold);border-radius:2px;height:30%;animation:eq 1s ease-in-out infinite}
+.bgm i b:nth-child(2){animation-delay:.2s}.bgm i b:nth-child(3){animation-delay:.4s}
+@keyframes eq{50%{height:100%}}
+.bgm svg{display:none;width:22px;height:22px}.bgm.off i{display:none}.bgm.off svg{display:block}
+
+@media (max-width:860px){
+  .cover .wrap,.order,.bride .wrap,.bless .wrap,.way .wrap,.bond .wrap,.map .wrap,.drg,.drg:nth-of-type(even){grid-template-columns:minmax(0,1fr)}
+  .drg:nth-of-type(even) .pic{order:0}
+  .cover .frame{max-width:420px;margin:0 auto}
+  .notes{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .letters,.doors,.mk{grid-template-columns:minmax(0,1fr)}
+  .map .fig{min-height:440px}
+  .yr{display:none}
+  .drg .ph,.veilbox{max-height:none}
+}
+@media (max-width:520px){
+  .notes{grid-template-columns:minmax(0,1fr)}
+  .mc{grid-template-columns:minmax(0,1fr)}.mc .ph{min-height:0;aspect-ratio:4/5}
+  .cta{grid-template-columns:minmax(0,1fr)}
+  .steps button{font-size:11.5px;min-height:70px}
+  .nav{gap:14px}
+  .brand i{display:none}
+  .vine{width:110px}.vine.a{left:-30px;top:-28px}.vine.b{right:-30px;bottom:-30px}
+}
+</style>
+</head>
+<body class="sealed">
+
+<!-- 입장 -->
+<div id="gate" role="dialog" aria-modal="true" aria-labelledby="gt">
+  <div class="env" id="env">
+    <div class="back"></div>
+    <form class="letter" id="gform">
+      <h1 id="gt">혼례에 초대합니다</h1>
+      <p class="sub">4월 12일, 헤일벤 산 정상 제단에서<br>셀린이 당신을 기다립니다.</p>
+      <label for="gname" class="sub" style="margin:0 0 6px">초대받은 신랑의 이름</label>
+      <input id="gname" maxlength="10" placeholder="이름을 적어 주세요" autocomplete="off">
+      <button class="go" type="submit">초대에 응한다</button>
+      <button class="skip" type="button" id="gskip">이름 없이 둘러보기</button>
+    </form>
+    <div class="front"></div>
+    <div class="flap"></div>
+    <button class="wax" id="wax" type="button" aria-label="봉인을 뜯는다"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 7c-4.5 5-4.5 9.5 0 13.5 4.5-4 4.5-8.5 0-13.5zM9 19c3 6 7 7.5 11 7-1-4.5-5-7.5-11-7zm22 0c-3 6-7 7.5-11 7 1-4.5 5-7.5 11-7z" fill="#fff4d8"/><path d="M20 26v8" stroke="#fff4d8" stroke-width="1.6"/></svg></button>
+    <p class="gate-hint">봉인을 눌러 초대장을 여세요</p>
+  </div>
+  <p class="gate-fine"><b>19</b>언세이프티 작품 소개 페이지 · 등장인물은 모두 성인이며 마을과 인물은 허구입니다<span id="sndNote" hidden> · ♪ 소리가 납니다</span><br>다녀간 하객 <span id="guest">—</span></p>
+</div>
+
+<!-- 마을 -->
+<header class="top"><div class="wrap">
+  <a class="brand" href="#cover">헤일벤 <i>봄 혼례제</i></a>
+  <nav class="nav" aria-label="청첩장 차례"><a href="#invite">초대의 글</a><a href="#order">예식 순서</a><a href="#bride">신부</a><a href="#book">방명록</a><a href="#bless">무녀의 축복</a><a href="#way">오시는 길</a><a class="alt" href="#altar">제단으로</a></nav>
+</div></header>
+
+<section class="cover" id="cover"><div class="wrap">
+  <div class="rv" style="position:relative">
+    <svg class="vine a" viewBox="0 0 150 150" aria-hidden="true"><path d="M10 140 C30 90 60 60 140 14" stroke="#8e9b84" stroke-width="1.4" fill="none"/><g fill="#fff" stroke="#d9cdb2" stroke-width=".8"><circle cx="40" cy="96" r="7"/><circle cx="70" cy="66" r="9"/><circle cx="104" cy="38" r="7"/><circle cx="58" cy="80" r="4"/></g><g fill="#e6cd8c"><circle cx="40" cy="96" r="2"/><circle cx="70" cy="66" r="2.6"/><circle cx="104" cy="38" r="2"/></g><path d="M50 88c-8-2-14 2-16 8 8 2 14-2 16-8zM86 52c-8-2-14 2-16 8 8 2 14-2 16-8z" fill="#a9b59f"/></svg>
+    <div class="frame"><div class="ph" id="coverPic" data-img="DS2" data-local="img/cover.webp" style="--pos:50% 20%"><span class="mono">셀린</span></div><p class="cap">셀린, 헤일벤의 봄</p></div>
+    <svg class="vine b" viewBox="0 0 150 150" aria-hidden="true"><path d="M10 140 C30 90 60 60 140 14" stroke="#8e9b84" stroke-width="1.4" fill="none"/><g fill="#fff" stroke="#d9cdb2" stroke-width=".8"><circle cx="40" cy="96" r="7"/><circle cx="70" cy="66" r="9"/><circle cx="104" cy="38" r="7"/></g><g fill="#e6cd8c"><circle cx="40" cy="96" r="2"/><circle cx="70" cy="66" r="2.6"/><circle cx="104" cy="38" r="2"/></g></svg>
+  </div>
+  <div class="rv">
+    <p class="kicker">우리 결혼합니다</p>
+    <h1 class="names"><span data-n>신랑</span><span class="amp">그리고</span>셀린</h1>
+    <dl class="when">
+      <dt>날짜</dt><dd>4월 12일 오전 11시</dd>
+      <dt>장소</dt><dd>헤일벤 산 정상 제단 <span class="muted">(절벽 앞)</span></dd>
+      <dt>집전</dt><dd>무녀 이졸데</dd>
+    </dl>
+    <div class="dday" aria-label="혼례까지 남은 시간"><div><b id="dd">--</b><span>일</span></div><div><b id="dh">--</b><span>시간</span></div><div><b id="dm">--</b><span>분</span></div></div>
+    <p class="dday-note">산 위에서 맹세하면, 평생 함께합니다.</p>
+  </div>
+</div></section>
+
+<section class="sec invite" id="invite"><div class="narrow rv">
+  <p class="kicker">초대의 글</p>
+  <h2 class="h2">조금만 더 올라와 주세요</h2>
+  <p class="poem">도시의 어느 봄날 당신을 만났어요.<br>우리 고향에선 산 위에서 맹세해야<br>평생 함께할 수 있대요.<br>마을 모두가 당신을 기다리고 있어요.<br>짐은 아무 걱정 말고, 손만 잡아 주세요.</p>
+  <div class="host"><div><span>신랑</span><b data-n>바깥에서 오신 분</b></div><div><span>신부</span><b>헤일벤의 딸 셀린</b></div></div>
+  <div class="hagen">
+    <h3>혼주 인사 · 헤일벤 마을 일동</h3>
+    <p>먼 길 오시느라 고생 많으셨습니다. 헤일벤은 산과 종탑, 그리고 혼례제 말고는 내세울 것 없는 마을입니다.</p>
+    <p>우리 마을의 딸들은 도시로 나가 좋은 짝을 만나 고향으로 데려옵니다. 바깥에서 오신 신랑은 산 위에서 맹세를 올리고, 그날부터 마을의 가족이 됩니다. 가져오신 짐과 재산은 마을이 함께 맡아 소중히 정리해 드립니다.</p>
+    <p>걱정은 내려놓으십시오. 산의 주인께서 늘 보고 계십니다.</p>
+    <p class="sig">촌장 하겐</p>
+  </div>
+</div></section>
+
+<section class="sec" id="order"><div class="wrap order">
+  <div class="rv"><p class="kicker">예식 순서</p><h2 class="h2">혼례제의 하루</h2><p class="muted" style="margin-top:16px">해마다 봄, 단 한 쌍. 마을 모두가 한 가족처럼 맞이합니다.</p></div>
+  <ol class="tl rv">
+    <li><time>4월 11일</time><h3>잔치 준비</h3><p>마을 모두가 광장에 모여 음식을 차리고, 제단까지 흰 꽃을 깝니다.</p></li>
+    <li><time>10:00</time><h3>꽃길 행렬</h3><p>무녀가 앞장서고, 신부가 신랑의 팔짱을 끼고 산을 오릅니다. 종탑의 종이 산 정상까지 울립니다.</p></li>
+    <li class="key"><time>11:00</time><h3>제단의 맹세</h3><p>절벽을 등진 제단에서 무녀가 신랑의 이마에 성수를 찍습니다. 신랑은 산의 주인께 맹세를 올립니다.</p></li>
+    <li><time>12:00</time><h3>마을 잔치</h3><p>신부의 집에서 잔치가 열립니다. 신랑의 짐은 이날 마을이 함께 정리합니다.</p></li>
+    <li><time>9월 말</time><h3>수확제</h3><p>잔치가 끝날 무렵, 마을의 딸들은 다음 봄을 위해 다시 도시로 떠납니다.</p></li>
+  </ol>
+</div></section>
+
+<section class="sec bride" id="bride"><div class="wrap">
+  <div class="veilbox rv" id="veilbox">
+    <div class="ph" data-img="DS2" style="--pos:50% 20%"><span class="mono">셀린</span></div>
+    <div class="ph cold" data-img="DS19" style="--pos:50% 20%"><span class="mono">셀린</span></div>
+    <span class="edge"></span>
+  </div>
+  <div class="rv">
+    <p class="kicker">신부 소개</p>
+    <h2 class="h2">올해의 신부, 셀린</h2>
+    <p class="bq"><span class="a">“조금만 더요. 우리 고향에선 산 위에서 맹세해야 평생 함께한대요.”</span><span class="b">“잘 가.”</span></p>
+    <dl class="prof">
+      <dt>나이</dt><dd>24세, 헤일벤 출신</dd>
+      <dt>인상</dt><dd>정수리에서 땋아 두른 연한 백금발, 호박색 눈, 금빛 초커, 늘 웃는 얼굴</dd>
+      <dt>올해의 짝</dt><dd data-n>초대받은 신랑</dd>
+      <dt>혼례 기록</dt><dd>이번이 처음은 아닙니다</dd>
+    </dl>
+    <label class="slide" for="veil">베일 <input id="veil" type="range" min="0" max="100" value="0" aria-label="베일을 걷는다"> 걷는다</label>
+  </div>
+</div></section>
+
+<section class="sec book" id="book"><div class="wrap">
+  <div class="head rv"><div><p class="kicker">방명록</p><h2 class="h2">먼저 맹세한 신랑들</h2></div><p class="muted">헤일벤 사람이 된 바깥 신랑들이 남긴 한마디입니다. 모두 산 위에서 맹세를 올렸습니다.</p></div>
+  <div class="notes rv">
+    <article class="gn" style="--r:-1deg"><span class="gy">3년 전 · 남쪽 항구</span><b>상인 견습 오웬</b><p>신부 <mark>셀린</mark>. 항구에서 처음 만났어요. 이 마을 사람들은 참 다정하네요.</p><span class="now">지금 · 산 위에서 지냄</span></article>
+    <article class="gn" style="--r:.8deg"><span class="gy">2년 전 · 왕도</span><b>필경사 테오</b><p>신부 '마을의 딸'. 짐 정리까지 도와주셔서 몸만 왔습니다.</p><span class="now">지금 · 산 위에서 지냄</span></article>
+    <article class="gn" style="--r:-.6deg"><span class="gy">지난해 · 강변 도시</span><b>약재상 아들 라일</b><p>신부 <mark>셀린</mark>. 내일 산 위에서 그녀 손을 꼭 잡고 있을게요.</p><span class="now">지금 · 산 위에서 지냄</span></article>
+    <article class="gn me" style="--r:1deg"><span class="gy">올해 · 도시</span><b data-n>초대받은 신랑</b><p>신부 <mark>셀린</mark>. 아직 한마디를 남기지 않았습니다.</p><span class="now">4월 12일 맹세 예정</span></article>
+  </div>
+  <p class="foot">신랑 가족께서 보내신 편지는 마을이 대신 받아 답장을 드리고 있습니다.</p>
+</div></section>
+
+<section class="sec bless" id="bless" style="background:var(--paper2)"><div class="wrap">
+  <div class="ph rv" data-img="ES17" style="--pos:50% 18%"><span class="mono">이졸데</span></div>
+  <div class="rv">
+    <p class="kicker">무녀의 축복</p>
+    <h2 class="h2">이졸데가 맹세를 올립니다</h2>
+    <p class="muted" style="margin:16px 0 22px">흰 베일 아래 분홍 머리를 허리까지 늘어뜨린 헤일벤의 무녀. 낮고 느린 목소리로 축복을 읊는 동안, 그녀의 희미한 미소는 한 번도 달라진 적이 없습니다.</p>
+    <div class="prayer" id="prayer">
+      <h3>혼례제 축복문</h3>
+      <blockquote>산의 주인께서, 두 사람의 맹세를 받으실 것입니다.<br>바깥에서 온 이여, 이제 산의 사람이 되어라.<br>돌아보지 말고, 앞으로 한 걸음.</blockquote>
+      <div class="pnames">오웬 · 테오 · 라일 · 마렉 · 에반 · 클로드 · 이름을 끝까지 적지 못한 한 사람</div>
+      <button class="candle" id="candle" type="button">촛불을 가까이 댄다</button>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec way" id="way"><div class="wrap">
+  <div class="rv">
+    <p class="kicker">오시는 길</p>
+    <h2 class="h2" style="margin-bottom:22px">광장에서 제단까지</h2>
+    <div class="route">
+      <svg viewBox="0 0 600 420" role="img" aria-label="마을 광장에서 흰 꽃길을 따라 산 정상 제단까지 가는 약도">
+        <rect width="600" height="420" fill="#fbf7ee"/>
+        <path d="M330 420 L470 70 L520 90 L600 250 V420Z" fill="#e7e2d4"/><path d="M470 70 L520 90 L512 110 L472 96Z" fill="#f4f1e8"/>
+        <path d="M0 330 C120 300 220 320 330 360 L330 420 H0Z" fill="#ece6d6"/>
+        <g fill="#c9b899"><rect x="60" y="330" width="26" height="20"/><rect x="100" y="340" width="26" height="20"/><rect x="140" y="328" width="26" height="20"/><rect x="190" y="338" width="20" height="40"/></g>
+        <path d="M200 372 C260 350 330 330 380 280 C420 240 440 170 470 110 L486 88" fill="none" stroke="#b98d3e" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round"/>
+        <g font-family="IBM Plex Sans KR,sans-serif" font-size="13" fill="#2b2721">
+          <circle cx="200" cy="372" r="6" fill="#2b2721"/><text x="150" y="400">마을 광장 · 종탑</text>
+          <circle cx="380" cy="280" r="5" fill="#fff" stroke="#b98d3e" stroke-width="2"/><text x="392" y="286">흰 꽃길 중턱</text>
+          <circle cx="486" cy="88" r="7" fill="#b98d3e"/><text x="380" y="60">산 정상 제단</text>
+        </g>
+        <text x="528" y="128" font-family="IBM Plex Sans KR,sans-serif" font-size="11" fill="#a59a86">절벽</text>
+        <path d="M520 96 L540 122" stroke="#a59a86" stroke-width="1"/>
+      </svg>
+      <div class="legend"><span>● 출발 광장 오전 10시</span><span>걸어서 약 한 시간</span><span>돌아오는 길 안내 없음</span></div>
+    </div>
+  </div>
+  <div class="faq rv">
+    <p class="kicker">묻고 답하기</p>
+    <details><summary>제단이 절벽 바로 앞이라던데 위험하지 않나요?</summary><p>무녀님이 곁에 계십니다. 신부가 손을 꼭 잡아 드립니다. 지금까지 신랑이 다시 내려온 적은 없습니다. 모두 산 위에서 지내시니까요.</p></details>
+    <details><summary>돌아오는 길은 어떻게 되나요?</summary><p>돌아오실 필요가 없습니다. 맹세를 올린 신랑은 산 위에 머무십니다.</p></details>
+    <details><summary>도시의 가족에게는 어떻게 알리나요?</summary><p>신부가 직접 편지를 씁니다. 가족분들께서 놀라지 않으시도록 말을 잘 골라서 보내 드립니다.</p></details>
+    <details><summary>산의 주인은 누구인가요?</summary><p>산 위에 사시는 분입니다. 예부터 혼례제의 맹세를 받아 오셨다고 전해집니다. 마을 사람은 산 정상 너머로 가지 않습니다.</p></details>
+  </div>
+</div></section>
+
+<section class="sec gift" id="gift"><div class="narrow rv">
+  <p class="kicker">마음 전하실 곳</p>
+  <h2 class="h2">축의는 받지 않습니다</h2>
+  <p class="muted" style="margin-top:14px">대신 신랑님의 짐과 재산은 혼례제 당일 마을이 함께 정리해 신부의 집과 마을 금고에 보관합니다.</p>
+  <div class="acct">
+    <div><p style="margin:0"><span>신부 측</span><b>셀린의 집 · 혼수 보관</b></p><button type="button" data-t="신랑님의 혼수는 벌써 옮겨 두었습니다.">맡기기</button></div>
+    <div><p style="margin:0"><span>마을</span><b>헤일벤 마을 금고</b></p><button type="button" data-t="재산은 이미 정리되었습니다. 신경 쓰지 마세요.">맡기기</button></div>
+  </div>
+</div></section>
+
+<section class="altar" id="altar">
+  <p class="kicker">참석</p>
+  <h2 class="h2">산 정상, 제단 앞</h2>
+  <p class="lead">흰 꽃길 끝, 절벽을 등진 낡은 제단. 셀린이 <span data-n>당신</span>의 손을 꼭 쥐고 있습니다.</p>
+  <button class="vow" id="vow" type="button">맹세한다</button>
+  <div class="lines" id="lines" aria-live="polite"></div>
+</section>
+
+<div id="drop" aria-hidden="true"><svg viewBox="0 0 1200 1000" preserveAspectRatio="none"><g id="rush"></g></svg></div><div id="flash" aria-hidden="true"></div>
+
+<section class="fall" id="fall" aria-label="절벽 아래로 떨어지는 장면">
+  <svg class="wind" viewBox="0 0 1200 1000" preserveAspectRatio="none" aria-hidden="true"><g id="streaks"></g></svg>
+  <p class="f1">등에 작은 손바닥이 닿았다.</p>
+  <p class="f2">발밑이 사라졌다. 하늘이 위로 멀어졌다.</p>
+  <p class="f3">바람 소리 사이로, 마을의 종이 한 번 더 울렸다.</p>
+  <p class="f4">차가운 물이 온몸을 삼켰다.</p>
+  <svg class="splash" viewBox="0 0 520 80" aria-hidden="true"><ellipse cx="260" cy="40" rx="250" ry="34"/><ellipse cx="260" cy="40" rx="180" ry="24"/><ellipse cx="260" cy="40" rx="110" ry="15"/></svg>
+</section>
+
+<!-- 둥지 -->
+<div class="nest" id="nest">
+<section class="cavehero">
+  <div class="bg" id="caveBg">
+    <svg viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs><linearGradient id="bm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3c8" stop-opacity=".85"/><stop offset="1" stop-color="#f3d38a" stop-opacity="0"/></linearGradient><radialGradient id="pool" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#2f6f8a"/><stop offset="1" stop-color="#0d1b28"/></radialGradient><radialGradient id="moss" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#7fd8f0" stop-opacity=".6"/><stop offset="1" stop-color="#7fd8f0" stop-opacity="0"/></radialGradient></defs>
+      <rect width="1200" height="700" fill="#070a10"/>
+      <path d="M0 0 H470 C430 120 300 160 240 300 C180 440 220 560 0 640Z" fill="#131c2a"/><path d="M1200 0 H730 C780 140 920 180 960 320 C1000 470 980 560 1200 620Z" fill="#131c2a"/>
+      <ellipse cx="600" cy="8" rx="80" ry="14" fill="#e9f2ff"/><path d="M530 0 L670 0 L800 620 L400 620Z" fill="url(#bm)"/>
+      <ellipse cx="600" cy="610" rx="330" ry="54" fill="url(#pool)"/><ellipse cx="600" cy="600" rx="200" ry="22" fill="#f3d38a" opacity=".18"/><g id="rings"></g>
+      <circle cx="170" cy="560" r="90" fill="url(#moss)"/><circle cx="1060" cy="520" r="110" fill="url(#moss)"/>
+      <g fill="none" stroke="#cfeefa"><ellipse cx="600" cy="606" rx="40" ry="6" opacity=".7"/><ellipse cx="600" cy="606" rx="80" ry="11" opacity=".4"/><ellipse cx="600" cy="606" rx="130" ry="17" opacity=".2"/></g>
+      <g class="breath"><ellipse cx="1012" cy="330" rx="16" ry="5" fill="#e9b44c"/><ellipse cx="1074" cy="326" rx="16" ry="5" fill="#e9b44c"/><rect x="1009" y="326" width="6" height="8" rx="3" fill="#05070c"/><rect x="1071" y="322" width="6" height="8" rx="3" fill="#05070c"/></g>
+    </svg>
+    <img alt="" id="caveImg">
+  </div>
+  <div class="wrap txt">
+    <p class="kicker">절벽 아래</p>
+    <h2>용의 둥지</h2>
+    <p>하늘로만 열린 동굴. 아무도 받아 주지 않았다. 물 위로 떠올랐을 때, 어둠 너머에서 무언가 거대한 것이 천천히 숨을 내쉬었다.</p>
+  </div>
+</section>
+
+<nav class="nnav" aria-label="둥지 안내"><div class="wrap">
+  <a href="#family">용의 가족</a><a href="#bond">둥지 단계</a><a href="#map">동굴 지도</a><a href="#relics">유품 상자</a><a href="#year">둥지의 한 해</a><a href="#masks">마을의 가면</a><a class="play" href="#start">이야기 시작</a>
+</div></nav>
+
+<section class="sec fam" id="family"><div class="wrap">
+  <div class="rv"><p class="kicker">용의 가족</p><h2 class="h2">당신을 가족으로 받아들일 용들</h2>
+  <p class="intro">자매는 처음엔 <span data-n>당신</span>을 둥지에 떨어진 낯선 인간으로 대한다. 마음은 이미 생겼지만 둘 다 인정하지 않는다. 그 마음을 꺼내 가족이 되는 건 당신의 몫이다.</p></div>
+
+  <article class="drg rv" style="--c:var(--kae)" data-k="A">
+    <div class="pic"><div class="ph" data-img="AP1"><span class="mono">카엘라</span></div><span class="eye">흑룡</span>
+      <div class="forms" role="group" aria-label="모습 바꾸기"><button type="button" data-c="AP1" aria-pressed="true">사람 모습</button><button type="button" data-c="AS1" aria-pressed="false">날개를 편 반룡</button><button type="button" data-c="AF1" aria-pressed="false">용</button></div></div>
+    <div><p class="role">자매의 언니 · 둥지의 지킴이 · 외견 28세, 수백 살</p><h3>카엘라</h3><q>……살아 있네.</q>
+      <ul><li>수백 년 동안 떨어진 사람을 매번 늦게 찾아, 단 한 명도 살리지 못했다</li><li>처음으로 살아서 둥지에 닿은 사람에게 반했지만, 책임감이라 믿는다</li><li>차분하고 짧은 반말. 흔들릴수록 말이 더 짧아진다</li></ul>
+      <p class="secret">“용은 인간에게 마음을 주지 않는다.” 그런데 살리지 못한 이들의 유품은 하나도 버리지 못했다.</p></div>
+  </article>
+
+  <article class="drg rv" style="--c:var(--lis)" data-k="B">
+    <div class="pic"><div class="ph" data-img="BP9"><span class="mono">리시</span></div><span class="eye">은룡</span>
+      <div class="forms" role="group" aria-label="모습 바꾸기"><button type="button" data-c="BP9" aria-pressed="true">사람 모습</button><button type="button" data-c="BS2" aria-pressed="false">날개를 편 반룡</button><button type="button" data-c="BF2" aria-pressed="false">용</button></div></div>
+    <div><p class="role">자매의 막내 · 외견 22세, 백여 살</p><h3>리시</h3><q>야, 인간. 너 내 거야.</q>
+      <ul><li>둥지에 흘러든 인간의 연애 소설을 몰래 읽어 왔다</li><li>하늘에서 떨어진 운명의 상대가 진짜로 떨어졌다</li><li>좋아하는 마음은 괴롭힘과 장난으로만 나온다. 꼬리는 못 숨긴다</li></ul>
+      <p class="secret">소설 장면을 따라 하자고 조르다가, 막상 하면 얼굴이 새빨개진다.</p></div>
+  </article>
+
+  <article class="drg locked rv" style="--c:var(--eld)" data-k="C">
+    <div class="pic"><div class="ph" data-img="CP20"><span class="mono">엘드라</span></div><span class="eye">고대용</span>
+      <div class="forms" role="group" aria-label="모습 바꾸기"><button type="button" data-c="CP20" aria-pressed="true">사람 모습</button><button type="button" data-c="CS1" aria-pressed="false">날개를 편 반룡</button><button type="button" data-c="CF1" aria-pressed="false">용</button></div></div>
+    <div><p class="role">산의 진짜 주인 · 외견 30대, 수천 살</p><h3>엘드라</h3><q>낯선 아이로구나.</q>
+      <ul><li>수천 년을 산 원로. 자매와 피는 섞이지 않았다</li><li>떠돌다 11월 첫눈에 돌아와 겨울을 나고, 혼례제 전에 떠난다</li><li>느긋하고 오만한 고어체. 반려 이야기만 나오면 말을 돌린다</li></ul>
+      <p class="secret">목에 건 낡은 반지와, 혼례와 흰 베일을 싫어하는 이유는 말하지 않는다. 그녀만 아는 진실이 있다.</p></div>
+  </article>
+</div></section>
+
+<section class="sec bond" id="bond"><div class="wrap">
+  <div class="rv"><p class="kicker">🏠 둥지 단계</p><h2 class="h2">날개 없이는 오를 수 없다</h2>
+    <p class="muted" style="margin-top:16px;font-family:var(--body)">천공은 날개로만 나갈 수 있다. 자매는 가족이 아닌 인간을 등에 태우지 않는다. 함께 겪은 일이 쌓여야 단계가 오르고, 한 번 오른 단계는 내려가지 않는다.</p></div>
+  <div class="rv"><div class="steps" id="steps"></div><div class="sdesc" id="sdesc" aria-live="polite"></div></div>
+</div></section>
+
+<section class="sec map" id="map"><div class="wrap">
+  <div class="fig rv"><svg id="mapsvg" role="img" aria-label="동굴 단면 지도"></svg></div>
+  <div class="rv">
+    <p class="kicker">동굴 지도</p><h2 class="h2">사람만 지나는 틈</h2>
+    <p class="muted" style="margin-top:14px;font-family:var(--body)">용은 날개를 펼 수 없는 곳을 꺼려 수백 년 아무도 들어가지 않았다. 당신이 앞장서면, 자매도 따라 들어온다.</p>
+    <div class="zlist" id="zlist"></div>
+    <div class="zinfo" id="zinfo" aria-live="polite"></div>
+  </div>
+</div></section>
+
+<section class="sec relics" id="relics"><div class="wrap">
+  <div class="head rv"><div><p class="kicker">카엘라의 유품 상자</p><h2 class="h2">살리지 못한 이들</h2><p class="muted" style="margin:12px 0 0;font-family:var(--body)">반지, 편지, 일기. 카엘라는 사람마다 따로 묶어 상자에 넣어 두었다. 편지를 눌러 펼쳐 보세요.</p></div>
+    <div class="crime" id="crime" aria-live="polite">📜 밝혀진 죄 · <b>없음</b></div></div>
+  <div class="letters rv" id="letters">
+    <button class="lt" type="button"><div class="e"><span class="to">사랑하는 셀린에게</span><span>봉투 모서리가 물에 번졌다</span><span class="ring">함께 묶인 것 · 은반지 하나</span></div><div class="o">셀린, 내일이면 당신 고향의 산에 오르는군요. 항구에서 처음 만난 날, 당신이 내 손등을 엄지로 쓸어 주던 게 아직도 기억나요. 짐은 마을 분들이 맡아 주신대요. 이 편지는 맹세가 끝나면 당신에게 주려고 써요.<p class="sig">오웬</p></div></button>
+    <button class="lt" type="button"><div class="e"><span class="to">나의 셀린에게</span><span>글씨가 반듯하고 단정하다</span><span class="ring">함께 묶인 것 · 낡은 일기장</span></div><div class="o">혼례 전날 밤, 사당 앞을 지나다 당신과 무녀님이 속삭이는 걸 봤어요. 무슨 얘기였는지 묻지 않을게요. 당신이 나를 보고 웃었으니까. 내일 산 위에서, 당신 손을 꼭 잡고 있을게요.<p class="sig">라일</p></div></button>
+    <button class="lt" type="button"><div class="e"><span class="to">셀린, 보내지 못한 편지</span><span>마지막 줄이 끝나지 않았다</span><span class="ring">함께 묶인 것 · 꽃잎 마른 약혼반지</span></div><div class="o">도시의 어머니께는 당신이 직접 소식을 전해 주겠다고 했죠. 고마워요. 산 위에서 맹세하면 평생 함께한다니, 이 마을 사람들은 참 다정해요. 그런데 셀린, 왜 다들 나를 그렇게 오래<p class="sig">이름 없음</p></div></button>
+  </div>
+</div></section>
+
+<section class="sec year" id="year"><div class="wrap">
+  <div class="rv"><p class="kicker">둥지의 한 해</p><h2 class="h2">천공 아래의 사계절</h2></div>
+  <div class="yr rv" aria-hidden="true"><div class="months" id="months"></div><div class="track" id="track"></div></div>
+  <div class="evl rv" id="evl"></div>
+</div></section>
+
+<section class="sec masks" id="masks"><div class="wrap">
+  <div class="rv"><p class="kicker" style="color:var(--isolde)">🎭 마을의 가면</p><h2 class="h2">산 아래로 내려가는 날</h2>
+  <p class="muted" style="margin-top:14px;max-width:38em;font-family:var(--body)">헤일벤 사람들은 당신이 죽었다고 믿는다. 용의 법도에 원한은 당한 자의 것. 자매는 태워 주고 뒤에 설 뿐, 심판은 당신이 내린다.</p></div>
+  <div class="mk">
+    <article class="mc rv" style="--c:var(--celine)">
+      <div class="ph" data-img="DP2"><span class="mono">셀린</span><img class="back" alt="" data-img2="DP19"></div>
+      <div class="in"><h3>셀린</h3><p class="role">24세 · 약혼녀 · 마을이 바깥으로 내보내는 미끼</p>
+        <div class="two"><div><span>겉</span>다정한 존댓말, 늘 웃는 얼굴</div><div><span>본색</span>짧고 차가운 반말. 뉘우치지 않는다</div></div>
+        <p class="role" style="font-family:var(--body);font-size:14px">궁지에 몰리면 눈물, 유혹, 책임 떠넘기기를 차례로 쓴다. 눈물은 완벽하지만 진짜로 울어 본 적은 없다.</p>
+        <button class="flip" type="button">가면을 벗긴다</button></div>
+    </article>
+    <article class="mc rv" style="--c:var(--isolde)">
+      <div class="ph" data-img="EP2"><span class="mono">이졸데</span><img class="back" alt="" data-img2="EP1"></div>
+      <div class="in"><h3>이졸데</h3><p class="role">29세 · 무녀 · 혼례 의식을 집전하는 공범</p>
+        <div class="two"><div><span>겉</span>낮고 느린 의례 경어, 늘 같은 희미한 미소</div><div><span>본색</span>축복하던 손으로 등을 떠민다</div></div>
+        <p class="role" style="font-family:var(--body);font-size:14px">의식의 거짓을 알면서 한 번도 의례를 거른 적이 없다. 밀려간 이들의 이름을 기도문에 몰래 적어 둔다.</p>
+        <button class="flip" type="button">가면을 벗긴다</button></div>
+    </article>
+  </div>
+  <div class="mscale rv" aria-label="가면 단계"><i>1 완벽한 가면</i><i>2 금이 감</i><i>3 계산이 무너짐</i><i>4 무릎 꿇음</i><i>5 당신의 것</i><i style="border:0">진심 어린 뉘우침이 아니라 굴복</i></div>
+</div></section>
+
+<section class="sec start" id="start"><div class="wrap">
+  <div class="head rv"><p class="kicker">이야기 시작</p><h2 class="h2">어디서 시작할까</h2><p class="muted" style="margin-top:10px">두 개의 프롤로그. 같은 산, 같은 4월 12일.</p></div>
+  <div class="doors">
+    <article class="door rv"><span class="when">프롤로그 ② · 첫해 4월 12일</span><h3>밀쳐지는 순간</h3>
+      <blockquote>“고마워요. 여기까지 와 줘서.”<br>셀린이 손을 꼭 쥐었다. 그리고, 놓았다.</blockquote>
+      <p>지하 호수에 떨어져 살아남은 직후, 물가에서 시작한다. 어둠 속 숨소리의 주인을 누구부터 어떻게 만날지는 당신의 움직임에 달렸다. 정해진 목표는 없다.</p></article>
+    <article class="door rv"><span class="when">프롤로그 ① · 이듬해 4월 12일</span><h3>1년 뒤, 새 신랑</h3>
+      <blockquote>행렬의 맨 앞은 흰 베일의 무녀. 그 뒤로 베일을 쓴 신부가 낯선 남자의 팔짱을 끼고 올라왔다.</blockquote>
+      <p>이미 용의 가족이 된 당신이 제단 뒤 바위 그늘에서 본다. 신랑을 구할지, 셀린 앞에 나설지, 지켜볼지는 당신이 정한다.</p></article>
+  </div>
+  <div class="cta rv"><a class="u" id="ctaU" href="#">크랙에서 시작하기<small>언세이프티 · 19세 이상</small></a><a class="s" id="ctaS" href="#">크랙에서 시작하기<small>세이프티</small></a></div>
+  <p class="adult">등장인물은 모두 성인입니다</p>
+</div></section>
+</div>
+
+<footer><div class="wrap">
+  <span>용의 제물 · 크랙 스토리</span>
+  <span>이 페이지는 창작 스토리의 세계관 소개용 가상 페이지이며, 등장하는 인물과 마을은 모두 허구입니다.</span>
+  <a href="#cover">산 위로 돌아가기</a>
+</div></footer>
+
+<button class="bgm" id="bgm" type="button" hidden aria-pressed="true" aria-label="배경음악 끄기"><i aria-hidden="true"><b></b><b></b><b></b></i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+<audio id="bgmAudio" loop preload="none"></audio>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* ===== 설정 ===== */
+const CRACK_URL_U = "";   // 언세이프티 작품 주소
+const CRACK_URL_S = "";   // 세이프티 작품 주소
+const OPEN_AT = "";       // 예: "2027-01-03T18:00:00+09:00" — 비우면 주소가 있을 때 바로 열림
+const REPO = "16";        // 작품 그림 저장소
+const BGM_LOCAL = "", BGM = "";   // 배경음악(파일 또는 주소)
+const COUNT_KEY = "hapaegi_site_dragon_guest";
+const WEDDING = "2027-04-12T11:00:00+09:00";
+
+const IMG = c => `https://raw.githubusercontent.com/hapaegi-code/${REPO}/refs/heads/main/${c}.webp`;
+const pad = c => c.replace(/^([A-Z]+)(\d)$/, "$10$2"); // AP1 → AP01 도 시도
+function setPic(el, code, local) {
+  const srcs = [local, IMG(code), pad(code) !== code ? IMG(pad(code)) : ""].filter(Boolean);
+  const want = srcs.join("|"); el.dataset.want = want; el.classList.remove("ok");
+  let im = el.querySelector(":scope>img:not(.back)"); if (!im) { im = new Image(); im.alt = ""; im.draggable = false; el.prepend(im); }
+  let i = 0; const next = () => { if (el.dataset.want !== want) return; if (i < srcs.length) im.src = srcs[i++]; };
+  im.onload = () => { if (el.dataset.want === want) el.classList.add("ok"); };
+  im.onerror = next; next();
+}
+document.querySelectorAll(".ph[data-img]").forEach(el => setPic(el, el.dataset.img, el.dataset.local));
+document.querySelectorAll("img.back[data-img2]").forEach(im => {
+  const c = im.dataset.img2, s = [IMG(c), IMG(pad(c))]; let i = 0;
+  im.onload = () => im.classList.add("ok"); im.onerror = () => { if (i < s.length) im.src = s[i++]; }; im.src = s[i++]; im.draggable = false;
+});
+(() => { const im = document.getElementById("caveImg"); im.onload = () => document.getElementById("caveBg").classList.add("ok"); im.src = "img/nest.webp"; })();
+document.addEventListener("contextmenu", e => { if (e.target.closest(".ph,.bg")) e.preventDefault(); });
+document.addEventListener("dragstart", e => { if (e.target.tagName === "IMG") e.preventDefault(); });
+
+/* ===== 다녀간 하객 ===== */
+fetch(`https://countapi.mileshilliard.com/api/v1/hit/${COUNT_KEY}`).then(r => r.json()).then(d => { if (d && d.value != null) document.getElementById("guest").textContent = Number(d.value).toLocaleString("ko-KR") + "명"; }).catch(() => {});
+
+/* ===== 배경음악 ===== */
+const bgm = document.getElementById("bgm"), au = document.getElementById("bgmAudio");
+if (BGM_LOCAL || BGM) document.getElementById("sndNote").hidden = false;
+const bgmSet = on => { bgm.classList.toggle("off", !on); bgm.setAttribute("aria-pressed", on); bgm.setAttribute("aria-label", on ? "배경음악 끄기" : "배경음악 켜기"); };
+function bgmStart() { const s = [BGM_LOCAL, BGM].filter(Boolean); if (!s.length) return; au.volume = .45; bgm.hidden = false; let k = 0;
+  const next = () => { if (k >= s.length) { bgm.hidden = true; return; } au.src = s[k++]; au.play().then(() => bgmSet(true)).catch(e => { if (e && e.name === "NotAllowedError") bgmSet(false); }); };
+  au.onerror = next; next(); }
+bgm.addEventListener("click", () => { if (au.paused) au.play().then(() => bgmSet(true)).catch(() => {}); else { au.pause(); bgmSet(false); } });
+
+/* ===== 입장 ===== */
+let name = "";
+const fillName = () => document.querySelectorAll("[data-n]").forEach(el => { if (!el.dataset.def) el.dataset.def = el.textContent; el.textContent = name || el.dataset.def; });
+const gate = document.getElementById("gate"), env = document.getElementById("env");
+const toTop = () => { const r = document.documentElement; r.style.scrollBehavior = "auto"; scrollTo(0, 0); r.style.scrollBehavior = ""; };
+try { history.scrollRestoration = "manual"; } catch (e) {}
+try { if (location.hash) history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
+toTop(); document.body.style.overflow = "hidden";
+document.getElementById("wax").addEventListener("click", () => { env.classList.add("open"); setTimeout(() => document.getElementById("gname").focus({ preventScroll: true }), 1300); });
+const enter = () => { if (document.activeElement) document.activeElement.blur(); toTop(); document.body.style.overflow = ""; gate.classList.add("gone"); bgmStart(); requestAnimationFrame(() => { toTop(); requestAnimationFrame(toTop); }); };
+document.getElementById("gform").addEventListener("submit", e => { e.preventDefault(); name = document.getElementById("gname").value.trim().slice(0, 10); fillName(); enter(); });
+document.getElementById("gskip").addEventListener("click", enter);
+
+/* ===== 나타나기 ===== */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px" });
+document.querySelectorAll(".rv").forEach(el => io.observe(el));
+
+/* ===== D-day ===== */
+const tick = () => { let ms = Date.parse(WEDDING) - Date.now(); if (ms < 0) ms = 0;
+  document.getElementById("dd").textContent = Math.floor(ms / 864e5); document.getElementById("dh").textContent = Math.floor(ms / 36e5) % 24; document.getElementById("dm").textContent = Math.floor(ms / 6e4) % 60; };
+tick(); setInterval(tick, 30000);
+
+/* ===== 베일 ===== */
+const br = document.getElementById("bride"), vb = document.getElementById("veilbox");
+document.getElementById("veil").addEventListener("input", e => { const v = +e.target.value; vb.style.setProperty("--v", v + "%"); vb.style.setProperty("--eo", v > 0 && v < 100 ? 1 : 0); br.classList.toggle("mask", v > 55); });
+
+/* ===== 촛불 ===== */
+const pr = document.getElementById("prayer"), cd = document.getElementById("candle");
+cd.addEventListener("click", () => { const on = pr.classList.toggle("lit"); cd.textContent = on ? "촛불을 거둔다" : "촛불을 가까이 댄다"; });
+
+/* ===== 맡기기 ===== */
+const toast = document.getElementById("toast"); let tt;
+document.querySelectorAll(".acct button").forEach(b => b.addEventListener("click", () => { toast.textContent = b.dataset.t; toast.classList.add("on"); clearTimeout(tt); tt = setTimeout(() => toast.classList.remove("on"), 2600); }));
+
+/* ===== 맹세와 추락 ===== */
+const lines = document.getElementById("lines"), vow = document.getElementById("vow");
+const seq = [["이졸데", "산의 주인께서, 두 사람의 맹세를 받으실 것입니다."], ["셀린", "고마워요. 여기까지 와 줘서."], ["", "셀린이 손을 꼭 쥐었다. 그리고, 놓았다."], ["셀린", "잘 가."]];
+vow.addEventListener("click", () => {
+  vow.disabled = true; vow.textContent = "맹세했다";
+  lines.innerHTML = seq.map((l, i) => i === seq.length - 1 ? `<p class="last">“${l[1]}”</p>` : `<p>${l[0] ? `<span class="who">${l[0]}</span>“${l[1]}”` : l[1]}</p>`).join("");
+  [...lines.children].forEach((p, i) => setTimeout(() => p.classList.add("on"), 300 + i * 1100));
+  setTimeout(() => { document.body.classList.remove("sealed"); document.body.classList.add("shake"); setTimeout(dropTo, 450); }, 300 + seq.length * 1100);
+});
+const dropTo = () => {
+  const f4 = document.querySelector(".fall .f4"), root = document.documentElement;
+  const start = scrollY, end = f4.getBoundingClientRect().top + scrollY - innerHeight * .5;
+  const land = () => { document.body.classList.remove("dropping", "shake"); document.body.classList.add("landed"); setTimeout(() => document.body.classList.remove("landed"), 1000); };
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) { scrollTo(0, end); land(); return; }
+  root.style.scrollBehavior = "auto"; document.body.classList.add("dropping");
+  const dist = end - start, dur = Math.min(1400, Math.max(900, dist * .6)), t0 = performance.now();
+  const step = now => { const t = Math.min(1, (now - t0) / dur); scrollTo(0, start + dist * Math.pow(t, 2.3)); if (t < 1) requestAnimationFrame(step); else { root.style.scrollBehavior = ""; land(); } };
+  requestAnimationFrame(step);
+};
+let s = 5; const rnd = () => (s = s * 16807 % 2147483647) / 2147483647;
+let h = ""; for (let i = 0; i < 60; i++) { const x = rnd() * 1200, y = rnd() * 1000, l = 120 + rnd() * 260; h += `<line x1="${x|0}" y1="${y|0}" x2="${x|0}" y2="${(y + l)|0}" style="animation-delay:${(rnd() * .22).toFixed(2)}s"/>`; }
+document.getElementById("rush").innerHTML = h;
+h = ""; s = 3; for (let i = 0; i < 46; i++) { const x = rnd() * 1200, y = rnd() * 1000, l = 40 + rnd() * 120; h += `<line class="streak" x1="${x|0}" y1="${y|0}" x2="${x|0}" y2="${(y + l)|0}" style="animation-delay:${(rnd() * 1.4).toFixed(2)}s"/>`; }
+document.getElementById("streaks").innerHTML = h;
+h = ""; s = 11; for (let i = 0; i < 22; i++) { const x = 330 + rnd() * 540, y = 590 + rnd() * 40; h += `<ellipse class="glint" cx="${x|0}" cy="${y|0}" rx="${(3 + rnd() * 4).toFixed(1)}" ry="1.6" fill="none" stroke="#f3d38a" stroke-width="1.4" style="animation-delay:${(rnd() * 3).toFixed(2)}s"/>`; }
+document.getElementById("rings").innerHTML = h;
+const fallEl = document.getElementById("fall");
+const under = () => document.body.classList.toggle("under", !document.body.classList.contains("sealed") && fallEl.getBoundingClientRect().top < 60);
+addEventListener("scroll", under, { passive: true });
+
+/* ===== 용의 모습 바꾸기 ===== */
+document.querySelectorAll(".drg").forEach(card => {
+  const ph = card.querySelector(".ph");
+  card.querySelectorAll(".forms button").forEach(b => b.addEventListener("click", () => {
+    card.querySelectorAll(".forms button").forEach(x => x.setAttribute("aria-pressed", x === b));
+    setPic(ph, b.dataset.c);
+  }));
+});
+
+/* ===== 둥지 단계 ===== */
+const bond = [
+  ["낯선 인간", "둥지에 떨어진 낯선 인간. 카엘라는 \"인간\", 리시는 \"야, 인간\", 엘드라는 \"아이야\"라 부른다. 온천 옆 융단 한 장이 당신 자리다."],
+  ["곁에 둠", "쫓아내지 않는다. 불을 피우고 요리를 하는 당신 곁에 자매가 슬쩍 앉아 있다."],
+  ["지켜야 할 것", "당신이 시야에서 사라지면 카엘라가 침착함을 잃는다. 리시는 화내며 매달린다."],
+  ["가족", "처음으로 등에 태워 천공 밖 하늘로 나간다. 이제 산을 오르내릴 수 있다."],
+  ["반려", "용이 평생 한 번 고르는 자리. 되돌리지 않는다."]
+];
+const st = document.getElementById("steps"), sd = document.getElementById("sdesc");
+st.innerHTML = bond.map((b, i) => `<button type="button" data-i="${i}"><b>${i + 1}</b>${b[0]}</button>`).join("");
+const setB = i => { [...st.children].forEach((b, k) => b.classList.toggle("on", k <= i)); sd.innerHTML = `<strong>${i + 1} · ${bond[i][0]}</strong>${bond[i][1]}`; };
+st.addEventListener("click", e => { const b = e.target.closest("button"); if (b) setB(+b.dataset.i); }); setB(0);
+
+/* ===== 동굴 지도 ===== */
+const zones = [
+  { k: "천공", x: .5, y: .06, d: "산 정상 절벽에서 수직으로 뚫린 거대한 구멍. 유일한 출구다. 낮엔 빛기둥이 떨어지고 밤엔 별이 보인다. 벽은 매끄럽고 안쪽으로 휘어 맨손으로는 오를 수 없다.", w: "첫 비행은 이곳에서 시작된다" },
+  { k: "낙하의 못", x: .5, y: .34, d: "천공 바로 아래의 깊고 맑은 지하 호수. 아무도 받아 주지 않은 당신이 떨어져 살아남은 곳. 물가와 바닥에는 앞서 떨어진 이들의 녹슨 반지가 흩어져 있다.", w: "당신이 처음 눈을 뜬 곳" },
+  { k: "보금자리·온천", x: .2, y: .44, d: "온천이 솟는 넓은 홀. 흘러든 침대, 융단, 찻잔, 책으로 서툴게 꾸민 집이다. 부엌이 없어 자매는 날것을 먹어 왔다. 불과 요리는 당신이 들여온다.", w: "카엘라 방 · 리시 방 · 당신의 융단" },
+  { k: "좁은 통로", x: .78, y: .5, d: "사람 크기만 지나가는 틈. 안쪽엔 오래된 물길과 수정 동굴, 잊힌 유품이 있다. 코볼트 무리가 반짝이는 걸 훔쳐 숨겨 둔다.", w: "당신이 앞장서야 자매가 따라온다" },
+  { k: "빛이끼 숲", x: .32, y: .7, d: "푸르게 빛나는 이끼와 거대한 버섯의 숲. 물과 먹을 것이 나온다. 먹으면 웃음이 멈추지 않는 버섯도 있다. 슬라임이 이끼 위를 굴러다닌다.", w: "리시가 슬라임을 굴리며 노는 곳" },
+  { k: "엘드라의 보고", x: .76, y: .78, d: "가장 깊은 보물 굴. 수다스럽고 겁 많은 늙은 미믹이 문을 지킨다. 안쪽엔 잠긴 방이 하나 있다. 자매는 방이 있다는 것만 안다.", w: "잠겨 있음 · 열쇠는 엘드라에게" },
+  { k: "깊은 갱도", x: .45, y: .94, d: "숲 아래로 이어지는 어두운 길. 자매도 잘 가지 않는다. 가끔 동굴이 울리고 빛이끼가 꺼진다. 그 깊은 곳에 무엇이 있는지는 아무도 모른다.", w: "정체를 알 수 없음" }
+];
+const links = [[0,1],[1,2],[1,3],[2,4],[3,5],[4,6],[3,4]];
+const ms = document.getElementById("mapsvg"), zl = document.getElementById("zlist"), zi = document.getElementById("zinfo"); let cur = 1;
+const drawMap = () => { const W = ms.clientWidth, H = ms.clientHeight, P = 34; if (!W) return;
+  const px = z => P + z.x * (W - 2 * P), py = z => P + z.y * (H - 2 * P), sx = px(zones[0]);
+  let o = `<path d="M${sx - 40} 0 L${sx + 40} 0 L${px(zones[1]) + 90} ${py(zones[1])} L${px(zones[1]) - 90} ${py(zones[1])}Z" fill="#f3d38a" opacity=".09"/><ellipse cx="${px(zones[1])}" cy="${py(zones[1]) + 8}" rx="${Math.min(110, W * .18)}" ry="16" fill="#1f4a5e" opacity=".8"/>`;
+  o += links.map(([a, b]) => { const n = a === 3 || b === 3; return `<path d="M${px(zones[a])} ${py(zones[a])} L${px(zones[b])} ${py(zones[b])}" stroke="${n ? "#7fd8f0" : "#2d3b52"}" stroke-width="${n ? 1.5 : 6}" stroke-dasharray="${n ? "4 5" : "0"}" fill="none" stroke-linecap="round"/>`; }).join("");
+  o += zones.map((z, i) => { const x = px(z), y = py(z), r = z.x < .6; return `<g class="zone" data-i="${i}" tabindex="0" role="button" aria-label="${z.k}"><circle cx="${x}" cy="${y}" r="22" fill="transparent"/><circle cx="${x}" cy="${y}" r="${i === cur ? 9 : 7}" fill="${i === cur ? "#f3d38a" : i === 5 ? "#e08a3a" : i === 6 ? "#56607a" : "#7fd8f0"}"/><text x="${r ? x + 16 : x - 16}" y="${y + 5}" text-anchor="${r ? "start" : "end"}">${z.k}</text></g>`; }).join("");
+  ms.innerHTML = o; };
+const setZ = i => { cur = i; drawMap(); zl.querySelectorAll("button").forEach((b, k) => b.classList.toggle("on", k === i)); zi.innerHTML = `<h3>${zones[i].k}</h3><p>${zones[i].d}</p><p class="who">${zones[i].w}</p>`; };
+zl.innerHTML = zones.map((z, i) => `<button type="button" data-i="${i}">${z.k}</button>`).join("");
+zl.addEventListener("click", e => { const b = e.target.closest("button"); if (b) setZ(+b.dataset.i); });
+ms.addEventListener("click", e => { const g = e.target.closest(".zone"); if (g) setZ(+g.dataset.i); });
+ms.addEventListener("keydown", e => { const g = e.target.closest(".zone"); if (g && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); setZ(+g.dataset.i); } });
+new ResizeObserver(drawMap).observe(ms); setZ(1);
+
+/* ===== 유품 ===== */
+const cr = document.getElementById("crime"), opened = new Set();
+document.querySelectorAll(".lt").forEach((b, i) => b.addEventListener("click", () => { b.classList.toggle("on"); opened.add(i);
+  cr.innerHTML = opened.size < 3 ? `📜 밝혀진 죄 · <b>편지 ${opened.size}통을 읽었다</b>` : `📜 밝혀진 죄 · <b>받는 이가 모두 셀린</b>`; }));
+
+/* ===== 한 해 ===== */
+document.getElementById("months").innerHTML = Array.from({ length: 12 }, (_, i) => `<span>${i + 1}월</span>`).join("");
+const evs = [
+  { k: "혼례제", t: "4월 12일", a: 3.37, b: 3.62, r: 0, c: "#e9dfc8", f: "#2a2620", d: "산 정상 제단. 해마다 이날 바깥에서 온 사람이 절벽 앞에 선다. 엘드라는 이날 전에 반드시 떠난다." },
+  { k: "우기", t: "6월 말 ~ 7월 초", a: 5.7, b: 6.4, r: 1, c: "#2f5f7a", f: "#fff", d: "천공으로 비가 쏟아지고 못이 넘친다. 다 같이 높은 바위턱으로 피신한다. 리시는 빗소리가 무서운데 아닌 척한다." },
+  { k: "수정 박쥐의 밤", t: "8월 보름", a: 7.45, b: 7.62, r: 0, c: "#7fd8f0", f: "#0a0e16", d: "박쥐 떼가 한꺼번에 날아올라 동굴 전체가 별처럼 빛난다. 이 빛 아래 함께 있던 상대와 다음 해에도 함께 본다는 말이 있다." },
+  { k: "수확제", t: "9월 말", a: 8.7, b: 9, r: 2, c: "#c79a3c", f: "#0a0e16", d: "마을 광장 잔치. 이 무렵 셀린은 다음 약혼자를 찾으러 도시로 떠난다." },
+  { k: "엘드라의 귀환", t: "11월 첫눈", a: 10.1, b: 10.4, r: 1, c: "#e08a3a", f: "#0a0e16", d: "천공을 가르는 거대한 그림자. 동굴 전체가 흔들린다. 엘드라는 낯선 인간을 오래 말없이 바라본다." },
+  { k: "겨울 결빙", t: "12월 ~ 2월", a: 11, b: 12, r: 0, c: "#c9d3e0", f: "#0a0e16", d: "천공에 고드름이 맺히고 못 위가 언다. 모두 온천 홀에 모인다. 카엘라는 당신이 잠들면 몰래 곁에 와 체온을 나눈다." },
+  { l: "겨울 결빙", a: 0, b: 2, r: 0, c: "#c9d3e0", f: "#0a0e16" }
+];
+document.getElementById("track").innerHTML = evs.map(e => `<div class="ev" style="${e.b === 12 ? "right:0" : `left:${(e.a / 12 * 100).toFixed(2)}%`};width:${((e.b - e.a) / 12 * 100).toFixed(2)}%;min-width:max-content;top:${10 + e.r * 46}px;background:${e.c};color:${e.f}">${e.k || e.l}</div>`).join("");
+document.getElementById("evl").innerHTML = evs.filter(e => e.k).map(e => `<div><time>${e.t}</time><b>${e.k}</b><p>${e.d}</p></div>`).join("");
+
+/* ===== 가면 ===== */
+document.querySelectorAll(".mc").forEach(c => c.querySelector(".flip").addEventListener("click", e => { const off = c.classList.toggle("off"); e.currentTarget.textContent = off ? "가면을 씌운다" : "가면을 벗긴다"; }));
+
+/* ===== 크랙 버튼 ===== */
+const openAt = OPEN_AT ? Date.parse(OPEN_AT) : 0;
+[["ctaU", CRACK_URL_U], ["ctaS", CRACK_URL_S]].forEach(([id, url]) => { const a = document.getElementById(id), lab = a.firstChild.textContent;
+  const lock = t => { a.removeAttribute("href"); a.setAttribute("aria-disabled", "true"); a.firstChild.textContent = t; };
+  const set = () => { if (!url) return lock("곧 문을 엽니다"); if (Date.now() < openAt) { lock("곧 문을 엽니다"); return setTimeout(set, Math.min(openAt - Date.now() + 500, 60000)); }
+    a.href = url; a.target = "_blank"; a.rel = "noopener"; a.removeAttribute("aria-disabled"); a.firstChild.textContent = lab; };
+  a.addEventListener("click", e => { if (a.getAttribute("aria-disabled") === "true") e.preventDefault(); }); set(); });
+document.querySelector(".nnav .play").addEventListener("click", () => {});
+</script>
+</body>
+</html>
